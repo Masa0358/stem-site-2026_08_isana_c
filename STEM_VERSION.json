@@ -1,0 +1,10 @@
+{
+  "stemSource": true,
+  "siteId": "isana-icl",
+  "exportedAt": "2026-08-07T06:16:50.750Z",
+  "basedOnReleaseTag": null,
+  "importedAt": null,
+  "sourceRepo": null,
+  "suggestedNextTag": null,
+  "note": "このソースは Stem 最新状態(上記タグの取込以降の編集を含む)。編集後は basedOnReleaseTag より新しい タグ(suggestedNextTag 推奨)で再リリースすること。古い/同じタグで release すると版が後退します。"
+}

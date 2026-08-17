@@ -1,0 +1,9 @@
+.DS_Store
+*/.DS_Store
+*.zip
+node_modules/
+*.bak.html
+/tmp/
+
+# Serena tool metadata
+.serena/

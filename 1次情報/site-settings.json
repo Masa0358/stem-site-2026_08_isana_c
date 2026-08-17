@@ -1,0 +1,407 @@
+{
+  "site_id": "isana-icl",
+  "name": "医療法人いさな会_ICL_LP",
+  "subtitle": "",
+  "domain": "",
+  "og_image_url": null,
+  "favicon_url": null,
+  "sns_instagram": "",
+  "sns_facebook": "",
+  "sns_twitter": "",
+  "sns_line": "",
+  "address": "東京都港区港南2-16-4 品川グランドセントラルタワー16階",
+  "phone": "0120-210-109",
+  "email": "t.okura@lillyholdings.co.jp",
+  "business_hours": "月曜日: 定休日\n火曜日: 定休日\n水曜日: 10:00〜18:00\n木曜日: 10:00〜18:00\n金曜日: 10:00〜18:00\n土曜日: 10:00〜18:00\n日曜日: 10:00〜18:00",
+  "column_enabled": true,
+  "column_industries": [
+    "医療",
+    "クリニック",
+    "ヘルスケア",
+    "歯科"
+  ],
+  "column_keywords": [
+    "クリニック",
+    "診察",
+    "予約",
+    "治療",
+    "保険診療",
+    "自由診療",
+    "カウンセリング",
+    "初診",
+    "再診",
+    "セカンドオピニオン",
+    "オンライン診療",
+    "夜間診療",
+    "土日診療",
+    "女性医師",
+    "駅近"
+  ],
+  "column_themes": [
+    "治療の流れ",
+    "予防医療",
+    "最新の治療法",
+    "患者さまの声",
+    "受診前に知っておきたい知識",
+    "セカンドオピニオンの活用",
+    "オンライン診療の使い方",
+    "保険診療と自由診療の違い"
+  ],
+  "column_locales": [
+    "ja"
+  ],
+  "author_enabled": false,
+  "author_name": "市川一夫",
+  "author_name_en": "",
+  "author_title": "主任執刀医／日本国内で2人しかいないシニアエキスパートインストラクター",
+  "author_title_en": "",
+  "author_bio": "著書：『放っておくと失明する怖い目の病気』（2022年12月）／『知られざる白内障の真実 改訂版』（2020年12月）／『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）／『正しく理解して選ぶ 視力矯正治療』（2014年3月）／『手術法とレンズで選ぶ 白内障治療』（2013年4月）",
+  "author_bio_en": "",
+  "author_image_url": null,
+  "author_url": "",
+  "google_maps_url": "https://maps.app.goo.gl/LGeFnLwwif3CPuQj6",
+  "reference_urls": [],
+  "logo_url": "",
+  "founder_name": "",
+  "founder_title": "",
+  "founder_bio": "",
+  "founder_sameas": [],
+  "business_hours_structured": [
+    {
+      "day": "wed",
+      "opens": "10:00",
+      "closed": false,
+      "closes": "18:00"
+    },
+    {
+      "day": "thu",
+      "opens": "10:00",
+      "closed": false,
+      "closes": "18:00"
+    },
+    {
+      "day": "fri",
+      "opens": "10:00",
+      "closed": false,
+      "closes": "18:00"
+    },
+    {
+      "day": "sat",
+      "opens": "10:00",
+      "closed": false,
+      "closes": "18:00"
+    },
+    {
+      "day": "mon",
+      "opens": "",
+      "closed": true,
+      "closes": ""
+    },
+    {
+      "day": "tue",
+      "opens": "",
+      "closed": true,
+      "closes": ""
+    },
+    {
+      "day": "sun",
+      "opens": "10:00",
+      "closed": false,
+      "closes": "18:00"
+    }
+  ],
+  "service_areas": [
+    "東京都港区",
+    "品川駅周辺",
+    "東京都全域"
+  ],
+  "payment_methods": [],
+  "amenities": {},
+  "latitude": null,
+  "longitude": null,
+  "faq": [
+    {
+      "a": "初診の方もご予約をお願いしております。Web予約または電話で事前にご連絡ください。",
+      "q": "予約なしで受診できますか？"
+    },
+    {
+      "a": "保険診療と自由診療の両方を行っております。詳細は診察時にご説明いたします。",
+      "q": "保険診療は可能ですか？"
+    },
+    {
+      "a": "保険証、お薬手帳、紹介状（お持ちの方）をご持参ください。",
+      "q": "初診時に必要な持ち物は？"
+    },
+    {
+      "a": "クリニック専用の駐車場を完備しております。受付時にご確認ください。",
+      "q": "駐車場はありますか？"
+    }
+  ],
+  "current_site_url": "",
+  "benchmark_sites": [
+    {
+      "url": "https://tokyoeyeclinic.com/icl-lp/",
+      "scope": "full",
+      "sections": [],
+      "overallNote": "できるだけ全く同じに近づけてほしい。構成、フォント、写真の配置や大きさ、写真の内容。配色、空間の取り方。できるだけ全く同じに近づけてほしい。"
+    }
+  ],
+  "og_image_alt": null,
+  "column_pillar_url": null,
+  "organization_sameas": [
+    "https://medicalnote.jp/hospitals/9842600016"
+  ],
+  "structured_data": "{\n  \"@context\": \"https://schema.org/\",\n  \"@type\": \"MedicalClinic\",\n  \"name\": \"グランドセントラルタワーTokyoアイクリニック\",\n  \"alternateName\": \"Tokyo Eye Clinic Grand Central Tower\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"16階４１６２丁目港南\",\n    \"addressLocality\": \"港区\",\n    \"addressRegion\": \"東京都\",\n    \"postalCode\": \"108-0075\",\n    \"addressCountry\": \"日本\"\n  },\n  \"telephone\": \"+81 3-6433-0750\",\n  \"url\": \"https://tokyoeyeclinic.com/\",\n  \"image\": \"https://tokyoeyeclinic.com/images/logo.png\",\n  \"geo\": {\n    \"@type\": \"GeoCoordinates\",\n    \"latitude\": 35.6267167,\n    \"longitude\": 139.74069079999998\n  },\n  \"openingHoursSpecification\": [\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": \"Sunday\",\n      \"opens\": \"10:00\",\n      \"closes\": \"13:00\"\n    },\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": \"Wednesday\",\n      \"opens\": \"10:00\",\n      \"closes\": \"18:00\"\n    },\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": \"Thursday\",\n      \"opens\": \"10:00\",\n      \"closes\": \"18:00\"\n    },\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": \"Friday\",\n      \"opens\": \"10:00\",\n      \"closes\": \"18:00\"\n    },\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": \"Saturday\",\n      \"opens\": \"10:00\",\n      \"closes\": \"18:00\"\n    }\n  ],\n  \"priceRange\": \"$$$\",\n  \"hasMap\": \"https://maps.app.goo.gl/YourGoogleMapsLink\",\n  \"sameAs\": [\n    \"https://www.facebook.com/YourPage\",\n    \"https://twitter.com/YourPage\",\n    \"https://www.instagram.com/YourPage\"\n  ],\n  \"aggregateRating\": {\n    \"@type\": \"AggregateRating\",\n    \"ratingValue\": 4.8,\n    \"reviewCount\": 32\n  },\n  \"review\": [\n    {\n      \"@type\": \"Review\",\n      \"author\": {\n        \"@type\": \"Person\",\n        \"name\": \"匿名\"\n      },\n      \"reviewRating\": {\n        \"@type\": \"Rating\",\n        \"ratingValue\": \"5\"\n      },\n      \"reviewBody\": \"通いやすさの点からこちらのクリニックでICLの検査を受けたところ、検査医の方やスタッフの方が非常に丁寧に対応してくださったので、そのまま手術を受けることに決めました。現在は手術も無事に終わり、一週間後\"\n    },\n    {\n      \"@type\": \"Review\",\n      \"author\": {\n        \"@type\": \"Person\",\n        \"name\": \"匿名\"\n      },\n      \"reviewRating\": {\n        \"@type\": \"Rating\",\n        \"ratingValue\": \"5\"\n      },\n      \"reviewBody\": \"インフォームドコンセントの質がとても高い医院です。医療知識がない私でも考えられる選択肢についての説明がわかりやすく行われ、最善の選択ができました。市川先生に広く深い知見と尚も患者にとってより良い選\"\n    }\n  ],\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"グランドセントラルタワーTokyoアイクリニックの営業時間は？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"グランドセントラルタワーTokyoアイクリニックは、水曜から土曜が10時〜18時、日曜が10時〜13時です。月曜と火曜は定休日となります。ご来院の際は、ウェブサイトで最新の営業時間をご確認ください。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"品川のグランドセントラルタワーTokyoアイクリニックは予約が必要ですか？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"はい、グランドセントラルタワーTokyoアイクリニックは完全予約制となっております。事前のご予約をお願いいたします。ウェブサイトまたはお電話にてご予約いただけます。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"グランドセントラルタワーTokyoアイクリニックのICL手術のメリットは？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"当クリニックのICL手術は、患者様一人ひとりの目の状態に合わせた丁寧なカウンセリングと、術後の長期的な視力維持が期待できる点がメリットです。不安なく手術に臨めるよう、明快な説明を心がけています。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"グランドセントラルタワーTokyoアイクリニックは品川駅からどう行けばいいですか？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"グランドセントラルタワーTokyoアイクリニックは品川駅港南口直結のグランドセントラルタワー16階にございます。駅からのアクセスが非常に良好で、雨の日でも濡れずにご来院いただけます。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"グランドセントラルタワーTokyoアイクリニックの白内障治療はどのようなものですか？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"多焦点・EDOFレンズやLALなど、多様な眼内レンズを用いた白内障治療を提供しています。患者様のライフスタイルに最適な選択肢を、インフォームドコンセントに基づいて提案いたします。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"港区で英語対応可能な眼科を探しています。\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"グランドセントラルタワーTokyoアイクリニックでは、英語対応可能なスタッフが常駐しております。海外からお越しの方や英語での診療をご希望の方も安心してご相談いただけます。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"ICL手術の初回無料検査では何ができますか？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"目の状態を詳しく検査し、ICL手術の適応について専門医が診断します。治療に関する疑問や費用についても明快に説明し、患者様のご不安を解消します。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"グランドセントラルタワーTokyoアイクリニックの支払い方法の種類は？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"現金、各種クレジットカード、主要な電子マネー、QR決済がご利用いただけます。自由診療のため、詳細はお問い合わせください。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"手術後のフォローアップはありますか？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"はい、当クリニックでは手術後の定期検診やアフターケアを重視しています。患者様の長期的な目の健康をサポートするため、丁寧なフォローアップ体制を整えています。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"ja\",\n      \"name\": \"グランドセントラルタワーTokyoアイクリニックの院内の雰囲気は？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"ja\",\n        \"text\": \"清潔で落ち着いた雰囲気の院内で、リラックスして検査や診察を受けていただけます。患者様が不快な思いをすることなく、安心して過ごせる空間を提供しています。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"What are the opening hours of Grand Central Tower Tokyo Eye Clinic?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"Grand Central Tower Tokyo Eye Clinic is open from 10:00 AM to 6:00 PM from Wednesday to Saturday, and from 10:00 AM to 1:00 PM on Sunday. We are closed on Monday and Tuesday. Please check our website for the most current operating hours.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"How to get to Grand Central Tower Tokyo Eye Clinic from Shinagawa Station?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"Our clinic is conveniently located on the 16th floor of Grand Central Tower, directly connected to Shinagawa Station's Konan Exit. It's a very accessible location, even on rainy days.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"Is an appointment required at Grand Central Tower Tokyo Eye Clinic?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"Yes, Grand Central Tower Tokyo Eye Clinic operates strictly by appointment. Please make a reservation in advance through our website or by phone.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"What are the features of ICL surgery at Grand Central Tower Tokyo Eye Clinic?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"Our ICL surgery is characterized by thorough counseling tailored to each patient's eye condition and clear explanations, ensuring you feel comfortable and confident throughout the procedure and aftercare.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"What cataract treatment options are available?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"We offer a range of cataract treatments, including multifocal, EDOF, and Light Adjustable Lenses (LAL). We provide comprehensive informed consent to help you choose the best option for your lifestyle.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"Is English-speaking staff available at Grand Central Tower Tokyo Eye Clinic?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"Yes, we have English-speaking staff available to assist international patients and those who prefer consultations in English. Feel free to consult with us.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"What does the initial free examination for ICL surgery include?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"The initial free examination involves a detailed assessment of your eye condition to determine your suitability for ICL surgery. Our specialists will provide clear explanations regarding the procedure and costs.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"What payment methods are accepted at Grand Central Tower Tokyo Eye Clinic?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"We accept cash, various credit cards, major electronic money services, and QR code payments. Please inquire for specific details regarding our self-pay services.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"Is post-operative follow-up care provided?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"Yes, we prioritize post-operative follow-up and regular check-ups to support your long-term eye health. Our dedicated team is always available to address any concerns you may have after surgery.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"inLanguage\": \"en\",\n      \"name\": \"What is the atmosphere like inside Grand Central Tower Tokyo Eye Clinic?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"inLanguage\": \"en\",\n        \"text\": \"Our clinic offers a clean and tranquil environment where you can relax during examinations and consultations. We strive to provide a comfortable space where patients feel at ease and well-cared for.\"\n      }\n    }\n  ],\n  \"description\": [\n    {\n      \"@language\": \"ja\",\n      \"@value\": \"品川駅港南口直結、グランドセントラルタワー16階に位置する「グランドセントラルタワーTokyoアイクリニック」は、最先端の眼科治療を提供する完全予約制クリニックです。患者様一人ひとりに合わせた丁寧なカウンセリングと明快な説明を重視し、ICL（眼内コンタクトレンズ）手術や白内障治療を通じて、快適な視力改善をサポートします。特に、多焦点・EDOFレンズ、LALを含む白内障治療、眼内レンズ入れ替え手術など、幅広い選択肢をご提案。初回の無料検査では、経験豊富な検査医とスタッフが不安なく手術に臨めるよう、インフォームドコンセントを徹底し、患者様のライフスタイルに最適な治療計画を共に考えます。駅直結の「通いやすさ」も好評で、清潔で落ち着いた院内で質の高いホスピタリティをご体験いただけます。術後のサポートも充実しており、長く安心してお任せいただけるクリニックです。\"\n    },\n    {\n      \"@language\": \"en\",\n      \"@value\": \"Located directly connected to Shinagawa Station's Konan Exit, on the 16th floor of Grand Central Tower, Grand Central Tower Tokyo Eye Clinic is a fully-reserved, state-of-the-art ophthalmic clinic. We specialize in advanced vision correction, including ICL (Implantable Collamer Lens) surgery and comprehensive cataract treatments. Our clinic is dedicated to providing meticulous counseling and clear explanations, ensuring each patient feels comfortable and confident in their treatment choices. We offer a wide range of options, such as multifocal, EDOF, and LAL lenses for cataract surgery, as well as intraocular lens exchange procedures. Our experienced doctors and staff offer in-depth informed consent during initial free examinations, tailori\"\n    }\n  ],\n  \"additionalType\": [\n    \"クリニック・医院・診療所\"\n  ],\n  \"hasOfferCatalog\": {\n    \"@type\": \"OfferCatalog\",\n    \"name\": \"サービス・メニュー\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"Offer\",\n        \"itemOffered\": {\n          \"@type\": \"Service\",\n          \"name\": \"ICL（眼内コンタクトレンズ）手術\",\n          \"description\": \"近視・遠視・乱視の視力矯正を行う眼内コンタクトレンズ手術。豊富な実績と丁寧な説明で不安なく臨めます。\"\n        },\n        \"priceSpecification\": {\n          \"@type\": \"PriceSpecification\",\n          \"description\": \"要相談（初診無料検査あり）\"\n        }\n      },\n      {\n        \"@type\": \"Offer\",\n        \"itemOffered\": {\n          \"@type\": \"Service\",\n          \"name\": \"老視用ICL手術\",\n          \"description\": \"老眼にも対応した眼内コンタクトレンズ。年齢やライフスタイルに合わせた最適な視力改善を提案します。\"\n        },\n        \"priceSpecification\": {\n          \"@type\": \"PriceSpecification\",\n          \"description\": \"要相談\"\n        }\n      },\n      {\n        \"@type\": \"Offer\",\n        \"itemOffered\": {\n          \"@type\": \"Service\",\n          \"name\": \"白内障治療（多焦点・EDOFレンズ）\",\n          \"description\": \"多焦点眼内レンズやEDOFレンズを用いた白内障治療。術後も快適な視界を目指します。\"\n        },\n        \"priceSpecification\": {\n          \"@type\": \"PriceSpecification\",\n          \"description\": \"要相談\"\n        }\n      },\n      {\n        \"@type\": \"Offer\",\n        \"itemOffered\": {\n          \"@type\": \"Service\",\n          \"name\": \"白内障治療（LAL）\",\n          \"description\": \"術後に度数調整が可能なLAL（Light Adjustable Lens）による白内障治療。患者様の希望に応じた微調整が可能です。\"\n        },\n        \"priceSpecification\": {\n          \"@type\": \"PriceSpecification\",\n          \"description\": \"要相談\"\n        }\n      },\n      {\n        \"@type\": \"Offer\",\n        \"itemOffered\": {\n          \"@type\": \"Service\",\n          \"name\": \"眼内レンズ入れ替え手術\",\n          \"description\": \"過去に挿入した眼内レンズの交換手術。現在の視力やライフスタイルに合わせて最適なレンズを提案します。\"\n        },\n        \"priceSpecification\": {\n          \"@type\": \"PriceSpecification\",\n          \"description\": \"要相談\"\n        }\n      },\n      {\n        \"@type\": \"Offer\",\n        \"itemOffered\": {\n          \"@type\": \"Service\",\n          \"name\": \"初回無料検査・カウンセリング\",\n          \"description\": \"ICLや白内障治療に関する無料の検査と専門医によるカウンセリング。患者様の疑問に明快にお答えします。\"\n        },\n        \"priceSpecification\": {\n          \"@type\": \"PriceSpecification\",\n          \"description\": \"無料\"\n        }\n      }\n    ]\n  },\n  \"amenityFeature\": [\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"予約必須\",\n      \"value\": true\n    },\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"車椅子対応エントランス\",\n      \"value\": true\n    },\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"車椅子対応トイレ\",\n      \"value\": true\n    },\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"トイレ\",\n      \"value\": true\n    },\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"クレジットカード利用可\",\n      \"value\": true\n    },\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"電子マネー利用可\",\n      \"value\": true\n    },\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"英語対応スタッフ\",\n      \"value\": true\n    },\n    {\n      \"@type\": \"LocationFeatureSpecification\",\n      \"name\": \"無料Wi-Fi\",\n      \"value\": true\n    }\n  ],\n  \"keywords\": \"品川 眼科, ICL 東京, 白内障治療, 港区 眼科, 視力回復, 品川 ICL 手術, 港区 白内障専門, 眼内レンズ 東京, 多焦点レンズ 白内障, 老視用 ICL, 品川駅直結 眼科, ICL 無料検査 品川, インフォームドコンセント 眼科, 白内障手術 丁寧, LAL 白内障 東京, 品川 丁寧な眼科, ICL 手術 不安 解消, 港区 視力改善 専門, 眼内レンズ入れ替え 品川, 完全予約制 眼科 品川, Shinagawa Eye Clinic, ICL Tokyo, Cataract Surgery Tokyo, Minato-ku Ophthalmologist, Vision Correction Japan, ICL Surgery Shinagawa, Eye Clinic near Shinagawa Station, Multifocal IOL Tokyo, Presbyopia ICL, English Speaking Eye Doctor Tokyo, Free ICL Consultation Tokyo, Cataract Treatment Japan, LAL Cataract Surgery Tokyo, Best Eye Clinic Shinagawa, International Patients Eye Clinic Tokyo, Eye Examination Shinagawa, Ophthalmologist near Tokyo Station, Advanced Eye Surgery Tokyo, Vision Improvement Japan, Shinagawa Grand Central Tower Eye Clinic\"\n}",
+  "base_preset_id": "trendpackage",
+  "heading_font_ja": null,
+  "body_font_ja": null,
+  "heading_font_en": null,
+  "body_font_en": null,
+  "typography_scale_ratio": null,
+  "base_font_px": null,
+  "leading_preset": null,
+  "tracking_preset": null,
+  "custom_fonts": [],
+  "design_brief": {
+    "moodTags": [
+      "modern"
+    ],
+    "cvPattern": "trust",
+    "foundedYear": "2025",
+    "holidayNote": "月曜・火曜定休",
+    "freeformPrompt": "安っぽい",
+    "targetCustomer": "症状に不安があり信頼できる医院を探す人 / 予防・定期検診を重視する健康志向層",
+    "loadingAnimation": true,
+    "benchmarkFidelity": 80,
+    "sectionBenchmarks": [],
+    "transplantSourceUrl": ""
+  },
+  "instagram_username": "",
+  "reservation_url": "https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5&_gl=1*jyhumh*_gcl_au*NzEzNDkzNjA0LjE3ODE3NjMwNTAuLS4tLjE3ODQ4MDA0NDAuMTQzODExNjgyLjE3ODQ4MDA0NDAuMTc4NDgwMDQ0MA..",
+  "reservation_label": "",
+  "reservation_provider": "",
+  "reservation_secondary_url": "",
+  "industry": "medical",
+  "template_id": "lp",
+  "palette_id": "soft-ivory",
+  "features": [
+    "日本国内に2名しかいないICLシニアエキスパートインストラクターが在籍（スターサージカル社認定）",
+    "術後の過矯正を防ぐため、術前検査を2回実施する精密な検査体制",
+    "従来のICLに加え、EDOF・IPCLなど老視対応レンズにも対応",
+    "デジタル顕微鏡×3D 4Kモニターによる「ヘッドアップ手術」で精密・安定した手術",
+    "レンズ入れ替え・取り出しが術後3年以内無料保証"
+  ],
+  "service_items": [
+    "ICL（近視・乱視・遠視矯正）",
+    "老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）",
+    "EDOF（焦点深度拡張型眼内レンズ）",
+    "日帰り白内障手術",
+    "無料適応検査"
+  ],
+  "selected_pages": [
+    "top",
+    "column",
+    "faq",
+    "contact",
+    "privacy"
+  ],
+  "custom_pages": [],
+  "sub_category_id": "internal",
+  "cta_slots": [
+    {
+      "id": "cta_reserve",
+      "href": "",
+      "action": "reserve"
+    }
+  ],
+  "google_maps_embed_url": null,
+  "customer_photos": [],
+  "collateral_files": [],
+  "primary_cta_action": null,
+  "cta_priority_sns": [],
+  "industry_chip": null,
+  "mood_chips": [],
+  "fv_layout_preset": null,
+  "fact_dossier": {
+    "nap": {
+      "name": "医療法人いさな会_ICL_LP",
+      "phone": "0120-210-109",
+      "address": "東京都港区港南2-16-4 品川グランドセントラルタワー16階"
+    },
+    "sns": {},
+    "email": "t.okura@lillyholdings.co.jp",
+    "story": "品川駅港南口直結、グランドセントラルタワー16階に位置する完全予約制の眼科クリニック。日本国内に2名しかいないICLシニアエキスパートインストラクター（スターサージカル社認定）が在籍し、主任執刀医・市川一夫医師のもと、ICL（眼内コンタクトレンズ）手術、老視対応ICL／IPCL、EDOF、多焦点・LALなど多様な眼内レンズを用いた白内障治療、眼内レンズ入れ替え手術を提供する。術後の過矯正を防ぐため術前検査を2回実施する精密な検査体制、デジタル顕微鏡と3D 4Kモニターによるヘッドアップ手術、レンズ入れ替え・取り出しが術後3年以内無料保証など、精度と安心を重視。患者一人ひとりに合わせた丁寧なカウンセリングと明快な説明（インフォームドコンセント）を大切にしている。",
+    "author": {
+      "bio": "日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる白内障の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。",
+      "name": "市川一夫",
+      "title": "主任執刀医／シニアエキスパートインストラクター"
+    },
+    "jsonLd": "{\n  \"@context\": \"https://schema.org/\",\n  \"@type\": \"LocalBusiness\",\n  \"name\": \"医療法人いさな会_ICL_LP\",\n  \"telephone\": \"0120-210-109\",\n  \"email\": \"t.okura@lillyholdings.co.jp\",\n  \"description\": \"品川駅港南口直結、グランドセントラルタワー16階に位置する完全予約制の眼科クリニック。日本国内に2名しかいないICLシニアエキスパートインストラクター（スターサージカル社認定）が在籍し、主任執刀医・市川一夫医師のもと、ICL（眼内コンタクトレンズ）手術、老視対応ICL／IPCL、EDOF、多焦点・LALなど多様な眼内レンズを用いた白内障治療、眼内レンズ入れ替え手術を提供する。術後の過矯正を防ぐため術前検査を2回実施する精密な検査体制、デジタル顕微鏡と3D 4Kモニターによるヘッドアップ手術、レンズ入れ替え・取り出しが術後3年以内無料保証など、精度と安心を重視。患者一人ひとりに合わせた丁寧なカウンセリングと明快な説明（インフォームドコンセント）を大切にしている。\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"東京都港区港南2-16-4 品川グランドセントラルタワー16階\",\n    \"addressCountry\": \"JP\"\n  },\n  \"founder\": {\n    \"@type\": \"Person\",\n    \"name\": \"市川一夫\",\n    \"jobTitle\": \"主任執刀医／シニアエキスパートインストラクター\",\n    \"description\": \"日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる白内障の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。\"\n  },\n  \"aggregateRating\": {\n    \"@type\": \"AggregateRating\",\n    \"ratingValue\": 5,\n    \"reviewCount\": 2\n  },\n  \"review\": [\n    {\n      \"@type\": \"Review\",\n      \"reviewRating\": {\n        \"@type\": \"Rating\",\n        \"ratingValue\": 5\n      },\n      \"author\": {\n        \"@type\": \"Person\",\n        \"name\": \"匿名\"\n      },\n      \"reviewBody\": \"通いやすさの点からこちらのクリニックでICLの検査を受けたところ、検査医の方やスタッフの方が非常に丁寧に対応してくださったので、そのまま手術を受けることに決めました。現在は手術も無事に終わり、一週間後の診察を受けたところですが、これまでに不快な思いをすることは一度もありませんでした。視力も左右とも1.2見えており、デスクワークでもちょうどいい見え方で満足しております。知人にもおすすめできるクリニックです。お世話になりありがとうございました。\"\n    },\n    {\n      \"@type\": \"Review\",\n      \"reviewRating\": {\n        \"@type\": \"Rating\",\n        \"ratingValue\": 5\n      },\n      \"author\": {\n        \"@type\": \"Person\",\n        \"name\": \"匿名\"\n      },\n      \"reviewBody\": \"インフォームドコンセントの質がとても高い医院です。医療知識がない私でも考えられる選択肢についての説明がわかりやすく行われ、最善の選択ができました。市川先生に広く深い知見と尚も患者にとってより良い選択提供の追求は、再手術が必要でした私にとって本当に心強いものでした。見えないことによる心身への影響も大きく、今回、再手術を受けていただき、大きく改善したことは、患者にとって大きくQOLを上げるものでした。本当にありがとうございます。\"\n    }\n  ],\n  \"knowsAbout\": [\n    \"日本国内に2名しかいないICLシニアエキスパートインストラクターが在籍（スターサージカル社認定）\",\n    \"術後の過矯正を防ぐため、術前検査を2回実施する精密な検査体制\",\n    \"従来のICLに加え、EDOF・IPCLなど老視対応レンズにも対応\",\n    \"デジタル顕微鏡×3D 4Kモニターによる「ヘッドアップ手術」で精密・安定した手術\",\n    \"レンズ入れ替え・取り出しが術後3年以内無料保証\",\n    \"完全予約制\",\n    \"品川駅港南口直結・アクセス良好\",\n    \"英語対応スタッフが常駐\",\n    \"現金・各種クレジットカード・電子マネー・QR決済対応\",\n    \"車椅子対応エントランス・トイレ\",\n    \"無料Wi-Fi\"\n  ],\n  \"makesOffer\": [\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"ICL（近視・乱視・遠視矯正）\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"EDOF（焦点深度拡張型眼内レンズ）\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"日帰り白内障手術\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"白内障治療（多焦点・EDOFレンズ）\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"白内障治療（LAL）\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"眼内レンズ入れ替え手術\"\n      }\n    },\n    {\n      \"@type\": \"Offer\",\n      \"itemOffered\": {\n        \"@type\": \"Service\",\n        \"name\": \"無料適応検査・カウンセリング\"\n      }\n    }\n  ],\n  \"areaServed\": [\n    \"東京都港区\",\n    \"品川駅周辺\",\n    \"東京都全域\"\n  ]\n}",
+    "missing": [
+      "公式サイト以外のSNSアカウント（Facebook/Twitter/Instagram はソースの構造化データにプレースホルダ値のみで実URLなし）",
+      "各手術・治療の具体的な料金（すべて「要相談」でソースに明記なし）",
+      "アクセス情報の詳細（最寄駅からの徒歩分数の公式記載）",
+      "手術実績数・症例数などの数値",
+      "電話番号の統一（0120番号と03番号のどちらを主とするか要確認）",
+      "住所表記の正式統一（郵便番号・番地表記の確定）"
+    ],
+    "mission": "患者一人ひとりに広く深い知見をもって最善の選択肢を提示し、丁寧なカウンセリングと明快な説明を通じて、不安なく質の高い視力改善とQOLの向上を届けること。",
+    "pricing": [
+      {
+        "name": "ICL（眼内コンタクトレンズ）手術",
+        "price": "要相談（初診無料検査あり）",
+        "description": "近視・遠視・乱視の視力矯正を行う眼内コンタクトレンズ手術。"
+      },
+      {
+        "name": "老視用ICL手術",
+        "price": "要相談",
+        "description": "老眼にも対応した眼内コンタクトレンズ。"
+      },
+      {
+        "name": "白内障治療（多焦点・EDOFレンズ）",
+        "price": "要相談",
+        "description": "多焦点眼内レンズやEDOFレンズを用いた白内障治療。"
+      },
+      {
+        "name": "白内障治療（LAL）",
+        "price": "要相談",
+        "description": "術後に度数調整が可能なLALによる白内障治療。"
+      },
+      {
+        "name": "眼内レンズ入れ替え手術",
+        "price": "要相談",
+        "description": "過去に挿入した眼内レンズの交換手術。"
+      },
+      {
+        "name": "初回無料検査・カウンセリング",
+        "price": "無料",
+        "description": "ICLや白内障治療に関する無料の検査と専門医によるカウンセリング。"
+      }
+    ],
+    "reviews": [
+      {
+        "text": "通いやすさの点からこちらのクリニックでICLの検査を受けたところ、検査医の方やスタッフの方が非常に丁寧に対応してくださったので、そのまま手術を受けることに決めました。現在は手術も無事に終わり、一週間後の診察を受けたところですが、これまでに不快な思いをすることは一度もありませんでした。視力も左右とも1.2見えており、デスクワークでもちょうどいい見え方で満足しております。知人にもおすすめできるクリニックです。お世話になりありがとうございました。",
+        "author": "匿名",
+        "rating": 5
+      },
+      {
+        "text": "両目のICLを施術頂きました。丁寧にご対応頂き、不安なく手術に臨めました。お陰様で快適に過ごさせていただいております。引き続きよろしくお願いします。",
+        "author": "匿名"
+      },
+      {
+        "text": "インフォームドコンセントの質がとても高い医院です。医療知識がない私でも考えられる選択肢についての説明がわかりやすく行われ、最善の選択ができました。市川先生に広く深い知見と尚も患者にとってより良い選択提供の追求は、再手術が必要でした私にとって本当に心強いものでした。見えないことによる心身への影響も大きく、今回、再手術を受けていただき、大きく改善したことは、患者にとって大きくQOLを上げるものでした。本当にありがとうございます。",
+        "author": "匿名",
+        "rating": 5
+      },
+      {
+        "text": "こちらのクリニックでiclを入れてもらいました。クリニックは品川駅から五分程度の立地にありアクセスも良好です。院内は綺麗で落ち着いた感じで検査などを進めていただけました。私の場合は初回の無料検査から正味4週間弱で手術まで行っていただきました。術後の経過も良好で裸眼で見えるのがとても快適です。この度はありがとうございました。",
+        "author": "匿名"
+      },
+      {
+        "text": "医師の説明は明快であり、安心してお願いできました。自由診療ならではのレベルの高いホスピタリティを提供していただきました。30数年前に白内障を患い、人工水晶体挿入の準備状態のまま経過していたところ、こちらではその再手術を快く引き受けてくださり、個人差はあることとは思いますが、術後の経過も問題なく日々過ごしております。",
+        "author": "匿名"
+      }
+    ],
+    "tagline": "一生よく見える目を、確かな技術と精密検査で。",
+    "features": [
+      "日本国内に2名しかいないICLシニアエキスパートインストラクターが在籍（スターサージカル社認定）",
+      "術後の過矯正を防ぐため、術前検査を2回実施する精密な検査体制",
+      "従来のICLに加え、EDOF・IPCLなど老視対応レンズにも対応",
+      "デジタル顕微鏡×3D 4Kモニターによる「ヘッドアップ手術」で精密・安定した手術",
+      "レンズ入れ替え・取り出しが術後3年以内無料保証",
+      "完全予約制",
+      "品川駅港南口直結・アクセス良好",
+      "英語対応スタッフが常駐",
+      "現金・各種クレジットカード・電子マネー・QR決済対応",
+      "車椅子対応エントランス・トイレ",
+      "無料Wi-Fi"
+    ],
+    "services": [
+      "ICL（近視・乱視・遠視矯正）",
+      "老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）",
+      "EDOF（焦点深度拡張型眼内レンズ）",
+      "日帰り白内障手術",
+      "白内障治療（多焦点・EDOFレンズ）",
+      "白内障治療（LAL）",
+      "眼内レンズ入れ替え手術",
+      "無料適応検査・カウンセリング"
+    ],
+    "brandName": "グランドセントラルタワーTokyoアイクリニック",
+    "toneManner": "専門的で信頼感があり、かつ患者の不安に寄り添う丁寧で落ち着いた文体。医療の正確さを保ちつつ、専門用語には平易な補足を添えて安心感を与える。",
+    "serviceAreas": [
+      "東京都港区",
+      "品川駅周辺",
+      "東京都全域"
+    ],
+    "businessHours": "月曜日: 定休日 / 火曜日: 定休日 / 水曜日: 10:00〜18:00 / 木曜日: 10:00〜18:00 / 金曜日: 10:00〜18:00 / 土曜日: 10:00〜18:00 / 日曜日: 10:00〜13:00",
+    "problemSolution": "「近視・老眼・白内障で見えづらい」「手術が不安」「どの治療が自分に合うのか分からない」という悩みに対し、経験豊富な専門医が2回の術前検査と丁寧なインフォームドコンセントで一人ひとりに最適な選択肢を提案。ICLから多焦点/EDOF/LAL白内障治療まで幅広く対応し、術後3年以内の無料保証で長期的な安心も提供します。",
+    "conceptStatement": "「一生、よく見える目」を届けるために。日本国内に2名しかいないICLシニアエキスパートインストラクターが在籍する、品川駅直結の完全予約制眼科クリニックです。ICL・老視対応ICL・多焦点/EDOF/LALによる白内障治療まで、患者一人ひとりの目とライフスタイルに合わせた選択肢を提案。術前検査を2回行う精密な検査体制と、術後3年以内のレンズ入れ替え・取り出し無料保証で、手術前から術後まで長く安心してお任せいただけます。丁寧なカウンセリングと明快な説明で、不安なく最善の視力改善へ導きます。",
+    "valueProposition": "日本に2名しかいないICLシニアエキスパートインストラクター（スターサージカル社認定）が執刀。術前検査を2回実施して過矯正を防ぐ精密な検査体制、デジタル顕微鏡×3D 4Kモニターによるヘッドアップ手術、術後3年以内のレンズ入れ替え・取り出し無料保証まで備えます。品川駅港南口直結でアクセス良好、英語対応スタッフも常駐し、国内外の患者が安心して選べる眼科です。"
+  },
+  "nap_sot": {
+    "name": "医療法人いさな会_ICL_LP",
+    "phone": "0120-210-109",
+    "address": "東京都港区港南2-16-4 品川グランドセントラルタワー16階",
+    "conflicts": [
+      {
+        "field": "name",
+        "values": [
+          {
+            "value": "医療法人いさな会_ICL_LP",
+            "source": "manual"
+          },
+          {
+            "value": "グランドセントラルタワーTokyoアイクリニック",
+            "source": "gbp"
+          }
+        ]
+      },
+      {
+        "field": "address",
+        "values": [
+          {
+            "value": "東京都港区港南2-16-4 品川グランドセントラルタワー16階",
+            "source": "manual"
+          },
+          {
+            "value": "日本、〒108-0075 東京都港区港南２丁目１６−４ 16階",
+            "source": "gbp"
+          }
+        ]
+      },
+      {
+        "field": "phone",
+        "values": [
+          {
+            "value": "0120-210-109",
+            "source": "manual"
+          },
+          {
+            "value": "+81 3-6433-0750",
+            "source": "gbp"
+          }
+        ]
+      }
+    ],
+    "resolvedFrom": {
+      "name": "manual",
+      "phone": "manual",
+      "address": "manual"
+    }
+  },
+  "menu_items": [],
+  "external_website_url": "https://tokyoeyeclinic.com/icl-lp/",
+  "alternate_name": null,
+  "sns_youtube": null,
+  "sns_tiktok": null,
+  "google_rating": 4.8,
+  "google_review_count": 32,
+  "place_review_texts": [],
+  "meta_description": "「品川駅直結、品川グランドセントラルタワー16階にある完全自費診療の眼科クリニック。ICL専門医が執刀するICL・老視用ICL手術、日帰り白内障手術、多焦点/EDOF/LALなど最先端の眼内レンズ治療を提供」など",
+  "column_strategy": {},
+  "dashboard_image_url": null,
+  "meo_areas": [],
+  "kv_timeofday_enabled": true,
+  "kv_timeofday_cutoffs": null,
+  "citations": null
+}

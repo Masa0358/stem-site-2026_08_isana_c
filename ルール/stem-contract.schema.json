@@ -1,0 +1,338 @@
+{
+  "$comment": "AUTO-GENERATED from src/lib/marker-contract.ts (MARKER_CONTRACT). Do not edit by hand. regex(source+flags) は Stem の取込ゲート validateSiteHooks(site-hook-validator.ts) の RE と機械同期。strength/requires/combinator 等の rule は文書値(Gate レビューで挙動と突合)。解釈規則は marker-contract.ts の冒頭コメント参照。making 側 stem-audit はこの JSON を SoT として読む。",
+  "version": 1,
+  "source": "src/lib/site-hook-validator.ts",
+  "markers": [
+    {
+      "id": "head",
+      "kind": "structural",
+      "scope": "page",
+      "strength": "error",
+      "marker": {
+        "source": "<head[\\s>]",
+        "flags": "i"
+      },
+      "description": "全ページに <head> が必須(metadata/JSON-LD の置き場)。"
+    },
+    {
+      "id": "jsonld",
+      "kind": "structural",
+      "scope": "page",
+      "strength": "warn",
+      "marker": {
+        "source": "<script[^>]*type\\s*=\\s*[\"']application\\/ld\\+json[\"']",
+        "flags": "i"
+      },
+      "description": "JSON-LD(application/ld+json)推奨(AIO品質)。"
+    },
+    {
+      "id": "speakable",
+      "kind": "structural",
+      "scope": "page",
+      "strength": "warn",
+      "trigger": {
+        "source": "\\[data-speakable\\]",
+        "flags": "i"
+      },
+      "marker": {
+        "source": "data-speakable\\b",
+        "flags": "i"
+      },
+      "description": "speakable の cssSelector に [data-speakable] があるのに可視要素へ data-speakable が無いと効かない。"
+    },
+    {
+      "id": "meta-description",
+      "kind": "structural",
+      "scope": "top",
+      "strength": "warn",
+      "marker": {
+        "source": "<meta[^>]*name\\s*=\\s*[\"']description[\"'][^>]*>",
+        "flags": "i"
+      },
+      "description": "TOP の meta description 推奨。"
+    },
+    {
+      "id": "reviews",
+      "kind": "marker",
+      "scope": "page",
+      "strength": "error",
+      "marker": {
+        "source": "data-stem-reviews\\b",
+        "flags": "i"
+      },
+      "requires": [
+        {
+          "source": "<template[^>]*data-stem-review(?![\\w-])",
+          "flags": "i"
+        },
+        {
+          "source": "data-stem-review-list\\b",
+          "flags": "i"
+        }
+      ],
+      "description": "data-stem-reviews があるなら <template data-stem-review> と [data-stem-review-list] が必須。"
+    },
+    {
+      "id": "instagram",
+      "kind": "marker",
+      "scope": "page",
+      "strength": "error",
+      "marker": {
+        "source": "data-stem-instagram\\b",
+        "flags": "i"
+      },
+      "requires": [
+        {
+          "source": "<template[^>]*data-stem-ig\\b",
+          "flags": "i"
+        },
+        {
+          "source": "data-stem-ig-list\\b",
+          "flags": "i"
+        }
+      ],
+      "description": "data-stem-instagram があるなら <template data-stem-ig> と [data-stem-ig-list] が必須。"
+    },
+    {
+      "id": "form",
+      "kind": "marker",
+      "scope": "page",
+      "strength": "error",
+      "marker": {
+        "source": "<form[^>]*data-stem-form\\b",
+        "flags": "i"
+      },
+      "requiredFields": [
+        "name",
+        "email",
+        "message"
+      ],
+      "description": "<form data-stem-form> があるなら name/email/message 入力が必須(送信bodyが空になる)。"
+    },
+    {
+      "id": "variants",
+      "kind": "marker",
+      "scope": "page",
+      "strength": "error",
+      "marker": {
+        "source": "data-stem-variants\\b",
+        "flags": "i"
+      },
+      "minChildren": 2,
+      "description": "data-stem-variants があるなら data-stem-variant の子が2個以上必須(切替が効かない)。子は data-stem-variant= を数える。"
+    },
+    {
+      "id": "faq-two-layer",
+      "kind": "marker",
+      "scope": "page",
+      "strength": "warn",
+      "description": "FAQPage JSON-LD の質問が可視本文に無い=両層死蔵の恐れ(warn・機能は壊れない)。"
+    },
+    {
+      "id": "columns-box",
+      "kind": "surface",
+      "scope": "site",
+      "strength": "warn",
+      "enforceUpgradable": true,
+      "requiresStrength": "warn",
+      "marker": {
+        "source": "\\bdata-stem-columns\\b",
+        "flags": "i"
+      },
+      "requires": [
+        {
+          "source": "<template[^>]*\\bdata-stem-column(?![\\w-])",
+          "flags": "i"
+        }
+      ],
+      "description": "コラムの器 data-stem-columns がどのページにも無いと SEO コラムが載らない(箱欠落=warn・enforce時error昇格)。箱があるがテンプレ(<template data-stem-column>)無しは常に warn。"
+    },
+    {
+      "id": "column-list-grid",
+      "kind": "surface",
+      "scope": "site",
+      "strength": "warn",
+      "marker": {
+        "source": "\\bdata-stem-column-list\\b",
+        "flags": "i"
+      },
+      "description": "making 構造の一覧グリッド data-stem-column-list。これがある箱は SSR が『箱ごと上書き』せずマウント内側に注入するため、対で data-stem-column-detail-mount が要る(下記)。単独欠落は問題ではないので warn。"
+    },
+    {
+      "id": "column-detail-mount",
+      "kind": "surface",
+      "scope": "site",
+      "strength": "warn",
+      "marker": {
+        "source": "\\bdata-stem-column-detail-mount\\b",
+        "flags": "i"
+      },
+      "description": "data-stem-column-list を持つ箱に data-stem-column-detail-mount が無いと、記事詳細のSSRが行われず、JSを実行しないAIクローラーから記事が読めない(両層原則違反)。-list が無い箱は箱ごと上書き経路で本文が入るため対象外。当面 warn。"
+    },
+    {
+      "id": "cms-surface",
+      "kind": "surface",
+      "scope": "site",
+      "strength": "warn",
+      "combinator": "any",
+      "marker": {
+        "source": "\\bdata-stem-topics\\b",
+        "flags": "i"
+      },
+      "requires": [
+        {
+          "source": "\\bdata-stem-events\\b",
+          "flags": "i"
+        }
+      ],
+      "description": "お知らせ/イベントの器(data-stem-topics または data-stem-events)がどこにも無いと運用のCMS投稿が載らない(いずれか一方あればOK・warn)。"
+    },
+    {
+      "id": "citations-box",
+      "kind": "surface",
+      "scope": "site",
+      "strength": "warn",
+      "marker": {
+        "source": "\\bdata-stem-citations(?![\\w-])",
+        "flags": "i"
+      },
+      "description": "サイテーション(Apple Maps/Yelp 等)の可視リンク置き場 data-stem-citations。箱があれば Stem が配信時に『登録済み』のリンク列を差し込む(テンプレ不要)。構造化データの sameAs と同じ集合を可視側にも出すための箱。 **現状この項目に対する取込ゲートの検査は無い**(箱の有無は取込を止めない/warn も出さない)。 検査しない理由: 箱が要るかどうかは『そのサイトにサイテーションが登録されているか』(DB側の状態)で決まるが、validateSiteHooks は HTML しか受け取らないため判定できない。 無条件に warn を出すと、サイテーションを登録する予定の無いサイトでも恒久的に鳴り続ける。 strength は将来 DB 状態を見る検査を足す場合の既定値であり、現時点の挙動を表すものではない。"
+    },
+    {
+      "id": "cv-surface",
+      "kind": "surface",
+      "scope": "site",
+      "strength": "warn",
+      "combinator": "any",
+      "marker": {
+        "source": "\\bdata-stem-cv\\b",
+        "flags": "i"
+      },
+      "requires": [
+        {
+          "source": "<a[^>]+href\\s*=\\s*[\"']tel:",
+          "flags": "i"
+        },
+        {
+          "source": "<a[^>]+href\\s*=\\s*[\"']mailto:",
+          "flags": "i"
+        }
+      ],
+      "description": "CV導線(data-stem-cv / tel: / mailto:)がどのページにも無いとコンバージョンが1件も計測できない(いずれか一つあればOK・warn)。tel:/mailto: は共通GTMコンテナのトリガーが無条件で拾うのでマーカー不要。予約サイトへの外部リンク等、URLの形では判断できない導線には data-stem-cv を付ける。"
+    },
+    {
+      "id": "nap-fields",
+      "kind": "surface",
+      "scope": "site",
+      "strength": "warn",
+      "marker": {
+        "source": "\\bdata-stem-nap\\s*=\\s*[\"']([^\"']*)[\"']",
+        "flags": "gi"
+      },
+      "allowedFields": [
+        "name",
+        "address",
+        "phone",
+        "email",
+        "hours"
+      ],
+      "description": "data-stem-nap の field が許容外(name/address/phone/email/hours 以外)だと差し替わらない(warn)。"
+    },
+    {
+      "id": "top-page",
+      "kind": "global",
+      "scope": "global",
+      "strength": "error",
+      "description": "TOPページ(index/home/top)が必須。"
+    },
+    {
+      "id": "non-empty",
+      "kind": "global",
+      "scope": "global",
+      "strength": "error",
+      "description": "有効なページが1枚以上必須。"
+    }
+  ],
+  "knownMarkers": {
+    "$comment": "取込ゲートが既知とみなす data-stem-* 名。 contract=RE(契約)由来 / runtimeInternal=ランタイム/エディタ内部属性。この和集合に無い data-stem-* は validateSiteHooks が warning する。",
+    "contract": [
+      "data-stem-citations",
+      "data-stem-column",
+      "data-stem-column-detail-mount",
+      "data-stem-column-list",
+      "data-stem-columns",
+      "data-stem-cv",
+      "data-stem-events",
+      "data-stem-form",
+      "data-stem-ig",
+      "data-stem-ig-list",
+      "data-stem-instagram",
+      "data-stem-nap",
+      "data-stem-review",
+      "data-stem-review-list",
+      "data-stem-reviews",
+      "data-stem-topics",
+      "data-stem-variants"
+    ],
+    "runtimeInternal": [
+      "data-stem-ab",
+      "data-stem-ab-group",
+      "data-stem-ab-type",
+      "data-stem-aim",
+      "data-stem-anim",
+      "data-stem-article-ld",
+      "data-stem-ba",
+      "data-stem-ba-clip",
+      "data-stem-ba-line",
+      "data-stem-benchcss",
+      "data-stem-col-filter",
+      "data-stem-column-detail",
+      "data-stem-column-related",
+      "data-stem-editmode",
+      "data-stem-enhance-chat",
+      "data-stem-enhance-grain",
+      "data-stem-enhance-hover",
+      "data-stem-enhance-lenis",
+      "data-stem-enhance-personalize",
+      "data-stem-enhance-scrollanim",
+      "data-stem-fact",
+      "data-stem-fallback",
+      "data-stem-form-error",
+      "data-stem-form-success",
+      "data-stem-hover",
+      "data-stem-id",
+      "data-stem-in-view",
+      "data-stem-instagram-runtime",
+      "data-stem-kv-tod",
+      "data-stem-kw",
+      "data-stem-label",
+      "data-stem-loader-runtime",
+      "data-stem-openbadge",
+      "data-stem-openlabel",
+      "data-stem-rating",
+      "data-stem-related",
+      "data-stem-related-item",
+      "data-stem-reveal-runtime",
+      "data-stem-review-count",
+      "data-stem-reviews-runtime",
+      "data-stem-runtimes",
+      "data-stem-sec-label",
+      "data-stem-sec-sel",
+      "data-stem-section",
+      "data-stem-sel",
+      "data-stem-slot",
+      "data-stem-ssr",
+      "data-stem-text-field",
+      "data-stem-text-label",
+      "data-stem-text-section",
+      "data-stem-timeofday",
+      "data-stem-topic",
+      "data-stem-variant",
+      "data-stem-variant-match",
+      "data-stem-variant-param",
+      "data-stem-variant-strategy",
+      "data-stem-variant-weight",
+      "data-stem-variant-when"
+    ]
+  }
+}

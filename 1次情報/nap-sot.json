@@ -1,0 +1,51 @@
+{
+  "name": "医療法人いさな会_ICL_LP",
+  "phone": "0120-210-109",
+  "address": "東京都港区港南2-16-4 品川グランドセントラルタワー16階",
+  "conflicts": [
+    {
+      "field": "name",
+      "values": [
+        {
+          "value": "医療法人いさな会_ICL_LP",
+          "source": "manual"
+        },
+        {
+          "value": "グランドセントラルタワーTokyoアイクリニック",
+          "source": "gbp"
+        }
+      ]
+    },
+    {
+      "field": "address",
+      "values": [
+        {
+          "value": "東京都港区港南2-16-4 品川グランドセントラルタワー16階",
+          "source": "manual"
+        },
+        {
+          "value": "日本、〒108-0075 東京都港区港南２丁目１６−４ 16階",
+          "source": "gbp"
+        }
+      ]
+    },
+    {
+      "field": "phone",
+      "values": [
+        {
+          "value": "0120-210-109",
+          "source": "manual"
+        },
+        {
+          "value": "+81 3-6433-0750",
+          "source": "gbp"
+        }
+      ]
+    }
+  ],
+  "resolvedFrom": {
+    "name": "manual",
+    "phone": "manual",
+    "address": "manual"
+  }
+}
