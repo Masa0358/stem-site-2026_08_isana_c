@@ -95,6 +95,10 @@ Stem（一次生成）        → Stem-making（清書）          → Stem（�
 - [ ] robots.txt が主要 AI クローラを Allow、Sitemap 行が**自サイト URL**
 - [ ] llms.txt / llms-full.txt が業態を正しく説明（他サイトの説明を流用しない）
 - [ ] sitemap にコラム URL が lastmod 付きで載る
+  - **`<lastmod>`**: `columns.refreshed_at ?? created_at`。`refreshed_at` は現状どこからも書かれないので実質 `created_at`。
+    NULL を渡すと `<lastmod>` ごと出ない（嘘の日付を送らないため）。
+  - **`/index` 正規化**: sitemap が送る URL と配信 canonical は**同じ関数**（`src/lib/seo/canonical-path.ts` の `stripIndexSuffix`）を通す。
+    片方だけ直すと `/en/index` と `/en` がズレ、GSC が「代替ページ（適切な canonical タグあり）」として除外する（2026-08-02〜08-13 に9サイトで発生）。
 
 ### フック残存（清書後に必須）
 - [ ] JSON-LD `<script>` 注入点が残っている
@@ -243,7 +247,13 @@ making: gh release create vX.Y（package-zip.yml が site.zip を自動添付）
 - **配信エンドポイント**: `GET /api/{siteId}/serve/{...path}` … siteId + path から該当ページのモック HTML を解決し、**内部リンク（`<a>`/`<area>` の `href`）をこのエンドポイント上のクリーンパスへ書き換えて** `text/html` で返す。→ `news.html`→`/api/{siteId}/serve/news`、`column.html?slug=x`→`?slug=x` 保持、`en/faq.html`→`/api/{siteId}/serve/en/faq`、`#anchor` 保持。アセットは取込時に絶対URL化済み。**全ページ・内部ナビが本番同等に動く**。
   - **リンク書換は `<script>`/`<style>` の中身を対象外にする**（JS 文字列内の `<a href="?slug=">` 等を壊さない）。ランタイムが動的に作る相対リンク（`?slug=`）は配信先のクリーンURLに相対解決され、`/api/serve`・`/site` のどちらでも正しく動く。
 - **恒久・公開URL**: `GET /site/{siteId}/{...path}` … **トークン不要・認証不要の永続URL**（`/share?token=` は期限付き=一時的なのに対し、こちらは恒久）。同じ site-serve ロジックで全ページ配信し、内部リンクは `/site/{siteId}/{path}` に書き換える。middleware が `/site/` を未認証許可＋relaxCdn（cdnjs/GSAP・supabase CSS 許可）にし、`X-Robots-Tag: noindex` で顧客本番ドメインと検索競合させない。
-- **path 規約**（site_pages と一致）: TOP(ja index)=`""`(page_id=null) / ja 下層=`/{slug}` / en 下層=`/en/{slug}` / en TOP=`/en/index`。
+- **path 規約**（site_pages と一致）: **ルートロケール**の TOP=`""`(page_id=null) / ルートロケールの下層=`/{slug}` / 非ルートロケールの下層=`/{locale}/{slug}` / 非ルートロケールの TOP=`/{locale}/index`。
+  - **ルートロケールは ja とは限らない。** 取込時に「ルート直下 index.html の `<html lang>`」から決まり、`site_pages.locale` に保存される。
+    実例: kamura はルート=ja・`/en/` が en。**ninja-kabukitokyo.com はルート=en・`/ja/` が ja**（逆構成）。
+  - **ja を決め打ちしてはいけない。** 2026-08-13 の監査で、sitemap/llms.txt の生成が `locale==="ja"` をルート扱いしていたため、
+    ninja の EN記事18本が存在しない `/en/column?slug=` として出力されて**全部404**になり、実在する JA記事18本は**1本も載っていなかった**
+    （GSC のインデックス通知の主因）。判定は必ず `site_pages` の**実在行**から引くこと（`src/lib/hosted-seo-files.ts` の `resolveColumnListPath`）。
+  - **一覧ページが実在しない locale の記事URLは出さない。** 配信は path 完全一致で解決するので、推測でURLを組むと sitemap に404が載る。
 - **認可 2 系統**: ①**共有リンク** `/share/{siteId}?token=` … token を serve が検証し **cookie 化** → 以降のクリーンURL遷移を認可（リンクから token を外すので runtime 生成の `?slug=` 相対リンクも壊れない）。②**ログイン顧客/LH**（`/portal` サイト確認）… `requireSiteAccess` の session 認可。
 - **CSP**: `/api/**` は middleware 対象外なので serve が `SERVE_CSP` を response header で付与（supabase アセット/フォント・Google Maps 等を許可、`frame-ancestors 'self'` で same-origin iframe 限定）。
 - **再帰描画バグの恒久対策**: 旧実装は alias/preview_url を iframe していたが、未デプロイ時 alias が Stem アプリ（ポータル）に解決し「サイト確認の中にサイト確認」が再帰した。**モックがあれば serve を使う**ことで解消（alias/preview は「モックが無く外部デプロイ済み」の時のみ）。
