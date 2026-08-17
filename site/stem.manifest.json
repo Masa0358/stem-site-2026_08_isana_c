@@ -3,7 +3,10 @@
   "siteType": "lp",
   "siteId": "isana-icl",
   "entry": "index.html",
-  "locales": ["ja"],
+  "locales": [
+    "ja",
+    "en"
+  ],
   "abTest": true,
   "keywords": [
     "ICL",
@@ -23,7 +26,26 @@
     "品川 眼科"
   ],
   "pages": [
-    { "path": "index.html", "title": "トップ", "role": "home" }
+    {
+      "path": "index.html",
+      "title": "トップ",
+      "role": "home"
+    },
+    {
+      "path": "column.html",
+      "title": "コラム",
+      "role": "column"
+    },
+    {
+      "path": "en/index.html",
+      "title": "Top (EN)",
+      "role": "home"
+    },
+    {
+      "path": "en/column.html",
+      "title": "Column (EN)",
+      "role": "column"
+    }
   ],
   "sections": [
     "hero",
