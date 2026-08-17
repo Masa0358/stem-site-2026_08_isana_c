@@ -3,7 +3,6 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/>
-<script src="https://cdn.tailwindcss.com"></script>
 <meta charset="utf-8"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -14,6 +13,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;family=Noto+Serif+JP:wght@300;400;500;600;700&amp;family=Shippori+Mincho:wght@600;700;800&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
 <link as="image" fetchpriority="high" href="images/mv/mv.webp" rel="preload"/>
 <style>
+  /* Tailwind Play CDN を撤去したため、残っていたユーティリティを素のCSSで置き換える
+     （公開前ゲート：Play CDN はランタイム生成で LCP を落とすため本番禁止） */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background-color: #faf8f3; color: #2b2a26;
+    font-family: "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  img, svg, picture { max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  table { border-collapse: collapse; }
+  button { font: inherit; color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .sr-only:focus { position: absolute; z-index: 50; top: 8px; left: 8px; width: auto; height: auto;
+    padding: 8px 14px; margin: 0; overflow: visible; clip: auto; white-space: normal;
+    background: #241812; color: #fff; }
   html { scroll-behavior: smooth; }
   body { -webkit-font-smoothing: antialiased; }
   .u-line { position: relative; }
@@ -988,11 +1004,11 @@
   }
 </style>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"/><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" property="og:title"/><meta content="医療・クリニック — LP型" property="og:description"/><meta content="website" property="og:type"/><meta content="医療法人いさな会_ICL_LP" property="og:site_name"/><meta content="ja_JP" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" name="twitter:title"/><meta content="医療・クリニック — LP型" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "#org", "name": "医療法人いさな会_ICL_LP", "description": "医療・クリニック — LP型", "telephone": "0120-210-109", "address": {"@type": "PostalAddress", "addressCountry": "JP", "streetAddress": "東京都港区港南2-16-4 品川グランドセントラルタワー16階"}, "openingHours": "月曜日: 定休日 / 火曜日: 定休日 / 水曜日: 10:00〜18:00 / 木曜日: 10:00〜18:00 / 金曜日: 10:00〜18:00 / 土曜日: 10:00〜18:00 / 日曜日: 10:00〜13:00", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Wednesday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "10:00", "closes": "18:00"}], "knowsAbout": ["クリニック", "診察", "予約", "治療", "保険診療", "自由診療", "カウンセリング", "初診", "再診", "セカンドオピニオン", "オンライン診療", "夜間診療"], "areaServed": ["東京都港区", "品川駅周辺", "東京都全域"], "priceRange": "¥¥", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "医療法人いさな会_ICL_LP メニュー・サービス", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（近視・乱視・遠視矯正）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "EDOF（焦点深度拡張型眼内レンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "日帰り白内障手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "無料適応検査・カウンセリング"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（眼内コンタクトレンズ）手術"}, "price": "要相談（初診無料検査あり）", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視用ICL手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "初回無料検査・カウンセリング"}, "price": "無料", "priceCurrency": "JPY"}]}}, {"@type": "Person", "name": "市川一夫", "jobTitle": "主任執刀医／シニアエキスパートインストラクター", "description": "日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる白内障の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。", "worksFor": {"@id": "#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "予約なしで受診できますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "初診の方もご予約をお願いしております。Web予約または電話で事前にご連絡ください。"}}, {"@type": "Question", "name": "保険診療は可能ですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "保険診療と自由診療の両方を行っております。詳細は診察時にご説明いたします。"}}, {"@type": "Question", "name": "初診時に必要な持ち物は？ +", "acceptedAnswer": {"@type": "Answer", "text": "保険証、お薬手帳、紹介状（お持ちの方）をご持参ください。"}}, {"@type": "Question", "name": "駐車場はありますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "クリニック専用の駐車場を完備しております。受付時にご確認ください。"}}, {"@type": "Question", "name": "無料の適応検査は本当に無料ですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい。ICLや白内障治療の適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。"}}, {"@type": "Question", "name": "どの治療が自分に合うか分かりません。 +", "acceptedAnswer": {"@type": "Answer", "text": "ご安心ください。経験豊富な専門医が、目の状態とライフスタイルをもとに、ICLから多焦点・EDOF・LAL白内障治療まで最適な選択肢を明快にご提案します。まずはご相談ください。"}}, {"@type": "Question", "name": "術前検査はなぜ2回行うのですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "術後の過矯正（矯正しすぎ）を防ぐため、2回の検査で最適なレンズと度数を慎重に決定します。精度へのこだわりの一つです。"}}, {"@type": "Question", "name": "手術後の保証はありますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい。レンズの入れ替え・取り出しは術後3年以内無料保証です。長期的な安心をお約束します。"}}, {"@type": "Question", "name": "セカンドオピニオンの相談はできますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい、セカンドオピニオンのご相談も承っております。主任執刀医が広く深い知見で最善の選択肢をご提示します。ご予約のうえご来院ください。"}}, {"@type": "Question", "name": "「ヘッドアップ手術」とは何ですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "デジタル顕微鏡を用い、顕微鏡を覗くのではなく3D 4Kモニターの映像を見ながら行う手術です。精密で安定した手術が可能になります。"}}, {"@type": "Question", "name": "支払い方法は何が使えますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "現金、各種クレジットカード、電子マネー、QRコード決済に対応しております。"}}, {"@type": "Question", "name": "場所と診療時間を教えてください。 +", "acceptedAnswer": {"@type": "Answer", "text": "品川駅港南口直結、港区の品川グランドセントラルタワー16階です。診療は水〜土 10:00〜18:00、日 10:00〜13:00。月・火は定休日です。"}}, {"@type": "Question", "name": "日本語が不安でも受診できますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい。英語対応スタッフが常駐しておりますので、国内外の患者さまが安心して検査・治療を受けていただけます。"}}, {"@type": "Question", "name": "白内障手術は日帰りできますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい、日帰り白内障手術に対応しています。入院せずその日のうちに完了でき、負担を抑えられます。詳細は検査時にご説明します。"}}, {"@type": "Question", "name": "オンライン診療には対応していますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "検査・手術はご来院が必要です。ご予約や検査・治療内容に関するお問い合わせは、お電話（0120-210-109）でも承っております。"}}]}, {"@type": "WebPage", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", "h2", "[data-scroll-section='hero']"]}, "url": ""}]}</script><style data-stem-loader-runtime>#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style></head>
-<body class="font-sans bg-[#faf8f3] text-[#2b2a26] antialiased"><div id="stem-loader" aria-hidden="true"><div class="stem-loader-inner"><img alt="" class="tec-loader-logo" height="47" src="images/common/logo.svg" width="324"/><span aria-hidden="true" class="tec-loader-rule"></span><span class="tec-loader-en">Grand Central Tower Tokyo Eye Clinic</span></div></div><div aria-hidden="true" id="tec-loader"><div class="tec-loader-inner">
+<body><div id="stem-loader" aria-hidden="true"><div class="stem-loader-inner"><img alt="" class="tec-loader-logo" height="47" src="images/common/logo.svg" width="324"/><span aria-hidden="true" class="tec-loader-rule"></span><span class="tec-loader-en">Grand Central Tower Tokyo Eye Clinic</span></div></div><div aria-hidden="true" id="tec-loader"><div class="tec-loader-inner">
 <img alt="" class="tec-loader-logo" height="47" src="images/common/logo.svg" width="324"/>
 <span aria-hidden="true" class="tec-loader-rule"></span>
 <span class="tec-loader-en">Grand Central Tower Tokyo Eye Clinic</span>
-</div></div><a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-2" href="#main">本文へスキップ</a>
+</div></div><a class="sr-only" href="#main">本文へスキップ</a>
 <header class="tec-header">
 <div class="tec-header__row">
 <a aria-current="page" class="tec-logo" href="/">
@@ -1031,6 +1047,7 @@
 <li><a data-en="FAQ" href="#faq">FAQ</a></li>
 <li><a data-en="Access" href="#access">アクセス</a></li>
 <li><a data-en="Contact" href="#cta">お問合せ</a></li>
+<li><a data-en="Column" href="column.html">コラム</a></li>
 </ul>
 <div class="tec-drawer__cta">
 <a class="tec-resv _web" href="https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5" rel="noopener" target="_blank">
@@ -1912,6 +1929,7 @@
 <li><a data-en="Fees" href="#cost">検査・手術費用</a></li>
 <li><a data-en="FAQ" href="#faq">よくある質問</a></li>
 <li><a data-en="Access" href="#access">アクセス</a></li>
+<li><a data-en="Column" href="column.html">コラム</a></li>
 </ul>
 <div class="tec-footer__cta">
 <a class="tec-resv _web" data-stem-cv="footer-web-reserve" href="https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5" rel="noopener" target="_blank">
