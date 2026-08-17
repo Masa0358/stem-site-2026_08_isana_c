@@ -1,0 +1,41 @@
+{
+  "stemReady": "1.0",
+  "siteType": "lp",
+  "siteId": "isana-icl",
+  "entry": "index.html",
+  "locales": ["ja"],
+  "abTest": true,
+  "keywords": [
+    "ICL",
+    "眼内コンタクトレンズ",
+    "ICL 品川",
+    "老視 ICL",
+    "EDOF",
+    "IPCL",
+    "有水晶体眼内レンズ",
+    "ICL 費用",
+    "ICL 適応検査",
+    "近視 矯正 手術",
+    "乱視 矯正",
+    "多焦点眼内レンズ",
+    "白内障 日帰り手術",
+    "シニアエキスパートインストラクター",
+    "品川 眼科"
+  ],
+  "pages": [
+    { "path": "index.html", "title": "トップ", "role": "home" }
+  ],
+  "sections": [
+    "hero",
+    "offer",
+    "points",
+    "reserve",
+    "about-icl",
+    "surgeon",
+    "flow",
+    "cost",
+    "faq",
+    "access",
+    "cta"
+  ]
+}
