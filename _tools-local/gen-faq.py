@@ -217,8 +217,16 @@ def sub1(s, old, new, label):
 MAIN_RE = re.compile(r'<main class="tec-column" id="main">.*?</main>', re.S)
 LD_RE = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
 FAQRT_RE = re.compile(r'<script data-tec-faq-runtime[^>]*>.*?</script>\n?', re.S)
-LOADERRT_RE = re.compile(r'<script data-tec-loader-runtime[^>]*>.*?</script>\n?', re.S)
-TECLOADER_RE = re.compile(r'<div aria-hidden="true" id="tec-loader">.*?</div></div>', re.S)
+# ローディング演出は TOP だけに置く（_tools-local/strip-loaders.py と同じ定義）
+LOADER_PATTERNS = [
+    re.compile(r'<div aria-hidden="true" id="tec-loader">.*?</div></div>', re.S),
+    re.compile(r'<script data-tec-loader-runtime[^>]*>.*?</script>\n?', re.S),
+    re.compile(r'<div id="stem-loader"[^>]*>.*?</div></div>', re.S),
+    re.compile(r'<style data-stem-loader-runtime[^>]*>.*?</style>', re.S),
+    re.compile(r'<script data-stem-loader-runtime[^>]*>.*?</script>\n?', re.S),
+    re.compile(r'\n  /\* =+\n     ローディング\n.*?'
+               r'@media \(prefers-reduced-motion: reduce\) \{\n    #tec-loader \{ display: none; \}\n  \}\n', re.S),
+]
 
 TITLE_JA = "よくある質問（FAQ）50問｜品川・港区の眼科 グランドセントラルタワー Tokyoアイクリニック"
 TITLE_EN = "FAQ — 50 questions answered | Grand Central Tower Tokyo Eye Clinic, Shinagawa"
@@ -293,12 +301,13 @@ def build_page(en):
     if '.tec-column' in h or 'data-stem-column' in h:
         sys.exit('[FAIL] コラム由来の残骸がまだある')
 
-    # 死んだ FAQ ランタイムを落とす。#tec-loader（最低1.6秒）はサブページ遷移を遅くするので撤去（M9）
     h = FAQRT_RE.sub("", h)
-    h = LOADERRT_RE.sub("", h)
-    n = len(TECLOADER_RE.findall(h))
-    if n != 1: sys.exit(f"[FAIL] #tec-loader が {n} 件（1件でない）")
-    h = TECLOADER_RE.sub("", h, count=1)
+    # ローディング演出は TOP だけ。テンプレート(column)側から既に消えている場合もあるので
+    # 「1件あること」を前提にせず、あれば落とす（strip-loaders.py と同じ方針）。
+    for pat in LOADER_PATTERNS:
+        h = pat.sub("", h)
+    if 'id="tec-loader"' in h or 'id="stem-loader"' in h:
+        sys.exit("[FAIL] ローダーを落としきれていない")
 
     dst.write_text(h, encoding="utf-8")
     print(f"[ok] {dst.relative_to(SITE.parent)}  {len(h):,} bytes")

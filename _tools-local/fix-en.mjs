@@ -87,9 +87,23 @@ for (const [f, m] of Object.entries(META)) {
     if (!ok) unapplied.push(`${f}: ${sel} が期待値になっていない`);
   }
 
+  // 言語切替ボタン（2026-08-18 追加）。
+  // ボタンは「いま何語か」ではなく「押すと何語になるか」を出す。
+  //   日本語ページ → EN ／ 英語ページ → JP
+  // build-en.mjs は JA の DOM をそのまま複製するので、放っておくと英語ページにも
+  // 「EN」が出て、英語を見ている人に英語への切替を勧める状態になる。
+  const beforeLang = h;
+  h = h.replace(/<span data-lang-ja=""(?: hidden="")?>JP<\/span><span data-lang-en=""(?: hidden="")?>EN<\/span>/,
+                '<span data-lang-ja="">JP</span><span data-lang-en="" hidden="">EN</span>');
+  if (h === beforeLang && !/<span data-lang-ja="">JP<\/span><span data-lang-en="" hidden="">EN<\/span>/.test(h)) {
+    unapplied.push(`${f}: 言語切替ボタンを JP 表示にできなかった`);
+  }
+  // 英語ページの aria-label が日本語のままだと読み上げが日本語になる
+  h = h.replace(/<button aria-label="言語切替" class="tec-lang"/, '<button aria-label="Switch language" class="tec-lang"');
+
   writeFileSync(p, h);
   changed++;
-  console.log(`  ✓ en/${f} の head を英語化`);
+  console.log(`  ✓ en/${f} の head と言語切替ボタンを英語化`);
 }
 
 // **当たらなかった編集を黙って通さない。** build-en.mjs で同じ壊れ方をした（2026-08-17）。
