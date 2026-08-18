@@ -37,6 +37,16 @@
       "role": "column"
     },
     {
+      "path": "faq.html",
+      "title": "よくある質問",
+      "role": "faq"
+    },
+    {
+      "path": "privacy.html",
+      "title": "プライバシーポリシー",
+      "role": "legal"
+    },
+    {
       "path": "en/index.html",
       "title": "Top (EN)",
       "role": "home"
@@ -45,6 +55,16 @@
       "path": "en/column.html",
       "title": "Column (EN)",
       "role": "column"
+    },
+    {
+      "path": "en/faq.html",
+      "title": "FAQ (EN)",
+      "role": "faq"
+    },
+    {
+      "path": "en/privacy.html",
+      "title": "Privacy Policy (EN)",
+      "role": "legal"
     }
   ],
   "sections": [

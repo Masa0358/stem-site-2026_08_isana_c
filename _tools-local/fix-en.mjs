@@ -29,6 +29,23 @@ const META = {
       'Articles on ICL, presbyopia-correcting ICL and cataract treatment ' +
       `from ${CLINIC} in Shinagawa, Tokyo.`,
   },
+  // 2026-08-18 追加。プライバシーポリシー。
+  'privacy.html': {
+    title: `Privacy Policy | ${CLINIC}, Shinagawa`,
+    description:
+      `How ${CLINIC} in Minato-ku, Shinagawa, Tokyo handles personal information: ` +
+      'what we obtain, why we use it, third parties, outsourcing, external services, ' +
+      'and how to request disclosure or correction.',
+  },
+  // 2026-08-18 追加。登録しないと EN を再生成した瞬間に title/description が日本語へ戻る
+  // （このファイル冒頭に記録した 2026-08-17 の事故と同じ轍）。
+  'faq.html': {
+    title: `FAQ \u2014 50 questions answered | ${CLINIC}, Shinagawa`,
+    description:
+      'Fifty frequently asked questions about ICL, presbyopia-correcting ICL and cataract treatment, ' +
+      'answered by our eye clinic in Minato-ku, Shinagawa, Tokyo \u2014 ' +
+      'from screening and fees to surgery day and aftercare.',
+  },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,20 +59,33 @@ for (const [f, m] of Object.entries(META)) {
   if (!existsSync(p)) { unapplied.push(`${f}: en/ に存在しない（先に build-en.mjs を回す）`); continue; }
   let h = readFileSync(p, 'utf8');
 
-  // title
-  const beforeTitle = h;
-  h = h.replace(/<title([^>]*)>[\s\S]*?<\/title>/i, `<title$1>${esc(m.title)}</title>`);
-  if (h === beforeTitle) unapplied.push(`${f}: <title> を置換できなかった`);
+  // 「置換が起きたか」ではなく「置換後の値が期待どおりか」で判定する。
+  // 2026-08-18 修正（ゲート2 H-2）: 旧実装は h===before を失敗とみなしていたため、
+  // **すでに正しい head を持つページで必ず誤検知**し exit 1 で落ちていた（＝冪等でない）。
+  const want = (v) => esc(v);
 
-  // description（属性の順序を決め打ちにしない。content が先に来る書き方が実在する）
-  const beforeDesc = h;
-  h = h.replace(/<meta([^>]*)name="description"([^>]*)content="[^"]*"([^>]*)>/i,
-                `<meta$1name="description"$2content="${esc(m.description)}"$3>`);
-  if (h === beforeDesc) {
-    h = h.replace(/<meta([^>]*)content="[^"]*"([^>]*)name="description"([^>]*)>/i,
-                  `<meta$1content="${esc(m.description)}"$2name="description"$3>`);
+  // title
+  h = h.replace(/<title([^>]*)>[\s\S]*?<\/title>/i, `<title$1>${want(m.title)}</title>`);
+  if (!h.includes(`<title`) || !h.includes(want(m.title))) unapplied.push(`${f}: <title> が期待値になっていない`);
+
+  // meta 群（属性の順序を決め打ちにしない。content が先に来る書き方が実在する）
+  const metas = [
+    ['name="description"', m.description],
+    ['property="og:title"', m.title],
+    ['name="twitter:title"', m.title],
+    ['property="og:description"', m.description],
+    ['name="twitter:description"', m.description],
+  ];
+  for (const [sel, val] of metas) {
+    h = h.replace(new RegExp(`<meta([^>]*)${sel}([^>]*)content="[^"]*"([^>]*)>`, 'i'),
+                  `<meta$1${sel}$2content="${want(val)}"$3>`);
+    h = h.replace(new RegExp(`<meta([^>]*)content="(?!${want(val).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}")[^"]*"([^>]*)${sel}([^>]*)>`, 'i'),
+                  `<meta$1content="${want(val)}"$2${sel}$3>`);
+    // 期待値を持つ meta が実在することを確認する（順序どちらでもよい）
+    const ok = new RegExp(`<meta[^>]*${sel}[^>]*content="${want(val).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`, 'i').test(h)
+            || new RegExp(`<meta[^>]*content="${want(val).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*${sel}[^>]*>`, 'i').test(h);
+    if (!ok) unapplied.push(`${f}: ${sel} が期待値になっていない`);
   }
-  if (h === beforeDesc) unapplied.push(`${f}: meta description を置換できなかった`);
 
   writeFileSync(p, h);
   changed++;

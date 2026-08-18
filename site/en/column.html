@@ -605,31 +605,18 @@
   .tec-faq details[open] > summary .btn::after { transform: translate(-50%, -50%) rotate(180deg); }
   .tec-faq .a { margin: 0; padding: 0 clamp(8px, 2vw, 25px) clamp(20px, 2.4vw, 34px) clamp(2px, 1.6vw, 25px);
     font-size: clamp(14.5px, 1.18vw, 18px); line-height: 2.05; }
-  /* 最初の5問だけ表示し、残りは「もっと見る」で開く（JS不要の <details>） */
-  .tec-faq details:not(.tec-faq__more) { border-bottom: 1px solid #b7a99a; }
-  .tec-faq details.tec-faq__more { border: 0; margin-top: clamp(22px, 2.6vw, 36px);
-    display: flex; flex-direction: column; }
-  /* 開いたときは 残りの一覧 → ボタン の順に並べ、ボタンを末尾へ送る。
-     閉じると一覧が描画されないので、ボタンは元の位置に戻る。 */
-  .tec-faq__rest { order: 1; }
-  .tec-faq__more > summary { order: 2; }
-  .tec-faq__more > summary { display: flex; justify-content: center; padding: 0; cursor: pointer; }
-  .tec-faq__more > summary::-webkit-details-marker { display: none; }
-  .tec-faq__more .pill { display: inline-flex; align-items: center; gap: 12px; padding: clamp(12px, 1.3vw, 16px) clamp(26px, 3vw, 40px);
+  /* 「質問をすべて見る」＝ FAQ 専用ページ（faq.html）への導線。
+     以前はここでアコーディオンを開いて残り10問を出していたが、
+     50問を faq.html に集約したのでボタンは遷移リンクに変更した。 */
+  .tec-faq__more { display: flex; justify-content: center; margin-top: clamp(22px, 2.6vw, 36px); }
+  .tec-faq__morelink { display: inline-flex; }
+  .tec-faq__morelink .pill { display: inline-flex; align-items: center; gap: 12px; padding: clamp(12px, 1.3vw, 16px) clamp(26px, 3vw, 40px);
     border: 1px solid #b8863b; border-radius: 9999px; color: #744c00; font-size: clamp(14px, 1.15vw, 17px); font-weight: 700;
     letter-spacing: .08em; line-height: 1; transition: background-color .4s, color .4s; }
-  .tec-faq__more > summary:hover .pill { background-color: #b8863b; color: #fff; }
-  .tec-faq__more .ic { display: block; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-    transform: translateY(-2px) rotate(45deg); transition: transform .4s; }
-  .tec-faq__more[open] .ic { transform: translateY(1px) rotate(225deg); }
-  .tec-faq__more .l-close { display: none; }
-  .tec-faq__more[open] .l-more { display: none; }
-  .tec-faq__more[open] .l-close { display: inline; }
-  .tec-faq__more[open] > summary { margin-top: clamp(22px, 2.6vw, 36px); }
-  .tec-faq__rest details:first-of-type { border-top: 1px solid #b7a99a; }
-  /* 開いたときはボタン用の余白と重複する罫線を消し、5問目から6問目へ一覧を連続させる */
-  .tec-faq details.tec-faq__more[open] { margin-top: 0; }
-  .tec-faq__more[open] .tec-faq__rest details:first-of-type { border-top: 0; }
+  .tec-faq__morelink:hover .pill { background-color: #b8863b; color: #fff; }
+  .tec-faq__morelink .ic { display: block; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateX(-2px) rotate(-45deg); transition: transform .4s; }
+  .tec-faq__morelink:hover .ic { transform: translateX(1px) rotate(-45deg); }
   @media (max-width: 767px) {
     .tec-faq { background-image: url("../images/top/bg-faq__sp.webp"); background-attachment: scroll; }
   }
@@ -769,6 +756,9 @@
   .tec-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
     padding-top: clamp(18px, 2.2vw, 28px); color: rgba(230,220,203,.6); font-size: clamp(13px, 1.05vw, 15px); line-height: 1.8; }
   .tec-footer__bottom p { margin: 0; }
+  .tec-footer__legal a { color: rgba(230,220,203,.85); text-decoration: underline;
+    text-underline-offset: 3px; }
+  .tec-footer__legal a:hover { color: #ffe595; }
   @media (max-width: 860px) {
     .tec-footer__grid { grid-template-columns: 1fr; }
   }
@@ -1027,7 +1017,7 @@
   .tec-column__empty { padding: clamp(24px, 3vw, 44px); background: #fff8ee; text-align: center; }
   .tec-column__empty p { margin: 0; font-size: clamp(15.5px, 1.32vw, 20px); line-height: 2; }
 </style>
-<meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"><meta content="コラム｜グランドセントラルタワー Tokyoアイクリニック" property="og:title"><meta content="医療・クリニック — LP型" property="og:description"><meta content="website" property="og:type"><meta content="医療法人いさな会_ICL_LP" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="summary_large_image" name="twitter:card"><meta content="コラム｜グランドセントラルタワー Tokyoアイクリニック" name="twitter:title"><meta content="医療・クリニック — LP型" name="twitter:description"><style data-stem-loader-runtime="">#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",
+<meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"><meta content="Column | Grand Central Tower Tokyo Eye Clinic" property="og:title"><meta content="Articles on ICL, presbyopia-correcting ICL and cataract treatment from Grand Central Tower Tokyo Eye Clinic in Shinagawa, Tokyo." property="og:description"><meta content="website" property="og:type"><meta content="医療法人いさな会_ICL_LP" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="summary_large_image" name="twitter:card"><meta content="Column | Grand Central Tower Tokyo Eye Clinic" name="twitter:title"><meta content="Articles on ICL, presbyopia-correcting ICL and cataract treatment from Grand Central Tower Tokyo Eye Clinic in Shinagawa, Tokyo." name="twitter:description"><style data-stem-loader-runtime="">#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",
 "dateModified": "2026-08-17","name":"コラム","description":"ICL・老視対応ICL・白内障治療について解説するコラム一覧","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"グランドセントラルタワー Tokyoアイクリニック"}}</script>
 <style>
 /* コラム本文のコードブロック横見切れ対策（事故クラス A8）。
@@ -1045,7 +1035,7 @@
 <img alt="" class="tec-loader-logo" height="47" src="../images/common/logo.svg" width="324">
 <span aria-hidden="true" class="tec-loader-rule"></span>
 <span class="tec-loader-en">Grand Central Tower Tokyo Eye Clinic</span>
-</div></div><a class="sr-only" href="index.html#main" data-en="Skip to content" data-ja="本文へスキップ">Skip to content</a>
+</div></div><a class="sr-only" href="#main" data-en="Skip to content" data-ja="本文へスキップ">Skip to content</a>
 <header class="tec-header">
 <div class="tec-header__row">
 <a class="tec-logo" href="index.html">
@@ -1059,7 +1049,7 @@
 <li><a data-en="Surgeon" href="index.html#surgeon" data-ja="執刀医紹介">Surgeon</a></li>
 <li><a data-en="Flow" href="index.html#flow" data-ja="流れ">Flow</a></li>
 <li><a data-en="Cost" href="index.html#cost" data-ja="費用">Cost</a></li>
-<li><a data-en="FAQ" href="index.html#faq" data-ja="FAQ">FAQ</a></li>
+<li><a data-en="FAQ" href="faq.html" data-ja="FAQ">FAQ</a></li>
 <li><a data-en="Access" href="index.html#access" data-ja="アクセス">Access</a></li>
 <li><a data-en="Contact" href="index.html#cta" data-ja="お問合せ">Contact</a></li>
 </ul>
@@ -1081,7 +1071,7 @@
 <li><a data-en="Surgeon" href="index.html#surgeon" data-ja="執刀医紹介">Surgeon</a></li>
 <li><a data-en="Flow" href="index.html#flow" data-ja="流れ">Flow</a></li>
 <li><a data-en="Cost" href="index.html#cost" data-ja="費用">Cost</a></li>
-<li><a data-en="FAQ" href="index.html#faq" data-ja="FAQ">FAQ</a></li>
+<li><a data-en="FAQ" href="faq.html" data-ja="FAQ">FAQ</a></li>
 <li><a data-en="Access" href="index.html#access" data-ja="アクセス">Access</a></li>
 <li><a data-en="Contact" href="index.html#cta" data-ja="お問合せ">Contact</a></li>
 <li><a data-en="Column" href="column.html" data-ja="コラム">Column</a></li>
@@ -1151,7 +1141,7 @@
 <li><a data-en="Our surgeons" href="index.html#surgeon" data-ja="執刀医のご紹介">Our surgeons</a></li>
 <li><a data-en="The process" href="index.html#flow" data-ja="流れ">The process</a></li>
 <li><a data-en="Fees" href="index.html#cost" data-ja="検査・手術費用">Fees</a></li>
-<li><a data-en="FAQ" href="index.html#faq" data-ja="よくある質問">FAQ</a></li>
+<li><a data-en="FAQ" href="faq.html" data-ja="よくある質問">FAQ</a></li>
 <li><a data-en="Access" href="index.html#access" data-ja="アクセス">Access</a></li>
 <li><a data-en="Column" href="column.html" data-ja="コラム">Column</a></li>
 </ul>
@@ -1168,6 +1158,7 @@
 <div class="tec-footer__bottom">
 <p>© グランドセントラルタワー Tokyoアイクリニック</p>
 <p data-en="Minato-ku Tokyo / around Shinagawa Station / all of Tokyo" data-ja="東京都港区 ／ 品川駅周辺 ／ 東京都全域">Minato-ku Tokyo / around Shinagawa Station / all of Tokyo</p>
+<p class="tec-footer__legal"><a data-en="Privacy Policy" data-ja="プライバシーポリシー" href="privacy.html">Privacy Policy</a></p>
 </div>
 </div>
 </footer>
@@ -1198,18 +1189,6 @@
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") setOpen(false);
-  });
-})();
-</script>
-<script data-tec-faq-runtime="">
-(function(){
-  // 閉じたときに一覧の高さが一気に消えて視点が飛ぶため、ボタンを画面内に留める
-  var d = document.querySelector(".tec-faq__more");
-  if (!d) return;
-  d.addEventListener("toggle", function(){
-    if (d.open) return;
-    var s = d.querySelector("summary");
-    if (s && s.scrollIntoView) s.scrollIntoView({ block: "center", behavior: "smooth" });
   });
 })();
 </script>
