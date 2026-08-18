@@ -1,0 +1,70 @@
+# 公開前の関所。人が手で叩かないと動かないスクリプトは関所にならないので、
+# push / PR / Release 公開の3点で自動実行する（2026-08-18 ゲート2 H-1）。
+name: Pre-release gate
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  release:
+    types: [published]
+
+jobs:
+  placeholders:
+    name: 未確定プレースホルダの検査
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # site/ の HTML と stem.manifest.json に ［要確認：…］ 等が残っていたら落とす。
+      # stem-audit.sh の placeholder 検査は placeId にしか効かず、release.sh も止めない。
+      - run: python3 _tools-local/check-placeholders.py
+
+  html-sanity:
+    name: HTML と JSON-LD の健全性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 整形式・JSON-LD・JA/EN パリティ
+        run: |
+          python3 - <<'PY'
+          import json, re, sys, pathlib
+          from html.parser import HTMLParser
+          site = pathlib.Path("site")
+          pages = sorted(site.rglob("*.html"))
+          assert pages, "site/ に HTML が無い"
+          bad = []
+          for f in pages:
+              h = f.read_text(encoding="utf-8")
+              try:
+                  p = HTMLParser(convert_charrefs=True); p.feed(h); p.close()
+              except Exception as e:
+                  bad.append(f"{f}: HTML パース失敗 {e}")
+              for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+                  try:
+                      json.loads(m)
+                  except Exception as e:
+                      bad.append(f"{f}: JSON-LD が壊れている {e}")
+              if h.count("<header") != 1:
+                  bad.append(f"{f}: <header> が {h.count('<header')} 個")
+          # JA と EN で data-en の個数が一致すること（build-en.mjs は漏れると全EN生成を中止する）
+          for ja in site.glob("*.html"):
+              en = site / "en" / ja.name
+              if not en.exists():
+                  bad.append(f"{ja.name}: 対応する en/ ページが無い"); continue
+              a = ja.read_text(encoding="utf-8").count("data-en=")
+              b = en.read_text(encoding="utf-8").count("data-en=")
+              if a != b:
+                  bad.append(f"{ja.name}: data-en の個数が JA={a} / EN={b} で不一致")
+          json.loads((site / "stem.manifest.json").read_text(encoding="utf-8"))
+          if bad:
+              print("✗ 問題あり")
+              for x in bad: print("  -", x)
+              sys.exit(1)
+          print(f"✓ {len(pages)} ページ 健全")
+          PY

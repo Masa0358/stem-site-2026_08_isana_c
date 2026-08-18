@@ -1,0 +1,92 @@
+[
+ {
+  "q_en": "Can I visit without a reservation?",
+  "q_ja": "予約なしで受診できますか？",
+  "a_en": "First-time visitors are also asked to make a reservation. Please contact us in advance via Web reservation or by phone.",
+  "a_ja": "初診の方もご予約をお願いしております。Web予約または電話で事前にご連絡ください。"
+ },
+ {
+  "q_en": "Is insurance-covered treatment available?",
+  "q_ja": "保険診療は可能ですか？",
+  "a_en": "We provide both insurance-covered and self-pay treatment. Details will be explained during your consultation.",
+  "a_ja": "保険診療と自由診療の両方を行っております。詳細は診察時にご説明いたします。"
+ },
+ {
+  "q_en": "What should I bring on my first visit?",
+  "q_ja": "初診時に必要な持ち物は？",
+  "a_en": "Please bring your insurance card, medicine notebook, and a referral letter if you have one.",
+  "a_ja": "保険証、お薬手帳、紹介状（お持ちの方）をご持参ください。"
+ },
+ {
+  "q_en": "Is there parking?",
+  "q_ja": "駐車場はありますか？",
+  "a_en": "We have a dedicated parking lot for the clinic. Please confirm at reception.",
+  "a_ja": "クリニック専用の駐車場を完備しております。受付時にご確認ください。"
+ },
+ {
+  "q_en": "Is the free examination really free?",
+  "q_ja": "無料の適応検査は本当に無料ですか？",
+  "a_en": "Yes. The first examination and counseling to determine suitability for ICL or cataract treatment are free. Please make a reservation in advance as the clinic is fully reservation-based.",
+  "a_ja": "はい。ICLや白内障治療の適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。"
+ },
+ {
+  "q_en": "Which treatment suits me — I'm not sure.",
+  "q_ja": "どの治療が自分に合うか分かりません。",
+  "a_en": "An experienced specialist proposes the best option — from ICL to multifocal / EDOF / LAL cataract treatment — based on your eyes and lifestyle, with clear explanations. Feel free to consult us first.",
+  "a_ja": "ご安心ください。経験豊富な専門医が、目の状態とライフスタイルをもとに、ICLから多焦点・EDOF・LAL白内障治療まで最適な選択肢を明快にご提案します。まずはご相談ください。"
+ },
+ {
+  "q_en": "Why are pre-op examinations done twice?",
+  "q_ja": "術前検査はなぜ2回行うのですか？",
+  "a_en": "To prevent over-correction (correcting more than necessary), we perform two examinations and carefully determine the optimal lens and power. This is part of our commitment to precision.",
+  "a_ja": "術後の過矯正（矯正しすぎ）を防ぐため、2回の検査で最適なレンズと度数を慎重に決定します。精度へのこだわりの一つです。"
+ },
+ {
+  "q_en": "Is there a warranty after surgery?",
+  "q_ja": "手術後の保証はありますか？",
+  "a_en": "Yes. Lens exchange and removal are covered by a free warranty within three years after surgery, supporting you over the long term.",
+  "a_ja": "はい。レンズの入れ替え・取り出しは術後3年以内無料保証です。長期的な安心をお約束します。"
+ },
+ {
+  "q_en": "Can I have a second opinion consultation?",
+  "q_ja": "セカンドオピニオンの相談はできますか？",
+  "a_en": "Yes. We also welcome second-opinion consultations. Our chief surgeon offers the best options with broad, deep knowledge. Please make a reservation to visit.",
+  "a_ja": "はい、セカンドオピニオンのご相談も承っております。主任執刀医が広く深い知見で最善の選択肢をご提示します。ご予約のうえご来院ください。"
+ },
+ {
+  "q_en": "What is heads-up surgery?",
+  "q_ja": "「ヘッドアップ手術」とは何ですか？",
+  "a_en": "It is surgery performed while viewing a 3D 4K monitor using a digital microscope, rather than looking through the microscope directly. It enables precise, stable surgery.",
+  "a_ja": "デジタル顕微鏡を用い、顕微鏡を覗くのではなく3D 4Kモニターの映像を見ながら行う手術です。精密で安定した手術が可能になります。"
+ },
+ {
+  "q_en": "Which payment methods can I use?",
+  "q_ja": "支払い方法は何が使えますか？",
+  "a_en": "We accept cash, various credit cards, e-money, and QR code payments.",
+  "a_ja": "現金、各種クレジットカード、電子マネー、QRコード決済に対応しております。"
+ },
+ {
+  "q_en": "Where is the clinic and what are the hours?",
+  "q_ja": "場所と診療時間を教えてください。",
+  "a_en": "We are on the 16th floor of Shinagawa Grand Central Tower in Minato-ku, directly connected to Shinagawa Station's Konan Exit. Hours: Wed–Sat 10:00–18:00, Sun 10:00–13:00. Closed Mon &amp;amp; Tue.",
+  "a_ja": "品川駅港南口直結、港区の品川グランドセントラルタワー16階です。診療は水〜土 10:00〜18:00、日 10:00〜13:00。月・火は定休日です。"
+ },
+ {
+  "q_en": "Can non-Japanese patients receive treatment?",
+  "q_ja": "日本語が不安でも受診できますか？",
+  "a_en": "Yes. English-speaking staff are always on hand, so patients from Japan and abroad can be examined and treated with peace of mind.",
+  "a_ja": "はい。英語対応スタッフが常駐しておりますので、国内外の患者さまが安心して検査・治療を受けていただけます。"
+ },
+ {
+  "q_en": "Can cataract surgery be done as day surgery?",
+  "q_ja": "白内障手術は日帰りできますか？",
+  "a_en": "Yes, we offer day-surgery cataract treatment. It can be completed on the same day without hospitalization, reducing the burden on the patient. Details are explained during examination.",
+  "a_ja": "はい、日帰り白内障手術に対応しています。入院せずその日のうちに完了でき、負担を抑えられます。詳細は検査時にご説明します。"
+ },
+ {
+  "q_en": "Do you offer online consultation?",
+  "q_ja": "オンライン診療には対応していますか？",
+  "a_en": "Examinations and surgery require an in-person visit. For questions about reservations, exams, or treatment content, please contact us by phone at 0120-210-109.",
+  "a_ja": "検査・手術はご来院が必要です。ご予約や検査・治療内容に関するお問い合わせは、お電話（0120-210-109）でも承っております。"
+ }
+]

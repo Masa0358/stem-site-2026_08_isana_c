@@ -606,31 +606,18 @@
   .tec-faq details[open] > summary .btn::after { transform: translate(-50%, -50%) rotate(180deg); }
   .tec-faq .a { margin: 0; padding: 0 clamp(8px, 2vw, 25px) clamp(20px, 2.4vw, 34px) clamp(2px, 1.6vw, 25px);
     font-size: clamp(14.5px, 1.18vw, 18px); line-height: 2.05; }
-  /* 最初の5問だけ表示し、残りは「もっと見る」で開く（JS不要の <details>） */
-  .tec-faq details:not(.tec-faq__more) { border-bottom: 1px solid #b7a99a; }
-  .tec-faq details.tec-faq__more { border: 0; margin-top: clamp(22px, 2.6vw, 36px);
-    display: flex; flex-direction: column; }
-  /* 開いたときは 残りの一覧 → ボタン の順に並べ、ボタンを末尾へ送る。
-     閉じると一覧が描画されないので、ボタンは元の位置に戻る。 */
-  .tec-faq__rest { order: 1; }
-  .tec-faq__more > summary { order: 2; }
-  .tec-faq__more > summary { display: flex; justify-content: center; padding: 0; cursor: pointer; }
-  .tec-faq__more > summary::-webkit-details-marker { display: none; }
-  .tec-faq__more .pill { display: inline-flex; align-items: center; gap: 12px; padding: clamp(12px, 1.3vw, 16px) clamp(26px, 3vw, 40px);
+  /* 「質問をすべて見る」＝ FAQ 専用ページ（faq.html）への導線。
+     以前はここでアコーディオンを開いて残り10問を出していたが、
+     50問を faq.html に集約したのでボタンは遷移リンクに変更した。 */
+  .tec-faq__more { display: flex; justify-content: center; margin-top: clamp(22px, 2.6vw, 36px); }
+  .tec-faq__morelink { display: inline-flex; }
+  .tec-faq__morelink .pill { display: inline-flex; align-items: center; gap: 12px; padding: clamp(12px, 1.3vw, 16px) clamp(26px, 3vw, 40px);
     border: 1px solid #b8863b; border-radius: 9999px; color: #744c00; font-size: clamp(14px, 1.15vw, 17px); font-weight: 700;
     letter-spacing: .08em; line-height: 1; transition: background-color .4s, color .4s; }
-  .tec-faq__more > summary:hover .pill { background-color: #b8863b; color: #fff; }
-  .tec-faq__more .ic { display: block; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-    transform: translateY(-2px) rotate(45deg); transition: transform .4s; }
-  .tec-faq__more[open] .ic { transform: translateY(1px) rotate(225deg); }
-  .tec-faq__more .l-close { display: none; }
-  .tec-faq__more[open] .l-more { display: none; }
-  .tec-faq__more[open] .l-close { display: inline; }
-  .tec-faq__more[open] > summary { margin-top: clamp(22px, 2.6vw, 36px); }
-  .tec-faq__rest details:first-of-type { border-top: 1px solid #b7a99a; }
-  /* 開いたときはボタン用の余白と重複する罫線を消し、5問目から6問目へ一覧を連続させる */
-  .tec-faq details.tec-faq__more[open] { margin-top: 0; }
-  .tec-faq__more[open] .tec-faq__rest details:first-of-type { border-top: 0; }
+  .tec-faq__morelink:hover .pill { background-color: #b8863b; color: #fff; }
+  .tec-faq__morelink .ic { display: block; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateX(-2px) rotate(-45deg); transition: transform .4s; }
+  .tec-faq__morelink:hover .ic { transform: translateX(1px) rotate(-45deg); }
   @media (max-width: 767px) {
     .tec-faq { background-image: url("../images/top/bg-faq__sp.webp"); background-attachment: scroll; }
   }
@@ -770,6 +757,9 @@
   .tec-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
     padding-top: clamp(18px, 2.2vw, 28px); color: rgba(230,220,203,.6); font-size: clamp(13px, 1.05vw, 15px); line-height: 1.8; }
   .tec-footer__bottom p { margin: 0; }
+  .tec-footer__legal a { color: rgba(230,220,203,.85); text-decoration: underline;
+    text-underline-offset: 3px; }
+  .tec-footer__legal a:hover { color: #ffe595; }
   @media (max-width: 860px) {
     .tec-footer__grid { grid-template-columns: 1fr; }
   }
@@ -1000,8 +990,8 @@
     .topmv-rail > li > * { padding: 9px clamp(12px, 1.4vw, 20px); }
   }
 </style>
-<meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" property="og:title"><meta content="医療・クリニック — LP型" property="og:description"><meta content="website" property="og:type"><meta content="医療法人いさな会_ICL_LP" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="summary_large_image" name="twitter:card"><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" name="twitter:title"><meta content="医療・クリニック — LP型" name="twitter:description"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "#org", "name": "医療法人いさな会_ICL_LP", "description": "医療・クリニック — LP型", "telephone": "0120-210-109", "address": {"@type": "PostalAddress", "addressCountry": "JP", "postalCode": "108-0075", "addressRegion": "東京都", "addressLocality": "港区", "streetAddress": "港南2-16-4 品川グランドセントラルタワー16階"}, "openingHours": "月曜日: 定休日 / 火曜日: 定休日 / 水曜日: 10:00〜18:00 / 木曜日: 10:00〜18:00 / 金曜日: 10:00〜18:00 / 土曜日: 10:00〜18:00 / 日曜日: 10:00〜13:00", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Wednesday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "10:00", "closes": "18:00"}], "knowsAbout": ["クリニック", "診察", "予約", "治療", "保険診療", "自由診療", "カウンセリング", "初診", "再診", "セカンドオピニオン", "オンライン診療", "夜間診療"], "areaServed": ["東京都港区", "品川駅周辺", "東京都全域"], "priceRange": "¥¥", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "医療法人いさな会_ICL_LP メニュー・サービス", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（近視・乱視・遠視矯正）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "EDOF（焦点深度拡張型眼内レンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "日帰り白内障手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "無料適応検査・カウンセリング"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（眼内コンタクトレンズ）手術"}, "price": "要相談（初診無料検査あり）", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視用ICL手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "初回無料検査・カウンセリング"}, "price": "無料", "priceCurrency": "JPY"}]}}, {"@type": "Person", "name": "市川一夫", "jobTitle": "主任執刀医／シニアエキスパートインストラクター", "description": "日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる白内障の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。", "worksFor": {"@id": "#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "予約なしで受診できますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "初診の方もご予約をお願いしております。Web予約または電話で事前にご連絡ください。"}}, {"@type": "Question", "name": "保険診療は可能ですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "保険診療と自由診療の両方を行っております。詳細は診察時にご説明いたします。"}}, {"@type": "Question", "name": "初診時に必要な持ち物は？ +", "acceptedAnswer": {"@type": "Answer", "text": "保険証、お薬手帳、紹介状（お持ちの方）をご持参ください。"}}, {"@type": "Question", "name": "駐車場はありますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "クリニック専用の駐車場を完備しております。受付時にご確認ください。"}}, {"@type": "Question", "name": "無料の適応検査は本当に無料ですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい。ICLや白内障治療の適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。"}}, {"@type": "Question", "name": "どの治療が自分に合うか分かりません。 +", "acceptedAnswer": {"@type": "Answer", "text": "ご安心ください。経験豊富な専門医が、目の状態とライフスタイルをもとに、ICLから多焦点・EDOF・LAL白内障治療まで最適な選択肢を明快にご提案します。まずはご相談ください。"}}, {"@type": "Question", "name": "術前検査はなぜ2回行うのですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "術後の過矯正（矯正しすぎ）を防ぐため、2回の検査で最適なレンズと度数を慎重に決定します。精度へのこだわりの一つです。"}}, {"@type": "Question", "name": "手術後の保証はありますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい。レンズの入れ替え・取り出しは術後3年以内無料保証です。長期的な安心をお約束します。"}}, {"@type": "Question", "name": "セカンドオピニオンの相談はできますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい、セカンドオピニオンのご相談も承っております。主任執刀医が広く深い知見で最善の選択肢をご提示します。ご予約のうえご来院ください。"}}, {"@type": "Question", "name": "「ヘッドアップ手術」とは何ですか？ +", "acceptedAnswer": {"@type": "Answer", "text": "デジタル顕微鏡を用い、顕微鏡を覗くのではなく3D 4Kモニターの映像を見ながら行う手術です。精密で安定した手術が可能になります。"}}, {"@type": "Question", "name": "支払い方法は何が使えますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "現金、各種クレジットカード、電子マネー、QRコード決済に対応しております。"}}, {"@type": "Question", "name": "場所と診療時間を教えてください。 +", "acceptedAnswer": {"@type": "Answer", "text": "品川駅港南口直結、港区の品川グランドセントラルタワー16階です。診療は水〜土 10:00〜18:00、日 10:00〜13:00。月・火は定休日です。"}}, {"@type": "Question", "name": "日本語が不安でも受診できますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい。英語対応スタッフが常駐しておりますので、国内外の患者さまが安心して検査・治療を受けていただけます。"}}, {"@type": "Question", "name": "白内障手術は日帰りできますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "はい、日帰り白内障手術に対応しています。入院せずその日のうちに完了でき、負担を抑えられます。詳細は検査時にご説明します。"}}, {"@type": "Question", "name": "オンライン診療には対応していますか？ +", "acceptedAnswer": {"@type": "Answer", "text": "検査・手術はご来院が必要です。ご予約や検査・治療内容に関するお問い合わせは、お電話（0120-210-109）でも承っております。"}}]}, {"@type": "WebPage",
-"dateModified": "2026-08-17", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", "h2", "[data-scroll-section='hero']"]}, "url": ""}]}</script><style data-stem-loader-runtime="">#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style><link rel="icon" type="image/svg+xml" href="../images/common/logo.svg"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"><meta content="ICL &amp; Cataract Treatment in Shinagawa, Tokyo | Grand Central Tower Tokyo Eye Clinic" property="og:title"><meta content="An appointment-only eye clinic in Minato-ku, directly connected to the Konan exit of Shinagawa Station. Home to one of only two ICL Senior Expert Instructors in Japan. ICL, presbyopia-correcting ICL, and multifocal / EDOF / LAL cataract treatment." property="og:description"><meta content="website" property="og:type"><meta content="医療法人いさな会_ICL_LP" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="summary_large_image" name="twitter:card"><meta content="ICL &amp; Cataract Treatment in Shinagawa, Tokyo | Grand Central Tower Tokyo Eye Clinic" name="twitter:title"><meta content="An appointment-only eye clinic in Minato-ku, directly connected to the Konan exit of Shinagawa Station. Home to one of only two ICL Senior Expert Instructors in Japan. ICL, presbyopia-correcting ICL, and multifocal / EDOF / LAL cataract treatment." name="twitter:description"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "#org", "name": "医療法人いさな会_ICL_LP", "description": "医療・クリニック — LP型", "telephone": "0120-210-109", "address": {"@type": "PostalAddress", "addressCountry": "JP", "postalCode": "108-0075", "addressRegion": "東京都", "addressLocality": "港区", "streetAddress": "港南2-16-4 品川グランドセントラルタワー16階"}, "openingHours": "月曜日: 定休日 / 火曜日: 定休日 / 水曜日: 10:00〜18:00 / 木曜日: 10:00〜18:00 / 金曜日: 10:00〜18:00 / 土曜日: 10:00〜18:00 / 日曜日: 10:00〜13:00", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Wednesday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "10:00", "closes": "18:00"}], "knowsAbout": ["クリニック", "診察", "予約", "治療", "保険診療", "自由診療", "カウンセリング", "初診", "再診", "セカンドオピニオン", "オンライン診療", "夜間診療"], "areaServed": ["東京都港区", "品川駅周辺", "東京都全域"], "priceRange": "¥¥", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "医療法人いさな会_ICL_LP メニュー・サービス", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（近視・乱視・遠視矯正）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "EDOF（焦点深度拡張型眼内レンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "日帰り白内障手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "無料適応検査・カウンセリング"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（眼内コンタクトレンズ）手術"}, "price": "要相談（初診無料検査あり）", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視用ICL手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "初回無料検査・カウンセリング"}, "price": "無料", "priceCurrency": "JPY"}]}}, {"@type": "Person", "name": "市川一夫", "jobTitle": "主任執刀医／シニアエキスパートインストラクター", "description": "日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる白内障の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。", "worksFor": {"@id": "#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I visit without a reservation?", "acceptedAnswer": {"@type": "Answer", "text": "First-time visitors are also asked to make a reservation. Please contact us in advance via Web reservation or by phone."}}, {"@type": "Question", "name": "Is insurance-covered treatment available?", "acceptedAnswer": {"@type": "Answer", "text": "Surgery such as ICL, presbyopia-correcting ICL, and cataract treatment is self-pay (non-insured) care, and health insurance does not apply. The surgical fee covers the surgery itself plus consultations, examinations, and medication from just before surgery until three months afterwards. We will explain the breakdown of costs at your free screening and counselling session."}}, {"@type": "Question", "name": "What should I bring on my first visit?", "acceptedAnswer": {"@type": "Answer", "text": "Because this is self-pay care, a health insurance card is not required. Please bring any spectacles you use, something showing the type and power of your contact lenses, and any examination data or referral letter from another clinic if you have one. Dilating eye drops are used at the screening examination, so sunglasses make the journey home more comfortable."}}, {"@type": "Question", "name": "Is there parking?", "acceptedAnswer": {"@type": "Answer", "text": "We do not have a contracted car park. If you come by car, please use one of the nearby pay car parks. Please note that dilating eye drops are used at the screening examination and light will feel bright for some hours afterwards, so we ask you not to come by car, motorcycle, or bicycle on examination day. We are a 3-minute walk from the Konan Exit of JR Shinagawa Station, so public transport is the most convenient way to reach us."}}, {"@type": "Question", "name": "Is the free examination really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The first examination and counseling to determine suitability for ICL or cataract treatment are free. Please make a reservation in advance as the clinic is fully reservation-based."}}]}, {"@type": "WebPage",
+"dateModified": "2026-08-18", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", "h2", "[data-scroll-section='hero']"]}, "url": ""}]}</script><style data-stem-loader-runtime="">#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style><link rel="icon" type="image/svg+xml" href="../images/common/logo.svg"/>
 <meta property="og:image" content="../images/mv/mv.webp"/>
 <meta property="og:image:width" content="2880"/>
 <meta property="og:image:height" content="1504"/>
@@ -1745,65 +1735,25 @@
 </details>
 <details>
 <summary><span aria-hidden="true" class="q">Q.</span><span data-en="Is insurance-covered treatment available?" data-ja="保険診療は可能ですか？">Is insurance-covered treatment available?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="We provide both insurance-covered and self-pay treatment. Details will be explained during your consultation." data-ja="保険診療と自由診療の両方を行っております。詳細は診察時にご説明いたします。">We provide both insurance-covered and self-pay treatment. Details will be explained during your consultation.</p>
+<p class="a" data-en="Surgery such as ICL, presbyopia-correcting ICL, and cataract treatment is self-pay (non-insured) care, and health insurance does not apply. The surgical fee covers the surgery itself plus consultations, examinations, and medication from just before surgery until three months afterwards. We will explain the breakdown of costs at your free screening and counselling session." data-ja="ICL・老視対応ICL・白内障治療などの手術は自費診療（自由診療）となり、健康保険は適用されません。手術費用には、手術そのものの費用に加えて、手術直前から術後3か月までの診察・検査・投薬費が含まれます。費用の内訳は、無料の適応検査・カウンセリングでご説明します。">Surgery such as ICL, presbyopia-correcting ICL, and cataract treatment is self-pay (non-insured) care, and health insurance does not apply. The surgical fee covers the surgery itself plus consultations, examinations, and medication from just before surgery until three months afterwards. We will explain the breakdown of costs at your free screening and counselling session.</p>
 </details>
 <details>
 <summary><span aria-hidden="true" class="q">Q.</span><span data-en="What should I bring on my first visit?" data-ja="初診時に必要な持ち物は？">What should I bring on my first visit?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Please bring your insurance card, medicine notebook, and a referral letter if you have one." data-ja="保険証、お薬手帳、紹介状（お持ちの方）をご持参ください。">Please bring your insurance card, medicine notebook, and a referral letter if you have one.</p>
+<p class="a" data-en="Because this is self-pay care, a health insurance card is not required. Please bring any spectacles you use, something showing the type and power of your contact lenses, and any examination data or referral letter from another clinic if you have one. Dilating eye drops are used at the screening examination, so sunglasses make the journey home more comfortable." data-ja="自費診療のため、健康保険証は必須ではありません。お使いのメガネや、コンタクトレンズの種類・度数が分かるもの、他院での検査データや紹介状をお持ちの方はご持参ください。適応検査では瞳を広げる目薬を使用しますので、サングラスがあると帰り道が楽になります。">Because this is self-pay care, a health insurance card is not required. Please bring any spectacles you use, something showing the type and power of your contact lenses, and any examination data or referral letter from another clinic if you have one. Dilating eye drops are used at the screening examination, so sunglasses make the journey home more comfortable.</p>
 </details>
 <details>
 <summary><span aria-hidden="true" class="q">Q.</span><span data-en="Is there parking?" data-ja="駐車場はありますか？">Is there parking?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="We have a dedicated parking lot for the clinic. Please confirm at reception." data-ja="クリニック専用の駐車場を完備しております。受付時にご確認ください。">We have a dedicated parking lot for the clinic. Please confirm at reception.</p>
+<p class="a" data-en="We do not have a contracted car park. If you come by car, please use one of the nearby pay car parks. Please note that dilating eye drops are used at the screening examination and light will feel bright for some hours afterwards, so we ask you not to come by car, motorcycle, or bicycle on examination day. We are a 3-minute walk from the Konan Exit of JR Shinagawa Station, so public transport is the most convenient way to reach us." data-ja="当院の契約駐車場はございません。お車でお越しの場合は近隣のコインパーキングをご利用ください。なお、適応検査では瞳を広げる目薬を使用し、検査後しばらくはまぶしさを感じるため、検査当日のお車・バイク・自転車でのご来院はお控えいただいています。JR品川駅 港南口から徒歩3分ですので、公共交通機関でのご来院が便利です。">We do not have a contracted car park. If you come by car, please use one of the nearby pay car parks. Please note that dilating eye drops are used at the screening examination and light will feel bright for some hours afterwards, so we ask you not to come by car, motorcycle, or bicycle on examination day. We are a 3-minute walk from the Konan Exit of JR Shinagawa Station, so public transport is the most convenient way to reach us.</p>
 </details>
 <details>
 <summary><span aria-hidden="true" class="q">Q.</span><span data-en="Is the free examination really free?" data-ja="無料の適応検査は本当に無料ですか？">Is the free examination really free?</span><span aria-hidden="true" class="btn"></span></summary>
 <p class="a" data-en="Yes. The first examination and counseling to determine suitability for ICL or cataract treatment are free. Please make a reservation in advance as the clinic is fully reservation-based." data-ja="はい。ICLや白内障治療の適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。">Yes. The first examination and counseling to determine suitability for ICL or cataract treatment are free. Please make a reservation in advance as the clinic is fully reservation-based.</p>
 </details>
-<details class="tec-faq__more">
-<summary><span class="pill"><span class="l-more" data-en="View all questions" data-ja="質問をすべて見る">View all questions</span><span class="l-close" data-en="Close" data-ja="閉じる">Close</span><span aria-hidden="true" class="ic"></span></span></summary>
-<div class="tec-faq__rest">
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Which treatment suits me — I'm not sure." data-ja="どの治療が自分に合うか分かりません。">Which treatment suits me — I'm not sure.</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="An experienced specialist proposes the best option — from ICL to multifocal / EDOF / LAL cataract treatment — based on your eyes and lifestyle, with clear explanations. Feel free to consult us first." data-ja="ご安心ください。経験豊富な専門医が、目の状態とライフスタイルをもとに、ICLから多焦点・EDOF・LAL白内障治療まで最適な選択肢を明快にご提案します。まずはご相談ください。">An experienced specialist proposes the best option — from ICL to multifocal / EDOF / LAL cataract treatment — based on your eyes and lifestyle, with clear explanations. Feel free to consult us first.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Why are pre-op examinations done twice?" data-ja="術前検査はなぜ2回行うのですか？">Why are pre-op examinations done twice?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="To prevent over-correction (correcting more than necessary), we perform two examinations and carefully determine the optimal lens and power. This is part of our commitment to precision." data-ja="術後の過矯正（矯正しすぎ）を防ぐため、2回の検査で最適なレンズと度数を慎重に決定します。精度へのこだわりの一つです。">To prevent over-correction (correcting more than necessary), we perform two examinations and carefully determine the optimal lens and power. This is part of our commitment to precision.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Is there a warranty after surgery?" data-ja="手術後の保証はありますか？">Is there a warranty after surgery?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Yes. Lens exchange and removal are covered by a free warranty within three years after surgery, supporting you over the long term." data-ja="はい。レンズの入れ替え・取り出しは術後3年以内無料保証です。長期的な安心をお約束します。">Yes. Lens exchange and removal are covered by a free warranty within three years after surgery, supporting you over the long term.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Can I have a second opinion consultation?" data-ja="セカンドオピニオンの相談はできますか？">Can I have a second opinion consultation?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Yes. We also welcome second-opinion consultations. Our chief surgeon offers the best options with broad, deep knowledge. Please make a reservation to visit." data-ja="はい、セカンドオピニオンのご相談も承っております。主任執刀医が広く深い知見で最善の選択肢をご提示します。ご予約のうえご来院ください。">Yes. We also welcome second-opinion consultations. Our chief surgeon offers the best options with broad, deep knowledge. Please make a reservation to visit.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="What is heads-up surgery?" data-ja="「ヘッドアップ手術」とは何ですか？">What is heads-up surgery?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="It is surgery performed while viewing a 3D 4K monitor using a digital microscope, rather than looking through the microscope directly. It enables precise, stable surgery." data-ja="デジタル顕微鏡を用い、顕微鏡を覗くのではなく3D 4Kモニターの映像を見ながら行う手術です。精密で安定した手術が可能になります。">It is surgery performed while viewing a 3D 4K monitor using a digital microscope, rather than looking through the microscope directly. It enables precise, stable surgery.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Which payment methods can I use?" data-ja="支払い方法は何が使えますか？">Which payment methods can I use?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="We accept cash, various credit cards, e-money, and QR code payments." data-ja="現金、各種クレジットカード、電子マネー、QRコード決済に対応しております。">We accept cash, various credit cards, e-money, and QR code payments.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Where is the clinic and what are the hours?" data-ja="場所と診療時間を教えてください。">Where is the clinic and what are the hours?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="We are on the 16th floor of Shinagawa Grand Central Tower in Minato-ku, directly connected to Shinagawa Station's Konan Exit. Hours: Wed–Sat 10:00–18:00, Sun 10:00–13:00. Closed Mon &amp;amp; Tue." data-ja="品川駅港南口直結、港区の品川グランドセントラルタワー16階です。診療は水〜土 10:00〜18:00、日 10:00〜13:00。月・火は定休日です。">We are on the 16th floor of Shinagawa Grand Central Tower in Minato-ku, directly connected to Shinagawa Station's Konan Exit. Hours: Wed–Sat 10:00–18:00, Sun 10:00–13:00. Closed Mon &amp;amp; Tue.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Can non-Japanese patients receive treatment?" data-ja="日本語が不安でも受診できますか？">Can non-Japanese patients receive treatment?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Yes. English-speaking staff are always on hand, so patients from Japan and abroad can be examined and treated with peace of mind." data-ja="はい。英語対応スタッフが常駐しておりますので、国内外の患者さまが安心して検査・治療を受けていただけます。">Yes. English-speaking staff are always on hand, so patients from Japan and abroad can be examined and treated with peace of mind.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Can cataract surgery be done as day surgery?" data-ja="白内障手術は日帰りできますか？">Can cataract surgery be done as day surgery?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Yes, we offer day-surgery cataract treatment. It can be completed on the same day without hospitalization, reducing the burden on the patient. Details are explained during examination." data-ja="はい、日帰り白内障手術に対応しています。入院せずその日のうちに完了でき、負担を抑えられます。詳細は検査時にご説明します。">Yes, we offer day-surgery cataract treatment. It can be completed on the same day without hospitalization, reducing the burden on the patient. Details are explained during examination.</p>
-</details>
-<details>
-<summary><span aria-hidden="true" class="q">Q.</span><span data-en="Do you offer online consultation?" data-ja="オンライン診療には対応していますか？">Do you offer online consultation?</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Examinations and surgery require an in-person visit. For questions about reservations, exams, or treatment content, please contact us by phone at 0120-210-109." data-ja="検査・手術はご来院が必要です。ご予約や検査・治療内容に関するお問い合わせは、お電話（0120-210-109）でも承っております。">Examinations and surgery require an in-person visit. For questions about reservations, exams, or treatment content, please contact us by phone at 0120-210-109.</p>
-</details>
+<div class="tec-faq__more">
+<a class="tec-faq__morelink" href="faq.html">
+<span class="pill"><span data-en="View all questions" data-ja="質問をすべて見る">View all questions</span><span aria-hidden="true" class="ic"></span></span>
+</a>
 </div>
-</details>
 </div>
 </section>
 <section class="tec-access" data-scroll-section="access" id="access">
@@ -1814,7 +1764,7 @@
 <img alt="" aria-hidden="true" class="tec-access__sun" height="81" loading="lazy" src="../images/common/bg-ttl__gray.svg" width="81">
 <span data-en="Access" data-ja="アクセス">Access</span>
 </h2>
-<p class="stem-gbp-agg" data-ja="&lt;span aria-hidden=&quot;true&quot;&gt;★&lt;/span&gt; Google 評価 &lt;span data-stem-rating&gt;4.8&lt;/span&gt;（クチコミ &lt;span data-stem-review-count&gt;33&lt;/span&gt;件）"><span aria-hidden="true">★</span> Google rating <span data-stem-rating>4.8</span> (<span data-stem-review-count>33</span> reviews)</p>
+<p class="stem-gbp-agg" data-en="Google rating &lt;span data-stem-rating&gt;4.8&lt;/span&gt; (&lt;span data-stem-review-count&gt;33&lt;/span&gt; reviews)" data-ja="&lt;span aria-hidden=&quot;true&quot;&gt;★&lt;/span&gt; Google 評価 &lt;span data-stem-rating&gt;4.8&lt;/span&gt;（クチコミ &lt;span data-stem-review-count&gt;33&lt;/span&gt;件）"><span aria-hidden="true">★</span> Google rating <span data-stem-rating>4.8</span> (<span data-stem-review-count>33</span> reviews)</p>
 </div>
 <div class="tec-access__grid">
 <div class="tec-access__route">
@@ -1930,7 +1880,7 @@
 <li><a data-en="Our surgeons" href="#surgeon" data-ja="執刀医のご紹介">Our surgeons</a></li>
 <li><a data-en="The process" href="#flow" data-ja="流れ">The process</a></li>
 <li><a data-en="Fees" href="#cost" data-ja="検査・手術費用">Fees</a></li>
-<li><a data-en="FAQ" href="#faq" data-ja="よくある質問">FAQ</a></li>
+<li><a data-en="FAQ" href="faq.html" data-ja="よくある質問">FAQ</a></li>
 <li><a data-en="Access" href="#access" data-ja="アクセス">Access</a></li>
 <li><a data-en="Column" href="column.html" data-ja="コラム">Column</a></li>
 </ul>
@@ -1947,6 +1897,7 @@
 <div class="tec-footer__bottom">
 <p>© グランドセントラルタワー Tokyoアイクリニック</p>
 <p data-en="Minato-ku Tokyo / around Shinagawa Station / all of Tokyo" data-ja="東京都港区 ／ 品川駅周辺 ／ 東京都全域">Minato-ku Tokyo / around Shinagawa Station / all of Tokyo</p>
+<p class="tec-footer__legal"><a data-en="Privacy Policy" data-ja="プライバシーポリシー" href="privacy.html">Privacy Policy</a></p>
 </div>
 </div>
 </footer>
@@ -1977,18 +1928,6 @@
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") setOpen(false);
-  });
-})();
-</script>
-<script data-tec-faq-runtime="">
-(function(){
-  // 閉じたときに一覧の高さが一気に消えて視点が飛ぶため、ボタンを画面内に留める
-  var d = document.querySelector(".tec-faq__more");
-  if (!d) return;
-  d.addEventListener("toggle", function(){
-    if (d.open) return;
-    var s = d.querySelector("summary");
-    if (s && s.scrollIntoView) s.scrollIntoView({ block: "center", behavior: "smooth" });
   });
 })();
 </script>
