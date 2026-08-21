@@ -1015,6 +1015,42 @@
     .tec-legal__dl dt { padding-bottom: 0; border-bottom: 0; }
   }
 
+
+  /* =========================================================
+     モバイルの FV（参照デザインに合わせた組み替え）
+     「写真の上に文字を重ねる」のをやめ、縦積みにする:
+       ① 濃色のテキストブロック → ② 上端を斜めに切った写真
+       → ③ バッジ・予約導線 → ④ 1列のレール
+     DOM は触らず、display:contents で .topmv__body / .topmv__inner の
+     入れ子を解いて .topmv の flex 直下に並べ替える（デスクトップに影響しない）。
+     ========================================================= */
+  @media (max-width: 767px) {
+    .topmv { min-height: 0; background-color: var(--tec-ink); }
+    .topmv__body, .topmv__inner { display: contents; }
+    .topmv__scrim { display: none; }
+
+    /* ② 写真：重ねるのをやめ、テキストの下に独立して置く。上端を斜めに切る */
+    .topmv__bg { position: relative; inset: auto; order: 5; z-index: 0;
+      width: 100%; height: min(96vw, 470px); object-fit: cover; object-position: 50% 26%;
+      clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); animation: none; }
+
+    /* ① テキスト（英文サブタイトルを見出しの上に出す＝参照どおりの順序） */
+    .topmv .tec-eyebrow    { order: 1; margin: calc(var(--tec-head) + 24px) 22px 0;
+      font-size: clamp(12px, 3.5vw, 15px); gap: 12px; }
+    .topmv .main-catch__en { order: 2; margin: 10px 22px 0; letter-spacing: .1em; }
+    .topmv .main-catch     { order: 3; margin: 10px 22px 0; font-size: clamp(24px, 7.2vw, 32px); }
+    .topmv .sub-text       { order: 4; margin: 14px 22px 24px; }
+
+    /* ③ 写真の下：バッジ → 予約導線（参照では見えないが、CV導線なので残す） */
+    .topmv .tec-cred     { order: 6; margin: 22px 22px 0; }
+    .topmv .tec-hero-cta { order: 7; margin: 16px 22px 26px; flex-direction: column; gap: 12px; }
+
+    /* ④ レール：1列・中央寄せ */
+    .topmv-rail { order: 8; grid-template-columns: 1fr; }
+    .topmv-rail > li > * { align-items: center; text-align: center; gap: 9px;
+      padding: 15px 22px; }
+  }
+
 </style>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"><meta content="Privacy Policy | Grand Central Tower Tokyo Eye Clinic, Shinagawa" property="og:title"><meta content="How Grand Central Tower Tokyo Eye Clinic in Minato-ku, Shinagawa, Tokyo handles personal information: what we obtain, why we use it, third parties, outsourcing, external services, and how to request disclosure or correction." property="og:description"><meta content="website" property="og:type"><meta content="医療法人いさな会_ICL_LP" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="summary_large_image" name="twitter:card"><meta content="Privacy Policy | Grand Central Tower Tokyo Eye Clinic, Shinagawa" name="twitter:title"><meta content="How Grand Central Tower Tokyo Eye Clinic in Minato-ku, Shinagawa, Tokyo handles personal information: what we obtain, why we use it, third parties, outsourcing, external services, and how to request disclosure or correction." name="twitter:description"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "dateModified": "2026-08-18", "name": "Privacy Policy", "description": "How Grand Central Tower Tokyo Eye Clinic in Minato-ku, Shinagawa, Tokyo handles personal information: what we obtain, why we use it, third parties, outsourcing, external services, and how to request disclosure or correction.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Grand Central Tower Tokyo Eye Clinic"}, "publisher": {"@type": "MedicalOrganization", "name": "Grand Central Tower Tokyo Eye Clinic", "address": "16F Shinagawa Grand Central Tower, 2-16-4 Konan, Minato-ku, Tokyo 108-0075, Japan", "telephone": "0120-210-109"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy"}]}}</script>
 <link rel="icon" type="image/svg+xml" href="../images/common/logo.svg"/>
