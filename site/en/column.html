@@ -87,6 +87,7 @@
      高さは固定せず min-height にして内容に応じて伸ばす */
   .topmv { position: relative; display: flex; flex-direction: column; width: 100%; height: auto;
     min-height: clamp(620px, 88vh, 940px); overflow: hidden; }
+  .topmv picture { display: contents; }
   .topmv__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; z-index: 0;
     animation: tecKvZoom 2.8s cubic-bezier(.22,.7,.2,1) both; }
   @keyframes tecKvZoom { from { transform: scale(1.06); } to { transform: none; } }
@@ -990,6 +991,45 @@
   .tec-column__related h2 { margin: 0 0 clamp(12px, 1.4vw, 20px); color: #744c00; font-size: clamp(18px, 1.6vw, 24px); }
   .tec-column__empty { padding: clamp(24px, 3vw, 44px); background: #fff8ee; text-align: center; }
   .tec-column__empty p { margin: 0; font-size: clamp(15.5px, 1.32vw, 20px); line-height: 2; }
+
+  /* =========================================================
+     モバイルの FV（参照デザインに合わせた組み替え）
+     「写真の上に文字を重ねる」のをやめ、縦積みにする:
+       ① 濃色のテキストブロック → ② 上端を斜めに切った写真 → ③ ACCESS だけのレール
+     バッジ・予約ボタン・レールの SURGERY/EXPERT/RESERVE はスマホでは出さない。
+     DOM は触らず、display:contents で .topmv__body / .topmv__inner の
+     入れ子を解いて .topmv の flex 直下に並べ替える（デスクトップに影響しない）。
+     ========================================================= */
+  @media (max-width: 767px) {
+    .topmv { min-height: 0; background-color: var(--tec-ink); }
+    .topmv__body, .topmv__inner { display: contents; }
+    .topmv__scrim { display: none; }
+
+    /* ② 写真：重ねるのをやめ、テキストの下に独立して置く。上端を斜めに切る */
+    .topmv__bg { position: relative; inset: auto; order: 5; z-index: 0;
+      width: 100%; height: auto; aspect-ratio: 786 / 454; object-fit: cover; object-position: 50% 50%;
+      clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); animation: none; }
+
+    /* ① テキスト（英文サブタイトルを見出しの上に出す＝参照どおりの順序） */
+    .topmv .tec-eyebrow    { order: 1; margin: calc(var(--tec-head) + 24px) 22px 0;
+      font-size: clamp(12px, 3.5vw, 15px); gap: 12px; }
+    .topmv .main-catch__en { order: 2; margin: 10px 22px 0; letter-spacing: .1em; }
+    .topmv .main-catch__en::before { display: none; }
+    .topmv .main-catch     { order: 3; margin: 10px 22px 0; font-size: clamp(24px, 7.2vw, 32px); }
+    .topmv .sub-text       { order: 4; margin: 14px 22px 24px; }
+
+    /* ③ 参照デザインに合わせ、スマホの FV からは出さない。
+       予約導線は画面下の固定バナー（WEB予約 / LINE予約）が常時出ているのでそちらが担う。 */
+    .topmv .tec-cred,
+    .topmv .tec-hero-cta { display: none; }
+
+    /* ④ レール：ACCESS だけを 1列・中央寄せで残す（SURGERY / EXPERT / RESERVE は出さない） */
+    .topmv-rail { order: 8; grid-template-columns: 1fr; }
+    .topmv-rail > li:nth-child(-n+3) { display: none; }
+    .topmv-rail > li > * { align-items: center; text-align: center; gap: 9px;
+      padding: 18px 22px; }
+  }
+
 </style>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"><meta content="Column | Grand Central Tower Tokyo Eye Clinic" property="og:title"><meta content="Articles on ICL, presbyopia-correcting ICL and cataract treatment from Grand Central Tower Tokyo Eye Clinic in Shinagawa, Tokyo." property="og:description"><meta content="website" property="og:type"><meta content="医療法人いさな会_ICL_LP" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="summary_large_image" name="twitter:card"><meta content="Column | Grand Central Tower Tokyo Eye Clinic" name="twitter:title"><meta content="Articles on ICL, presbyopia-correcting ICL and cataract treatment from Grand Central Tower Tokyo Eye Clinic in Shinagawa, Tokyo." name="twitter:description"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",
 "dateModified": "2026-08-17","name":"コラム","description":"ICL・老視対応ICL・白内障治療について解説するコラム一覧","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"グランドセントラルタワー Tokyoアイクリニック"}}</script>

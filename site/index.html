@@ -91,6 +91,7 @@
      高さは固定せず min-height にして内容に応じて伸ばす */
   .topmv { position: relative; display: flex; flex-direction: column; width: 100%; height: auto;
     min-height: clamp(620px, 88vh, 940px); overflow: hidden; }
+  .topmv picture { display: contents; }
   .topmv__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; z-index: 0;
     animation: tecKvZoom 2.8s cubic-bezier(.22,.7,.2,1) both; }
   @keyframes tecKvZoom { from { transform: scale(1.06); } to { transform: none; } }
@@ -998,6 +999,45 @@
   @media (min-width: 901px) and (max-height: 690px) {
     .topmv__body { padding-top: calc(var(--tec-head) + 8px); padding-bottom: 18px; }
   }
+
+  /* =========================================================
+     モバイルの FV（参照デザインに合わせた組み替え）
+     「写真の上に文字を重ねる」のをやめ、縦積みにする:
+       ① 濃色のテキストブロック → ② 上端を斜めに切った写真 → ③ ACCESS だけのレール
+     バッジ・予約ボタン・レールの SURGERY/EXPERT/RESERVE はスマホでは出さない。
+     DOM は触らず、display:contents で .topmv__body / .topmv__inner の
+     入れ子を解いて .topmv の flex 直下に並べ替える（デスクトップに影響しない）。
+     ========================================================= */
+  @media (max-width: 767px) {
+    .topmv { min-height: 0; background-color: var(--tec-ink); }
+    .topmv__body, .topmv__inner { display: contents; }
+    .topmv__scrim { display: none; }
+
+    /* ② 写真：重ねるのをやめ、テキストの下に独立して置く。上端を斜めに切る */
+    .topmv__bg { position: relative; inset: auto; order: 5; z-index: 0;
+      width: 100%; height: auto; aspect-ratio: 786 / 454; object-fit: cover; object-position: 50% 50%;
+      clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); animation: none; }
+
+    /* ① テキスト（英文サブタイトルを見出しの上に出す＝参照どおりの順序） */
+    .topmv .tec-eyebrow    { order: 1; margin: calc(var(--tec-head) + 24px) 22px 0;
+      font-size: clamp(12px, 3.5vw, 15px); gap: 12px; }
+    .topmv .main-catch__en { order: 2; margin: 10px 22px 0; letter-spacing: .1em; }
+    .topmv .main-catch__en::before { display: none; }
+    .topmv .main-catch     { order: 3; margin: 10px 22px 0; font-size: clamp(24px, 7.2vw, 32px); }
+    .topmv .sub-text       { order: 4; margin: 14px 22px 24px; }
+
+    /* ③ 参照デザインに合わせ、スマホの FV からは出さない。
+       予約導線は画面下の固定バナー（WEB予約 / LINE予約）が常時出ているのでそちらが担う。 */
+    .topmv .tec-cred,
+    .topmv .tec-hero-cta { display: none; }
+
+    /* ④ レール：ACCESS だけを 1列・中央寄せで残す（SURGERY / EXPERT / RESERVE は出さない） */
+    .topmv-rail { order: 8; grid-template-columns: 1fr; }
+    .topmv-rail > li:nth-child(-n+3) { display: none; }
+    .topmv-rail > li > * { align-items: center; text-align: center; gap: 9px;
+      padding: 18px 22px; }
+  }
+
 </style>
 <meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"/><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" property="og:title"/><meta content="医療・クリニック — LP型" property="og:description"/><meta content="website" property="og:type"/><meta content="医療法人いさな会_ICL_LP" property="og:site_name"/><meta content="ja_JP" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" name="twitter:title"/><meta content="医療・クリニック — LP型" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "#org", "name": "医療法人いさな会_ICL_LP", "description": "医療・クリニック — LP型", "telephone": "0120-210-109", "address": {"@type": "PostalAddress", "addressCountry": "JP", "postalCode": "108-0075", "addressRegion": "東京都", "addressLocality": "港区", "streetAddress": "港南2-16-4 品川グランドセントラルタワー16階"}, "openingHours": "月曜日: 定休日 / 火曜日: 定休日 / 水曜日: 10:00〜18:00 / 木曜日: 10:00〜18:00 / 金曜日: 10:00〜18:00 / 土曜日: 10:00〜18:00 / 日曜日: 10:00〜13:00", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Wednesday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "10:00", "closes": "18:00"}], "knowsAbout": ["クリニック", "診察", "予約", "治療", "保険診療", "自由診療", "カウンセリング", "初診", "再診", "セカンドオピニオン", "オンライン診療", "夜間診療"], "areaServed": ["東京都港区", "品川駅周辺", "東京都全域"], "priceRange": "¥¥", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "医療法人いさな会_ICL_LP メニュー・サービス", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（近視・乱視・遠視矯正）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "EDOF（焦点深度拡張型眼内レンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "日帰り白内障手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "無料適応検査・カウンセリング"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（眼内コンタクトレンズ）手術"}, "price": "要相談（初診無料検査あり）", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視用ICL手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "初回無料検査・カウンセリング"}, "price": "無料", "priceCurrency": "JPY"}]}}, {"@type": "Person", "name": "市川一夫", "jobTitle": "主任執刀医／シニアエキスパートインストラクター", "description": "日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる白内障の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。", "worksFor": {"@id": "#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "予約なしで受診できますか？", "acceptedAnswer": {"@type": "Answer", "text": "初診の方もご予約をお願いしております。Web予約または電話で事前にご連絡ください。"}}, {"@type": "Question", "name": "保険診療は可能ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ICL・老視対応ICL・白内障治療などの手術は自費診療（自由診療）となり、健康保険は適用されません。手術費用には、手術そのものの費用に加えて、手術直前から術後3か月までの診察・検査・投薬費が含まれます。費用の内訳は、無料の適応検査・カウンセリングでご説明します。"}}, {"@type": "Question", "name": "初診時に必要な持ち物は？", "acceptedAnswer": {"@type": "Answer", "text": "自費診療のため、健康保険証は必須ではありません。お使いのメガネや、コンタクトレンズの種類・度数が分かるもの、他院での検査データや紹介状をお持ちの方はご持参ください。適応検査では瞳を広げる目薬を使用しますので、サングラスがあると帰り道が楽になります。"}}, {"@type": "Question", "name": "駐車場はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "当院の契約駐車場はございません。お車でお越しの場合は近隣のコインパーキングをご利用ください。なお、適応検査では瞳を広げる目薬を使用し、検査後しばらくはまぶしさを感じるため、検査当日のお車・バイク・自転車でのご来院はお控えいただいています。JR品川駅 港南口から徒歩3分ですので、公共交通機関でのご来院が便利です。"}}, {"@type": "Question", "name": "無料の適応検査は本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ICLや白内障治療の適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。"}}]}, {"@type": "WebPage",
 "dateModified": "2026-08-18", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", "h2", "[data-scroll-section='hero']"]}, "url": ""}]}</script><style data-stem-loader-runtime>#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style><link rel="icon" type="image/svg+xml" href="images/common/logo.svg"/>
@@ -1062,7 +1102,7 @@
 </header>
 <div class="topmv-wrap" id="main">
 <section class="topmv" data-scroll-section="hero" data-stem-ab-group="hero">
-<img alt="診察を行う執刀医と、品川グランドセントラルタワー16階の院内" class="topmv__bg" data-stem-ab="hero.bg" data-stem-ab-type="image" decoding="async" fetchpriority="high" height="1504" src="images/mv/mv.webp" width="2880"/>
+<picture><source media="(max-width: 767px)" srcset="images/mv/mv-sp.webp" width="786" height="454"/><img alt="診察を行う執刀医と、品川グランドセントラルタワー16階の院内" class="topmv__bg" data-stem-ab="hero.bg" data-stem-ab-type="image" decoding="async" fetchpriority="high" height="1504" src="images/mv/mv.webp" width="2880"/></picture>
 <div class="topmv__scrim"></div>
 <div class="topmv__body">
 <div class="topmv__inner">
