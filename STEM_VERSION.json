@@ -1,10 +1,10 @@
 {
   "stemSource": true,
-  "siteId": "isana_cataract",
+  "siteId": "isana-cataractt",
   "exportedAt": null,
   "basedOnReleaseTag": null,
   "importedAt": null,
   "sourceRepo": "Masa0358/stem-site-2026_08_isana_c",
   "suggestedNextTag": null,
-  "note": "isana_a v1.15 のソースを複製して ICL 特化サイトへ再構成したもの（2026-08-26）。siteId は isana_cataract（ユーザー確認済み・2026-08-26）。"
+  "note": "isana_a v1.15 のソースを複製して ICL 特化サイトへ再構成したもの（2026-08-26）。siteId は isana-cataractt（ユーザー確認済み・2026-08-26）。"
 }
