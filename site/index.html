@@ -6,8 +6,8 @@
 <meta charset="utf-8"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来</title><link rel="alternate" hreflang="ja" href="index.html"/><link rel="alternate" hreflang="en" href="en/index.html"/><link rel="alternate" hreflang="x-default" href="index.html"/>
-<meta content="品川駅港南口直結・港区の完全予約制眼科クリニック。日本に2名しかいないICLシニアエキスパートインストラクターが在籍。ICL・老視対応ICL・多焦点/EDOF/LAL白内障治療まで、精密検査とカウンセリングで一生よく見える目へ。初回無料検査・自由診療/保険診療対応。" name="description"/>
+<title>品川・港区の眼科クリニック｜ICL（眼内コンタクトレンズ） 医療法人いさな会 ICL専門外来</title><link rel="alternate" hreflang="ja" href="index.html"/><link rel="alternate" hreflang="en" href="en/index.html"/><link rel="alternate" hreflang="x-default" href="index.html"/>
+<meta content="品川駅港南口直結・港区の完全予約制眼科クリニック。日本に2名しかいないICLシニアエキスパートインストラクターが在籍。角膜を削らないICL（眼内コンタクトレンズ）で、強度近視・乱視の視力矯正に対応します。精密検査とカウンセリングで一生よく見える目へ。初回の適応検査は無料。" name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;family=Noto+Serif+JP:wght@300;400;500;600;700&amp;family=Shippori+Mincho:wght@600;700;800&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
@@ -140,7 +140,7 @@
   .tec-btn._ghost:hover { background-color: rgba(255,255,255,.13); }
 
   /* 下端インフォレール（重なり円の代わり） */
-  .topmv-rail { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  .topmv-rail { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
     margin: 0; padding: 0; list-style: none; background-color: rgba(255,229,149,.22); border-top: 1px solid rgba(255,229,149,.34); }
   .topmv-rail > li { background-color: rgba(24,16,14,.74); }
   .topmv-rail > li > * { display: flex; flex-direction: column; justify-content: center; gap: 7px; height: 100%;
@@ -205,7 +205,7 @@
     .topmv .sub-text { line-height: 1.95; }
     .tec-hero-cta { gap: 10px; }
     .tec-btn { flex: 1 1 auto; justify-content: center; padding: 14px 18px; }
-    .topmv-rail { grid-template-columns: repeat(2, 1fr); }
+    .topmv-rail { grid-template-columns: repeat(3, 1fr); }
     .tec-fixed-banner { left: 0; right: 0; bottom: 0; grid-template-columns: repeat(2, 1fr); border-radius: 0;
       box-shadow: 0 -6px 20px rgba(0,0,0,.22), 0 1px 0 0 rgba(255,229,149,.34) inset; }
     .tec-resv > span { font-size: 16px; padding: 13px 12px; gap: 8px; }
@@ -257,7 +257,7 @@
   }
 
   /* =========================================================
-     Tokyoアイクリニックの5つの魅力
+     Tokyoアイクリニックの4つの魅力
      参照の空気感（明朝＋#744c00/#b8863b＋クリーム）は踏襲、構成は変更：
      クリーム帯を交互に敷き、番号を各ブロック頭に置いて縦のリズムを作る。
      ========================================================= */
@@ -1035,16 +1035,60 @@
     .topmv .tec-cred,
     .topmv .tec-hero-cta { display: none; }
 
-    /* ④ レール：ACCESS だけを 1列・中央寄せで残す（SURGERY / EXPERT / RESERVE は出さない） */
+    /* ④ レール：ACCESS だけを 1列・中央寄せで残す（EXPERT / RESERVE は出さない） */
     .topmv-rail { order: 8; grid-template-columns: 1fr; }
-    .topmv-rail > li:nth-child(-n+3) { display: none; }
+    .topmv-rail > li:nth-child(-n+2) { display: none; }
     .topmv-rail > li > * { align-items: center; text-align: center; gap: 9px;
       padding: 18px 22px; }
   }
 
+
+  /* ── 新設セクション（2026-08-26 / ICL特化）──
+     レイアウトの骨格は isana_b の実績ある .tec-reasons / .tec-relief を踏襲し、
+     配色のみ本サイトの金茶パレット（#b8863b / #744c00 / #fff8ee）に置き換えている。
+     b は青系（#3b75b8 / #143760）なのでそのまま持ち込むと配色が破綻する。 */
+  .tec-reasons { background: #fff; padding: clamp(54px, 6.6vw, 100px) 0 clamp(48px, 5.6vw, 86px);
+    font-family: "Shippori Mincho", "Noto Serif JP", serif; letter-spacing: .04em; }
+  .tec-reasons__head { max-width: 1130px; margin: 0 auto clamp(28px, 3.6vw, 52px); padding: 0 clamp(18px, 4vw, 50px); text-align: center; }
+  .tec-reasons__kicker { margin: 0 0 10px; color: #b8863b; font-family: Marcellus, serif; font-size: clamp(11px, .9vw, 14px); letter-spacing: .32em; }
+  .tec-reasons__ttl { margin: 0 0 clamp(14px, 1.8vw, 24px); color: #744c00; font-size: clamp(20px, 2.45vw, 36px); font-weight: 700; line-height: 1.55; }
+  .tec-reasons__lead { margin: 0 auto; max-width: 44em; color: #4a3d2a; font-size: clamp(13px, 1.02vw, 15px); line-height: 2.15; }
+  .tec-reasons__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 34px);
+    max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 50px); }
+  .tec-reason { background: #faf8f3; padding: clamp(24px, 2.8vw, 42px) clamp(18px, 2.2vw, 32px); }
+  .tec-reason__no { display: block; margin: 0 0 clamp(10px, 1.2vw, 16px); color: #c9a45e; font-family: Marcellus, serif;
+    font-size: clamp(26px, 2.8vw, 40px); line-height: 1; }
+  .tec-reason__ttl { margin: 0 0 clamp(12px, 1.4vw, 18px); color: #744c00; font-size: clamp(16px, 1.5vw, 22px); font-weight: 700; line-height: 1.6; }
+  .tec-reason__body { margin: 0; color: #4a3d2a; font-size: clamp(13px, 1.02vw, 15px); line-height: 2.15; }
+  .tec-reasons__close { max-width: 1180px; margin: clamp(24px, 3vw, 40px) auto 0; padding: 0 clamp(18px, 4vw, 50px);
+    color: #744c00; font-size: clamp(15px, 1.35vw, 20px); font-weight: 700; text-align: center; }
+
+  .tec-suited { background: #fff8ee; padding: clamp(54px, 6.6vw, 100px) 0;
+    font-family: "Shippori Mincho", "Noto Serif JP", serif; letter-spacing: .04em; }
+  .tec-suited__in { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 50px); text-align: center; }
+  .tec-suited__kicker { margin: 0 0 10px; color: #b8863b; font-family: Marcellus, serif; font-size: clamp(11px, .9vw, 14px); letter-spacing: .32em; }
+  .tec-suited__ttl { margin: 0 0 clamp(24px, 3vw, 42px); color: #744c00; font-size: clamp(20px, 2.45vw, 36px); font-weight: 700; line-height: 1.55; }
+  .tec-suited__list { list-style: none; margin: 0 auto clamp(22px, 2.8vw, 38px); padding: 0; max-width: 46em; text-align: left; }
+  .tec-suited__list li { position: relative; padding: clamp(13px, 1.5vw, 18px) 0 clamp(13px, 1.5vw, 18px) 2em;
+    border-bottom: 1px solid #e2c78a; color: #4a3d2a; font-size: clamp(14px, 1.18vw, 17px); line-height: 1.9; }
+  .tec-suited__list li::before { content: "✓"; position: absolute; left: 0; color: #b8863b; font-weight: 700; }
+  .tec-suited__close { margin: 0; color: #744c00; font-size: clamp(14px, 1.25vw, 18px); font-weight: 700; line-height: 1.9; }
+
+  .tec-relief { background: linear-gradient(180deg, #fff8ee 0%, #fdf4e6 55%, #faf8f3 100%);
+    padding: clamp(54px, 6.6vw, 100px) 0; font-family: "Shippori Mincho", "Noto Serif JP", serif; letter-spacing: .04em; }
+  .tec-relief__in { max-width: 940px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 50px); text-align: center; }
+  .tec-relief__ttl { margin: 0 0 clamp(26px, 3.2vw, 46px); color: #744c00; font-size: clamp(20px, 2.45vw, 36px); font-weight: 700; line-height: 1.55; }
+  .tec-relief__q { margin: 0 0 clamp(22px, 2.8vw, 38px); color: #7a6a52; font-size: clamp(16px, 1.5vw, 22px); line-height: 1.95; }
+  .tec-relief__a { margin: 0 0 clamp(6px, .8vw, 10px); color: #744c00; font-size: clamp(16px, 1.5vw, 22px); font-weight: 700; line-height: 1.7; }
+  .tec-relief__a2 { margin: 0 0 clamp(20px, 2.4vw, 34px); color: #744c00; font-size: clamp(20px, 2.15vw, 32px); font-weight: 700; line-height: 1.65; }
+  .tec-relief__a2 em { font-style: normal; color: #b8863b; font-weight: 700; }
+  .tec-relief__body { margin: 0 auto; max-width: 46em; color: #4a3d2a; font-size: clamp(14px, 1.25vw, 17px); line-height: 2.0; text-align: left; }
+
+  @media (max-width: 767px) {
+    .tec-reasons__list { grid-template-columns: 1fr; }
+  }
 </style>
-<meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"/><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" property="og:title"/><meta content="医療・クリニック — LP型" property="og:description"/><meta content="website" property="og:type"/><meta content="医療法人いさな会_ICL_LP" property="og:site_name"/><meta content="ja_JP" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="品川・港区の眼科クリニック｜ICL・白内障治療 医療法人いさな会 ICL専門外来" name="twitter:title"/><meta content="医療・クリニック — LP型" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "#org", "name": "医療法人いさな会_ICL_LP", "description": "医療・クリニック — LP型", "telephone": "0120-210-109", "address": {"@type": "PostalAddress", "addressCountry": "JP", "postalCode": "108-0075", "addressRegion": "東京都", "addressLocality": "港区", "streetAddress": "港南2-16-4 品川グランドセントラルタワー16階"}, "openingHours": "月曜日: 定休日 / 火曜日: 定休日 / 水曜日: 10:00〜18:00 / 木曜日: 10:00〜18:00 / 金曜日: 10:00〜18:00 / 土曜日: 10:00〜18:00 / 日曜日: 10:00〜13:00", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Wednesday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "10:00", "closes": "18:00"}], "knowsAbout": ["クリニック", "診察", "予約", "治療", "保険診療", "自由診療", "カウンセリング", "初診", "再診", "セカンドオピニオン", "オンライン診療", "夜間診療"], "areaServed": ["東京都港区", "品川駅周辺", "東京都全域"], "priceRange": "¥¥", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "医療法人いさな会_ICL_LP メニュー・サービス", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（近視・乱視・遠視矯正）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視対応ICL／IPCL（遠近両用眼内コンタクトレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "EDOF（焦点深度拡張型眼内レンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "日帰り白内障手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "無料適応検査・カウンセリング"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（眼内コンタクトレンズ）手術"}, "price": "要相談（初診無料検査あり）", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "老視用ICL手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（多焦点・EDOFレンズ）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "白内障治療（LAL）"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "初回無料検査・カウンセリング"}, "price": "無料", "priceCurrency": "JPY"}]}}, {"@type": "Person", "name": "市川一夫", "jobTitle": "主任執刀医／シニアエキスパートインストラクター", "description": "日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる白内障の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。", "worksFor": {"@id": "#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "予約なしで受診できますか？", "acceptedAnswer": {"@type": "Answer", "text": "初診の方もご予約をお願いしております。Web予約または電話で事前にご連絡ください。"}}, {"@type": "Question", "name": "保険診療は可能ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ICL・老視対応ICL・白内障治療などの手術は自費診療（自由診療）となり、健康保険は適用されません。手術費用には、手術そのものの費用に加えて、手術直前から術後3か月までの診察・検査・投薬費が含まれます。費用の内訳は、無料の適応検査・カウンセリングでご説明します。"}}, {"@type": "Question", "name": "初診時に必要な持ち物は？", "acceptedAnswer": {"@type": "Answer", "text": "自費診療のため、健康保険証は必須ではありません。お使いのメガネや、コンタクトレンズの種類・度数が分かるもの、他院での検査データや紹介状をお持ちの方はご持参ください。適応検査では瞳を広げる目薬を使用しますので、サングラスがあると帰り道が楽になります。"}}, {"@type": "Question", "name": "駐車場はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "当院の契約駐車場はございません。お車でお越しの場合は近隣のコインパーキングをご利用ください。なお、適応検査では瞳を広げる目薬を使用し、検査後しばらくはまぶしさを感じるため、検査当日のお車・バイク・自転車でのご来院はお控えいただいています。JR品川駅 港南口から徒歩3分ですので、公共交通機関でのご来院が便利です。"}}, {"@type": "Question", "name": "無料の適応検査は本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ICLや白内障治療の適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。"}}]}, {"@type": "WebPage",
-"dateModified": "2026-08-18", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", "h2", "[data-scroll-section='hero']"]}, "url": ""}]}</script><style data-stem-loader-runtime>#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style><link rel="icon" type="image/svg+xml" href="images/common/logo.svg"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"/><meta content="品川・港区の眼科クリニック｜ICL（眼内コンタクトレンズ） 医療法人いさな会 ICL専門外来" property="og:title"/><meta content="品川駅港南口直結・港区の完全予約制眼科クリニック。日本に2名しかいないICLシニアエキスパートインストラクターが在籍。角膜を削らないICL（眼内コンタクトレンズ）で、強度近視・乱視の視力矯正に対応します。精密検査とカウンセリングで一生よく見える目へ。初回の適応検査は無料。" property="og:description"/><meta content="website" property="og:type"/><meta content="医療法人いさな会_ICL_LP" property="og:site_name"/><meta content="ja_JP" property="og:locale"/><meta content="summary_large_image" name="twitter:card"/><meta content="品川・港区の眼科クリニック｜ICL（眼内コンタクトレンズ） 医療法人いさな会 ICL専門外来" name="twitter:title"/><meta content="品川駅港南口直結・港区の完全予約制眼科クリニック。日本に2名しかいないICLシニアエキスパートインストラクターが在籍。角膜を削らないICL（眼内コンタクトレンズ）で、強度近視・乱視の視力矯正に対応します。精密検査とカウンセリングで一生よく見える目へ。初回の適応検査は無料。" name="twitter:description"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "#org", "name": "医療法人いさな会 グランドセントラルタワー Tokyoアイクリニック", "description": "品川駅港南口直結・港区の完全予約制眼科クリニック。日本に2名しかいないICLシニアエキスパートインストラクターが在籍。角膜を削らないICL（眼内コンタクトレンズ）で、強度近視・乱視の視力矯正に対応します。精密検査とカウンセリングで一生よく見える目へ。初回の適応検査は無料。", "telephone": "0120-210-109", "address": {"@type": "PostalAddress", "addressCountry": "JP", "postalCode": "108-0075", "addressRegion": "東京都", "addressLocality": "港区", "streetAddress": "港南2-16-4 品川グランドセントラルタワー16階"}, "openingHours": "月曜日: 定休日 / 火曜日: 定休日 / 水曜日: 10:00〜18:00 / 木曜日: 10:00〜18:00 / 金曜日: 10:00〜18:00 / 土曜日: 10:00〜18:00 / 日曜日: 10:00〜13:00", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Wednesday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Thursday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Friday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "10:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "10:00", "closes": "18:00"}], "knowsAbout": ["クリニック", "診察", "予約", "治療", "保険診療", "自由診療", "カウンセリング", "初診", "再診", "セカンドオピニオン", "オンライン診療", "夜間診療"], "areaServed": ["東京都港区", "品川駅周辺", "東京都全域"], "priceRange": "¥¥", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "医療法人いさな会 グランドセントラルタワー Tokyoアイクリニック メニュー・サービス", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（近視・乱視・遠視矯正）"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "無料適応検査・カウンセリング"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ICL（眼内コンタクトレンズ）手術"}, "price": "要相談（初診無料検査あり）", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "眼内レンズ入れ替え手術"}, "price": "要相談", "priceCurrency": "JPY"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "初回無料検査・カウンセリング"}, "price": "無料", "priceCurrency": "JPY"}]}}, {"@type": "Person", "name": "市川一夫", "jobTitle": "主任執刀医／シニアエキスパートインストラクター", "description": "日本国内で2人しかいないシニアエキスパートインストラクター。著書に『放っておくと失明する怖い目の病気』（2022年12月）、『知られざる色覚異常の真実 改訂版』（2020年12月）、『一生よく見える目を手に入れる 白内障手術 改訂版』（2018年3月）、『正しく理解して選ぶ 視力矯正治療』（2014年3月）、『手術法とレンズで選ぶ 白内障治療』（2013年4月）がある。", "worksFor": {"@id": "#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "予約なしで受診できますか？", "acceptedAnswer": {"@type": "Answer", "text": "初診の方もご予約をお願いしております。Web予約または電話で事前にご連絡ください。"}}, {"@type": "Question", "name": "保険診療は可能ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ICL手術は自費診療（自由診療）となり、健康保険は適用されません。手術費用には、手術そのものの費用に加えて、手術直前から術後3か月までの診察・検査・投薬費が含まれます。費用の内訳は、無料の適応検査・カウンセリングでご説明します。"}}, {"@type": "Question", "name": "初診時に必要な持ち物は？", "acceptedAnswer": {"@type": "Answer", "text": "自費診療のため、健康保険証は必須ではありません。お使いのメガネや、コンタクトレンズの種類・度数が分かるもの、他院での検査データや紹介状をお持ちの方はご持参ください。適応検査では瞳を広げる目薬を使用しますので、サングラスがあると帰り道が楽になります。"}}, {"@type": "Question", "name": "駐車場はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "当院の契約駐車場はございません。お車でお越しの場合は近隣のコインパーキングをご利用ください。なお、適応検査では瞳を広げる目薬を使用し、検査後しばらくはまぶしさを感じるため、検査当日のお車・バイク・自転車でのご来院はお控えいただいています。JR品川駅 港南口から徒歩3分ですので、公共交通機関でのご来院が便利です。"}}, {"@type": "Question", "name": "無料の適応検査は本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ICLの適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。"}}]}, {"@type": "WebPage", "dateModified": "2026-08-18", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", "h2", "[data-scroll-section='hero']"]}, "url": ""}]}</script><style data-stem-loader-runtime>#stem-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#ffffff;opacity:1;transition:opacity .6s ease;pointer-events:none}#stem-loader.stem-loaded{opacity:0}#stem-loader .stem-loader-inner{opacity:0;transform:translateY(10px);transition:opacity .85s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1)}#stem-loader.stem-show .stem-loader-inner{opacity:1;transform:none}#stem-loader img{height:64px;width:auto;display:block}#stem-loader .stem-loader-name{font-size:24px;font-weight:700;letter-spacing:.06em}@media (prefers-reduced-motion:reduce){#stem-loader{display:none!important}}</style><link rel="icon" type="image/svg+xml" href="images/common/logo.svg"/>
 <meta property="og:image" content="images/mv/mv.webp"/>
 <meta property="og:image:width" content="2880"/>
 <meta property="og:image:height" content="1504"/>
@@ -1121,14 +1165,14 @@
 </span>
 </p>
 <p class="tec-eyebrow" data-en="For ICL surgery in Tokyo &amp; Shinagawa">東京・品川でICL手術を受けるなら</p>
-<h1 class="main-catch" data-stem-ab="hero.headline">
-<span data-en="Grand Central Tower">グランドセントラルタワー</span>
-<span data-en="Tokyo Eye Clinic">Tokyoアイクリニック</span>
-</h1>
 <p class="main-catch__en">Grand Central Tower Tokyo Eye Clinic</p>
+<h1 class="main-catch" data-stem-ab="hero.headline">
+<span data-en="Vision correction that does not">角膜を、削らない</span>
+<span data-en="reshape the cornea.">視力矯正。</span>
+</h1>
 <p class="sub-text">
-<span data-en="We propose the vision that best suits">あなたの目の状態とライフスタイルに合った視力を</span>
-<span data-en="your eye condition and lifestyle.">ご提案いたします。</span>
+<span data-en="ICL is an option">ICLという選択が、</span>
+<span data-en="worth considering.">あります。</span>
 </p>
 <div class="tec-hero-cta">
 <a class="tec-btn _primary" data-stem-ab="hero.cta" data-stem-cv="hero-cta" href="https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5" rel="noopener" target="_blank"><svg aria-hidden="true" fill="none" focusable="false" height="20" viewBox="0 0 29 21" width="28" xmlns="http://www.w3.org/2000/svg"><path d="M19.2928 17.1917C19.0045 17.9328 18.5186 18.4269 17.9669 18.4269H10.9998C10.4398 18.4269 9.96217 17.9328 9.67394 17.1917H0.508057V18.6328C0.550206 19.161 0.798388 19.6513 1.19901 19.998C1.59963 20.3447 2.12053 20.5199 2.64923 20.4858H26.3669C26.8956 20.5199 27.4165 20.3447 27.8171 19.998C28.2177 19.6513 28.4659 19.161 28.5081 18.6328V17.1917H19.2928Z" fill="#fff"></path><path d="M5.44899 4.01508H23.5666V15.5445H26.0372V2.01389C26.0439 1.67891 25.9177 1.35491 25.6862 1.11266C25.4548 0.870407 25.1369 0.729584 24.8019 0.720947H4.21369C3.87876 0.729584 3.56085 0.870407 3.3294 1.11266C3.09795 1.35491 2.97176 1.67891 2.9784 2.01389V15.5445H5.44899V4.01508Z" fill="#fff"></path></svg><span data-en="Book a free examination">無料適応検査を予約する</span></a>
@@ -1137,7 +1181,6 @@
 </div>
 </div>
 <ul class="topmv-rail">
-<li><a href="#presbyopia"><span class="n">SURGERY</span><span class="t" data-en="Presbyopia surgery available">老視手術対応</span></a></li>
 <li><a href="#appeal-point"><span class="n">EXPERT</span><span class="t" data-en="Two of Japan&apos;s only two Senior Expert Instructors on staff">国内に2名のシニアエキスパートインストラクターが在籍</span></a></li>
 <li><a data-stem-cv="rail-reserve" href="https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5" rel="noopener" target="_blank"><span class="n">RESERVE</span><span class="t" data-en="Book online 24 hours a day">WEBで24時間予約可能</span></a></li>
 <li><span><span class="n">ACCESS</span><span class="t" data-en="3 min. walk from JR Shinagawa Sta. Konan Exit">JR 品川駅 港南口 徒歩3分</span></span></li>
@@ -1176,10 +1219,110 @@
 </div>
 </div>
 </section>
+
+<section class="tec-reasons" data-scroll-section="reasons" id="reasons">
+<div class="tec-reasons__head">
+<p class="tec-reasons__kicker">REASON</p>
+<h2 class="tec-reasons__ttl" data-en="Why people choose ICL">なぜ、ICLが選ばれるのか</h2>
+<p class="tec-reasons__lead" data-en="LASIK is another option for vision correction. Even so, there are reasons why people choose ICL.">視力矯正手術には、レーシックという選択肢もあります。それでもICLが選ばれる理由があります。</p>
+</div>
+<div class="tec-reasons__list">
+<div class="tec-reason">
+<span class="tec-reason__no">01</span>
+<h3 class="tec-reason__ttl" data-en="The cornea is not reshaped.">角膜を、削らない。</h3>
+<p class="tec-reason__body" data-en="LASIK reshapes the cornea by removing part of it. ICL does not touch the cornea: a lens is added inside the eye, and the cornea remains as it is.">レーシックは角膜の一部を削って形を変える手術です。ICLは角膜に触れず、眼の中にレンズを追加する手術。角膜は、そのまま残ります。</p>
+</div>
+<div class="tec-reason">
+<span class="tec-reason__no">02</span>
+<h3 class="tec-reason__ttl" data-en="It covers a wider range.">対応できる幅が、広い。</h3>
+<p class="tec-reason__body" data-en="With LASIK, surgery may not be possible depending on the degree of myopia or the thickness of the cornea. With ICL, treatment is often possible regardless of those limits.">レーシックは、近視の強さや角膜の厚みによっては手術を受けられないことがあります。ICLは、そうした制限に関わらず対応できるケースが多くあります。</p>
+</div>
+<div class="tec-reason">
+<span class="tec-reason__no">03</span>
+<h3 class="tec-reason__ttl" data-en="It can be adjusted afterwards.">あとから、調整できる。</h3>
+<p class="tec-reason__body" data-en="A cornea once reshaped by LASIK cannot be returned to its original state. With ICL, the lens can be removed or exchanged if necessary.">レーシックは一度削った角膜を元に戻すことができません。ICLは、必要であればレンズを取り出したり、交換したりすることができます。</p>
+</div>
+</div>
+<p class="tec-reasons__close" data-en="That is why ICL is an option worth considering.">だからこそ、ICLという選択があります。</p>
+</section>
+<section class="tec-icl" data-scroll-section="about-icl" id="icl">
+<div class="tec-icl__in">
+<div class="tec-icl__head">
+<p class="tec-icl__kicker">ABOUT ICL</p>
+<h2 class="tec-icl__ttl">
+<img alt="" aria-hidden="true" class="tec-icl__sun" height="81" loading="lazy" src="images/common/bg-ttl__gray.svg" width="81"/>
+<span data-en="What is ICL?">ICLとは？</span>
+</h2>
+</div>
+<div class="tec-icl__lead">
+<p><span data-en="ICL surgery places a small lens inside the eye to ">ICL手術は、眼の中に小さなレンズを挿入することで、</span><em data-en="correct myopia, hyperopia and astigmatism and restore uncorrected vision">近視・遠視・乱視を矯正し、裸眼での視力を回復させる</em><span data-en=" .">手術です。</span></p>
+<p data-en="Unlike LASIK, which reshapes the cornea, ICL leaves the cornea intact and places the lens between the iris and the crystalline lens. For this reason it is also called an implantable contact lens or a phakic intraocular lens.">角膜を削るレーシック手術とは異なり、ICLでは角膜を温存したまま、虹彩（黒目）と水晶体の間にレンズを挿入します。そのため、「眼内コンタクトレンズ」や「有水晶体眼内レンズ」とも呼ばれます。</p>
+</div>
+<details class="tec-icl__video">
+<summary>
+<picture>
+<source media="(max-width: 767px)" srcset="images/top/video-thumbnail__sp.webp"/>
+<img alt="「ICL（眼内コンタクトレンズ）治療」について専門医が語る紹介動画" decoding="async" height="360" loading="lazy" src="images/top/video-thumbnail.webp" width="640"/>
+</picture>
+</summary>
+<div class="frame">
+<iframe allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/_aJvRCPLDoQ" title="「ICL（眼内コンタクトレンズ）治療」について専門医が語る" width="640"></iframe>
+</div>
+<figcaption data-en="A specialist explains ICL (implantable contact lens) treatment. Tap to play.">「ICL（眼内コンタクトレンズ）治療」について専門医が語る（タップで再生）</figcaption>
+</details>
+<div class="tec-icl__cols">
+<div class="tec-icl__col _m">
+<h3 class="tec-icl__lb"><span aria-hidden="true" class="ic">✓</span><span data-en="Advantages of ICL surgery">ICL手術のメリット</span></h3>
+<ul>
+<li><h4 data-en="High corrective power and stability">高い矯正視力と安定性</h4><p data-en="It can treat high myopia and astigmatism that LASIK cannot, and regression of vision after surgery is said to be rare.">レーシックでは対応できない強度近視や乱視にも対応でき、術後の視力低下（近視の戻り）が少ないとされています。</p></li>
+<li><h4 data-en="Good quality of vision">良好な見え方の質</h4><p data-en="Because the cornea is not shaved, contrast sensitivity and night vision are said to be better.">角膜を削らないため、コントラスト感度や夜間の見え方の質が高いとされています。</p></li>
+<li><h4 data-en="Lower risk of dry eye">ドライアイのリスクが低い</h4><p data-en="Since the corneal surface is not widely incised, post-operative dry eye is said to be less likely than with LASIK.">角膜の表面を大きく切開しないため、角膜の表面を削るレーシックよりも術後のドライアイが起こりにくいとされています。</p></li>
+<li><h4 data-en="Reversible">可逆性がある</h4><p data-en="If necessary, or if another treatment is needed in the future, the implanted lens can be removed.">万が一の場合や、将来的に他の治療が必要になった場合でも、挿入したレンズを取り出すことができます。</p></li>
+</ul>
+</div>
+<div class="tec-icl__col _d">
+<h3 class="tec-icl__lb"><span aria-hidden="true" class="ic">−</span><span data-en="Disadvantages and risks of ICL surgery">ICL手術のデメリット・リスク</span></h3>
+<ul>
+<li><h4 data-en="Higher cost">費用が高い</h4><p data-en="Surgery tends to cost more than LASIK.">レーシックに比べて手術費用が高額になる傾向があります。</p></li>
+<li><h4 data-en="Halo and glare">ハロー・グレア現象</h4><p data-en="Lights may appear to blur at night (halo and glare).">夜間などに光がにじんで見える（ハロー・グレア）ことがあります。</p></li>
+<li><h4 data-en="Surgical risk">手術のリスク</h4><p data-en="As it is intraocular surgery, there is a very rare risk of infection (endophthalmitis), raised eye pressure, or other complications.">眼内手術であるため、ごくまれに感染症（眼内炎）や眼圧上昇、合併症のリスクがあります。</p></li>
+<li><h4 data-en="Lens displacement">レンズのずれ</h4><p data-en="Rarely the implanted lens can shift, which may require a second procedure.">まれに挿入したレンズがずれることがあり、再手術が必要になる場合があります。</p></li>
+</ul>
+<p class="tec-icl__note" data-en="* At our clinic the surgical fee includes consultations, examinations and medication for up to three months after surgery, and a three-year warranty period is provided.">※当院では、手術費用に術後3ヶ月までの診察・検査・投薬費を含んでいます。また、術後3年間の保証期間を設けております。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tec-suited" data-scroll-section="suited" id="suited">
+<div class="tec-suited__in">
+<p class="tec-suited__kicker">SUITABILITY</p>
+<h2 class="tec-suited__ttl" data-en="ICL may suit you if…">こんな方に、ICLが向いています</h2>
+<ul class="tec-suited__list">
+<li data-en="You have high myopia or astigmatism">強度の近視・乱視がある方</li>
+<li data-en="You have been told that your cornea is too thin for LASIK">角膜が薄く、レーシックが受けられないと言われたことがある方</li>
+<li data-en="You are concerned about dry eye">ドライアイが心配な方</li>
+<li data-en="You care about the quality of your vision">見え方の質にこだわりたい方</li>
+<li data-en="You want a choice that can adapt to future changes">将来の変化にも対応できる選択をしたい方</li>
+</ul>
+<p class="tec-suited__close" data-en="At our clinic, a free suitability screening lets you confirm whether ICL is right for you.">当院では、無料の適応検査でご自身がICLに適しているかを確認できます。</p>
+</div>
+</section>
+
+<section class="tec-relief" data-scroll-section="relief" id="relief">
+<div class="tec-relief__in">
+<h2 class="tec-relief__ttl" data-en="Do you have this worry?">こんな不安、ありませんか？</h2>
+<p class="tec-relief__q" data-en="“Once I’ve had the surgery, it feels like there’s no going back.”">「一度手術したら、もう戻れない気がする。」</p>
+<p class="tec-relief__a" data-en="It’s all right.">大丈夫です。</p>
+<p class="tec-relief__a2" data-en="ICL is a procedure that can be adjusted.">ICLは、&quot;調整できる&quot;手術だから。</p>
+<p class="tec-relief__body" data-en="Because ICL does not reshape the cornea, the lens can be removed or exchanged if necessary. Even if the condition of your eyes or your circumstances change in the future, the treatment can be adjusted to suit you at that time. The decision you make now does not bind your future self.">ICLは角膜を削らない手術なので、必要であればレンズを取り出したり、交換したりすることができます。将来、目の状態や生活が変わっても、そのときの自分に合わせて調整できる。今の決断が、将来の自分を縛ることはありません。</p>
+</div>
+</section>
+
 <section class="tec-points" data-scroll-section="points" id="appeal-point">
 <div class="tec-points__head">
 <p class="tec-points__kicker">POINT</p>
-<h2 class="tec-points__ttl" data-en="Five strengths of Tokyo Eye Clinic">Tokyoアイクリニックの5つの魅力</h2>
+<h2 class="tec-points__ttl" data-en="Four strengths of Tokyo Eye Clinic">Tokyoアイクリニックの4つの魅力</h2>
 </div>
 <div class="tec-point _lead">
 <div class="tec-point__in">
@@ -1232,127 +1375,12 @@
 </div>
 </div>
 </div>
-<div class="tec-point">
-<div class="tec-point__in">
-<div class="tec-point__text" id="presbyopia">
-<p class="tec-point__no"><span class="lb">POINT</span><span class="n">03</span></p>
-<h3 class="tec-point__ttl" data-en="Presbyopia can also be treated">老視対応も可能</h3>
-<div class="tec-point__body">
-<p data-en="In addition to conventional ICL we also treat presbyopia. We propose lenses suited to each patient's eyes and lifestyle, such as EDOF (extended depth of focus) ICL and IPCL (bifocal implantable contact lenses).">Tokyoアイクリニックでは、従来のICLに加え、老眼治療にも対応しています。EDOF（焦点深度拡張型眼内レンズ）ICLやIPCL（遠近両用眼内コンタクトレンズ）など、患者様の眼の状態やライフスタイルに合わせたレンズをご提案いたします。</p>
-<p data-en="The main benefit of correcting presbyopia with an implantable contact lens is reduced dependence on glasses and improved uncorrected vision. The benefits you can expect differ by method.">眼内コンタクトレンズ手術で老視を矯正する主なメリットは、眼鏡への依存度を軽減し、裸眼での視力を向上させることです。それぞれの方式によって、期待できるメリットに違いがあります。</p>
-</div>
-</div>
-<div class="tec-point__media">
-<img alt="老視治療のイメージ" decoding="async" height="428" loading="lazy" src="images/top/img-point04.webp" width="692"/>
-</div>
-</div>
-</div>
-<div class="tec-method">
-<h4 class="tec-method__ttl" data-en="Comparison by method">方式別一覧表</h4>
-<p class="tec-method__note" data-en="Four ways of addressing presbyopia, compared by advantage and disadvantage. Which one suits you depends on the condition of your eyes and how you use them day to day — we propose the best option at your examination.">老視に対応する4つの方式を、メリット・デメリットで比較しています。どの方式が合うかは目の状態と日常の使い方によって変わります。検査時に最適な方式をご提案します。</p>
-<div class="tec-method__grid">
-<div class="tec-method__card">
-<div class="tec-method__head">
-<span class="tec-method__no">TYPE 01</span>
-<h4 class="tec-method__name" data-en="Multifocal">多焦点型</h4>
-</div>
-<p class="tec-method__desc" data-en="A lens designed to focus at several distances — far, near and intermediate. Suited to people who want to rely less on glasses.">遠方・近方に加え、中間距離など複数の距離にピントが合うように設計されたレンズです。眼鏡への依存度を減らしたい方に向いています。</p>
-<div class="tec-method__cols">
-<div class="tec-method__col _m">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">✓</span><span data-en="Advantages">メリット</span></p>
-<ul>
-<li><span data-en="Improves vision across a wide range, from far to near">遠方から近方まで幅広い視力改善</span><small data-en="After surgery you can expect to see reasonably well both far and near">手術により、遠くも近くもある程度見えるようになることが期待できる</small></li>
-<li><span data-en="Corrects hyperopia and astigmatism">遠視・乱視の矯正</span><small data-en="Some lenses correct hyperopia and astigmatism, not only myopia">近視だけでなく、遠視や乱視を矯正するレンズもある</small></li>
-</ul>
-</div>
-<div class="tec-method__col _d">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">−</span><span data-en="Disadvantages">デメリット</span></p>
-<ul>
-<li><span data-en="Halo and glare occur relatively easily">ハロー・グレア現象が起こりやすい</span></li>
-<li><span data-en="Reduced contrast can make small text harder to read">コントラストの低下で細かい文字が見えにくくなることがある</span></li>
-<li><span data-en="As a relatively new technology, long-term data is not available">比較的新しい技術であるため、長期データがない</span></li>
-<li><span data-en="The quality of vision varies from person to person">見え方の質に個人差がある</span></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="tec-method__card">
-<div class="tec-method__head">
-<span class="tec-method__no">TYPE 02</span>
-<h4 class="tec-method__name" data-en="Extended depth of focus (EDOF)">焦点深度拡張型（EDOF）</h4>
-</div>
-<p class="tec-method__desc" data-en="A lens that extends focus from far to intermediate distance. Contrast loss is smaller than with multifocal lenses and sharpness is comparable to a monofocal lens, so we recommend it for people who want vision that feels natural.">遠方から中間距離まで焦点を広げるレンズです。多焦点レンズのようなコントラストの低下は少なく、単焦点レンズと同程度にシャープに見えます。自然に近い見え方を望む方に推奨しています。</p>
-<div class="tec-method__cols">
-<div class="tec-method__col _m">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">✓</span><span data-en="Advantages">メリット</span></p>
-<ul>
-<li><span data-en="Better distance vision than multifocal lenses">多焦点型に比べて良好な遠方視力</span></li>
-<li><span data-en="Close to natural vision">自然な見え方に近い</span></li>
-<li><span data-en="The lenses used have a long track record">使用するレンズに長期的な実績がある</span></li>
-</ul>
-</div>
-<div class="tec-method__col _d">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">−</span><span data-en="Disadvantages">デメリット</span></p>
-<ul>
-<li><span data-en="Cannot correct hyperopia or astigmatism">遠視・乱視矯正ができない</span></li>
-<li><span data-en="Near vision is limited, so reading glasses may be needed for detailed work">近方視力に限界があり、細かい作業を行う場合は、補助的な眼鏡が必要になることがある</span></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="tec-method__card">
-<div class="tec-method__head">
-<span class="tec-method__no">TYPE 03</span>
-<h4 class="tec-method__name" data-en="Monovision (monofocal)">モノビジョン（単焦点）</h4>
-</div>
-<p class="tec-method__desc" data-en="Lenses of different powers are implanted in each eye, one mainly for distance and the other mainly for near. With both eyes open the brain uses them naturally, so you can see reasonably well both far and near.">左右の眼に異なる度数のレンズを入れ、片方で主に遠くを、もう片方で主に近くを見るよう調整する方法です。両眼を開けていると脳が自然に使い分けるため、遠くも近くもある程度見えるようになります。</p>
-<div class="tec-method__cols">
-<div class="tec-method__col _m">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">✓</span><span data-en="Advantages">メリット</span></p>
-<ul>
-<li><span data-en="Vision is clearer than with multifocal lenses, and halo and glare are less likely">多焦点型にくらべて見え方はクリアで、ハロー・グレアは起こりにくい</span></li>
-<li><span data-en="The lenses used have a long track record">使用するレンズに長期的な実績がある</span></li>
-</ul>
-</div>
-<div class="tec-method__col _d">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">−</span><span data-en="Disadvantages">デメリット</span></p>
-<ul>
-<li><span data-en="The brain may not adapt to the difference between the eyes, causing fatigue or discomfort">左右の目の見え方の違いに脳が慣れず、疲労感や不快感を覚えることがある</span><small data-en="* Checking compatibility with trial lenses before surgery is very important">※術前のトライアルレンズによる相性確認が非常に重要</small></li>
-<li><span data-en="Depth perception weakens, which may affect driving and sports">立体的に物を見る感覚が弱くなり、運転、スポーツなどに影響が出る可能性がある</span></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="tec-method__card">
-<div class="tec-method__head">
-<span class="tec-method__no">TYPE 04</span>
-<h4 class="tec-method__name" data-en="Under-correction">低矯正</h4>
-</div>
-<p class="tec-method__desc" data-en="Surgery in which the correction for myopia or astigmatism is set deliberately low. It suits people with mild myopia or astigmatism, and mainly uses monofocal lenses.">近視や乱視の矯正度数を低く設定する手術です。近視の度数が弱い方や乱視が軽度な方に適しており、主に単焦点レンズを使用します。</p>
-<div class="tec-method__cols">
-<div class="tec-method__col _m">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">✓</span><span data-en="Advantages">メリット</span></p>
-<ul>
-<li><span data-en="Leaving slight myopia on purpose makes near objects easier to see">意図的に軽い近視を残すことで、近くのものが見やすくなる</span></li>
-<li><span data-en="The lenses used have a long track record">使用するレンズに長期的な実績がある</span></li>
-</ul>
-</div>
-<div class="tec-method__col _d">
-<p class="tec-method__lb"><span aria-hidden="true" class="ic">−</span><span data-en="Disadvantages">デメリット</span></p>
-<ul>
-<li><span data-en="Distant objects look blurred, so glasses are needed when distance vision is required">遠くのものがぼやけて見え、遠方視力が必要な場合に眼鏡が必要になる</span></li>
-<li><span data-en="Near vision may not improve enough while distance vision is also compromised">近方視力の改善度合いが不十分で、遠方視力も損なわれる可能性がある</span></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</div>
+
 
 <div class="tec-point _band _rev">
 <div class="tec-point__in">
 <div class="tec-point__text">
-<p class="tec-point__no"><span class="lb">POINT</span><span class="n">04</span></p>
+<p class="tec-point__no"><span class="lb">POINT</span><span class="n">03</span></p>
 <h3 class="tec-point__ttl" data-en="Advanced medical equipment and an up-to-date surgical environment">高度な医療機器と先進の手術環境</h3>
 <div class="tec-point__body">
 <p data-en="We maintain advanced medical equipment in order to deliver stable, high-quality surgery.">より安定した質の高い手術を実現するため、高度な医療機器を充実させています。</p>
@@ -1367,7 +1395,7 @@
 <div class="tec-point">
 <div class="tec-point__in">
 <div class="tec-point__text">
-<p class="tec-point__no"><span class="lb">POINT</span><span class="n">05</span></p>
+<p class="tec-point__no"><span class="lb">POINT</span><span class="n">04</span></p>
 <h3 class="tec-point__ttl" data-en="Post-operative aftercare">術後のアフターケア</h3>
 <div class="tec-point__body">
 <p data-en="Right after surgery you rest at the clinic for about an hour. We ask you to wear protective glasses for a set period.">手術直後は、院内で1時間ほどお休みいただきます。一定期間の保護メガネの着用をお願いしております。</p>
@@ -1382,86 +1410,8 @@
 </div>
 </div>
 </section>
-<section class="tec-reserve" data-scroll-section="reserve" id="reservation">
-<picture>
-<source media="(max-width: 767px)" srcset="images/top/bg-reservation__sp.webp"/>
-<img alt="" class="tec-reserve__bg" decoding="async" loading="lazy" src="images/top/bg-reservation.webp" width="2880" height="1130"/>
-</picture>
-<div class="tec-reserve__scrim"></div>
-<div class="tec-reserve__in">
-<p class="tec-reserve__kicker">RESERVE</p>
-<h2 class="tec-reserve__ttl">
-<img alt="" aria-hidden="true" class="tec-reserve__sun" height="81" loading="lazy" src="images/common/bg-ttl__brown.svg" width="81"/>
-<span data-en="Reservations">ご予約</span>
-</h2>
-<p class="tec-reserve__lead">
-<span data-en="Grand Central Tower Tokyo Eye Clinic is fully reservation-based.">グランドセントラルタワーTokyoアイクリニックは、完全予約制となっております。</span>
-<span data-en="Please book from the links below before visiting.">ご来院の際は、下記よりご予約をお願いいたします。</span>
-</p>
-<div class="tec-reserve__btns">
-<a class="tec-bigbtn _web" data-stem-cv="reserve-web" href="https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5" rel="noopener" target="_blank">
-<span class="tec-bigbtn__t" data-en="Book on the web">WEBでのご予約</span>
-<span class="tec-bigbtn__i"><svg aria-hidden="true" fill="none" focusable="false" height="28" viewBox="0 0 29 21" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M19.2928 17.1917C19.0045 17.9328 18.5186 18.4269 17.9669 18.4269H10.9998C10.4398 18.4269 9.96217 17.9328 9.67394 17.1917H0.508057V18.6328C0.550206 19.161 0.798388 19.6513 1.19901 19.998C1.59963 20.3447 2.12053 20.5199 2.64923 20.4858H26.3669C26.8956 20.5199 27.4165 20.3447 27.8171 19.998C28.2177 19.6513 28.4659 19.161 28.5081 18.6328V17.1917H19.2928Z" fill="#fff"></path><path d="M5.44899 4.01508H23.5666V15.5445H26.0372V2.01389C26.0439 1.67891 25.9177 1.35491 25.6862 1.11266C25.4548 0.870407 25.1369 0.729584 24.8019 0.720947H4.21369C3.87876 0.729584 3.56085 0.870407 3.3294 1.11266C3.09795 1.35491 2.97176 1.67891 2.9784 2.01389V15.5445H5.44899V4.01508Z" fill="#fff"></path></svg></span>
-</a>
-<a class="tec-bigbtn _line" data-stem-cv="reserve-line" href="https://line.me/R/ti/p/@687ordlz" rel="noopener" target="_blank">
-<span class="tec-bigbtn__t" data-en="Book via LINE">LINEでのご予約</span>
-<span class="tec-bigbtn__i"><img alt="" height="40" loading="lazy" src="images/common/icon-line.webp" width="40"/></span>
-</a>
-</div>
-<p class="tec-reserve__meta">
-<span class="lb" data-en="By phone">お電話でのご予約</span>
-<a class="tec-reserve__tel" data-stem-nap="phone" href="tel:0120-210-109">0120-210-109</a>
-</p>
-</div>
-</section>
-<section class="tec-icl" data-scroll-section="about-icl" id="icl">
-<div class="tec-icl__in">
-<div class="tec-icl__head">
-<p class="tec-icl__kicker">ABOUT ICL</p>
-<h2 class="tec-icl__ttl">
-<img alt="" aria-hidden="true" class="tec-icl__sun" height="81" loading="lazy" src="images/common/bg-ttl__gray.svg" width="81"/>
-<span data-en="What is ICL?">ICLとは？</span>
-</h2>
-</div>
-<div class="tec-icl__lead">
-<p><span data-en="ICL surgery places a small lens inside the eye to ">ICL手術は、眼の中に小さなレンズを挿入することで、</span><em data-en="correct myopia, hyperopia and astigmatism and restore uncorrected vision">近視・遠視・乱視を矯正し、裸眼での視力を回復させる</em><span data-en=" .">手術です。</span></p>
-<p data-en="Unlike LASIK, which reshapes the cornea, ICL leaves the cornea intact and places the lens between the iris and the crystalline lens. For this reason it is also called an implantable contact lens or a phakic intraocular lens.">角膜を削るレーシック手術とは異なり、ICLでは角膜を温存したまま、虹彩（黒目）と水晶体の間にレンズを挿入します。そのため、「眼内コンタクトレンズ」や「有水晶体眼内レンズ」とも呼ばれます。</p>
-</div>
-<details class="tec-icl__video">
-<summary>
-<picture>
-<source media="(max-width: 767px)" srcset="images/top/video-thumbnail__sp.webp"/>
-<img alt="「ICL（眼内コンタクトレンズ）治療」について専門医が語る紹介動画" decoding="async" height="360" loading="lazy" src="images/top/video-thumbnail.webp" width="640"/>
-</picture>
-</summary>
-<div class="frame">
-<iframe allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/_aJvRCPLDoQ" title="「ICL（眼内コンタクトレンズ）治療」について専門医が語る" width="640"></iframe>
-</div>
-<figcaption data-en="A specialist explains ICL (implantable contact lens) treatment. Tap to play.">「ICL（眼内コンタクトレンズ）治療」について専門医が語る（タップで再生）</figcaption>
-</details>
-<div class="tec-icl__cols">
-<div class="tec-icl__col _m">
-<h3 class="tec-icl__lb"><span aria-hidden="true" class="ic">✓</span><span data-en="Advantages of ICL surgery">ICL手術のメリット</span></h3>
-<ul>
-<li><h4 data-en="High corrective power and stability">高い矯正視力と安定性</h4><p data-en="It can treat high myopia and astigmatism that LASIK cannot, and regression of vision after surgery is said to be rare.">レーシックでは対応できない強度近視や乱視にも対応でき、術後の視力低下（近視の戻り）が少ないとされています。</p></li>
-<li><h4 data-en="Good quality of vision">良好な見え方の質</h4><p data-en="Because the cornea is not shaved, contrast sensitivity and night vision are said to be better.">角膜を削らないため、コントラスト感度や夜間の見え方の質が高いとされています。</p></li>
-<li><h4 data-en="Lower risk of dry eye">ドライアイのリスクが低い</h4><p data-en="Since the corneal surface is not widely incised, post-operative dry eye is said to be less likely than with LASIK.">角膜の表面を大きく切開しないため、角膜の表面を削るレーシックよりも術後のドライアイが起こりにくいとされています。</p></li>
-<li><h4 data-en="Reversible">可逆性がある</h4><p data-en="If necessary, or if another treatment is needed in the future, the implanted lens can be removed.">万が一の場合や、将来的に他の治療が必要になった場合でも、挿入したレンズを取り出すことができます。</p></li>
-</ul>
-</div>
-<div class="tec-icl__col _d">
-<h3 class="tec-icl__lb"><span aria-hidden="true" class="ic">−</span><span data-en="Disadvantages and risks of ICL surgery">ICL手術のデメリット・リスク</span></h3>
-<ul>
-<li><h4 data-en="Higher cost">費用が高い</h4><p data-en="Surgery tends to cost more than LASIK.">レーシックに比べて手術費用が高額になる傾向があります。</p></li>
-<li><h4 data-en="Halo and glare">ハロー・グレア現象</h4><p data-en="Lights may appear to blur at night (halo and glare).">夜間などに光がにじんで見える（ハロー・グレア）ことがあります。</p></li>
-<li><h4 data-en="Surgical risk">手術のリスク</h4><p data-en="As it is intraocular surgery, there is a very rare risk of infection (endophthalmitis), raised eye pressure, or other complications.">眼内手術であるため、ごくまれに感染症（眼内炎）や眼圧上昇、合併症のリスクがあります。</p></li>
-<li><h4 data-en="Lens displacement">レンズのずれ</h4><p data-en="Rarely the implanted lens can shift, which may require a second procedure.">まれに挿入したレンズがずれることがあり、再手術が必要になる場合があります。</p></li>
-</ul>
-<p class="tec-icl__note" data-en="* At our clinic the surgical fee includes consultations, examinations and medication for up to three months after surgery, and a three-year warranty period is provided.">※当院では、手術費用に術後3ヶ月までの診察・検査・投薬費を含んでいます。また、術後3年間の保証期間を設けております。</p>
-</div>
-</div>
-</div>
-</section>
+
+
 <section class="tec-doc" data-scroll-section="surgeon" id="surgeon">
 <div class="tec-doc__in">
 <div class="tec-doc__head">
@@ -1486,8 +1436,8 @@
 <p class="tec-doc__pos" data-en="Chief surgeon / Doctor of Medicine">主任執刀医／医師・医学博士</p>
 <ul class="tec-doc__tags">
 <li data-en="Chief Surgeon">主任執刀医</li>
-<li data-en="Laser cataract surgery / cataract surgeon">レーザー白内障手術・白内障手術執刀医</li>
 <li data-en="ICL surgeon">ICL手術執刀医</li>
+<li data-en="Laser cataract surgery / cataract surgeon">レーザー白内障手術・白内障手術執刀医</li>
 </ul>
 <details>
 <summary><span data-en="View career history">経歴を詳しく見る</span><span aria-hidden="true" class="mark"></span></summary>
@@ -1513,10 +1463,10 @@
 <div>
 <h4 data-en="Publications by Kazuo Ichikawa">市川一夫 著書一覧</h4>
 <ul>
+<li data-en="『正しく理解して選ぶ 視力矯正治療』 (in Japanese, published March 2014)">『正しく理解して選ぶ 視力矯正治療』(2014年3月刊行)</li>
 <li data-en="『放っておくと失明する怖い目の病気』 (in Japanese, published December 2022)">『放っておくと失明する怖い目の病気』(2022年12月刊行)</li>
 <li data-en="『知られざる色覚異常の真実 改訂版』 (in Japanese, published December 2020)">『知られざる色覚異常の真実 改訂版』(2020年12月刊行)</li>
 <li data-en="『「一生よく見える目」を手に入れる 白内障手術 改訂版』 (in Japanese, published March 2018)">『「一生よく見える目」を手に入れる 白内障手術 改訂版』(2018年3月刊行)</li>
-<li data-en="『正しく理解して選ぶ 視力矯正治療』 (in Japanese, published March 2014)">『正しく理解して選ぶ 視力矯正治療』(2014年3月刊行)</li>
 <li data-en="『手術法とレンズで選ぶ 白内障治療』 (in Japanese, published April 2013)">『手術法とレンズで選ぶ 白内障治療』(2013年4月刊行)</li>
 </ul>
 </div>
@@ -1533,9 +1483,9 @@
 <p class="tec-doc__name"><span class="ja" data-en="Kei Ichikawa">市川 慶</span><span class="en">Kei Ichikawa</span></p>
 <p class="tec-doc__pos" data-en="Surgeon">執刀医</p>
 <ul class="tec-doc__tags">
+<li data-en="ICL surgeon">ICL手術執刀医</li>
 <li data-en="Laser cataract surgery">レーザー白内障手術</li>
 <li data-en="Day-surgery cataract surgeon">日帰り白内障手術執刀医</li>
-<li data-en="ICL surgeon">ICL手術執刀医</li>
 </ul>
 </div>
 <details>
@@ -1578,9 +1528,9 @@
 <p class="tec-doc__name"><span class="ja" data-en="Sho Ichikawa">市川 翔</span><span class="en">Sho Ichikawa</span></p>
 <p class="tec-doc__pos" data-en="Director">院長</p>
 <ul class="tec-doc__tags">
+<li data-en="ICL surgeon">ICL手術執刀医</li>
 <li data-en="Laser cataract surgery">レーザー白内障手術</li>
 <li data-en="Day-surgery cataract surgeon">日帰り白内障手術執刀医</li>
-<li data-en="ICL surgeon">ICL手術執刀医</li>
 </ul>
 </div>
 <details>
@@ -1732,15 +1682,13 @@
 <tr><th><span data-en="Myopia, with astigmatism">近視・乱視あり</span><span class="sub" data-en="Operated by a Senior Expert Instructor">シニアエキスパートインストラクター執刀</span></th><td>¥440,000</td><td>¥880,000</td></tr>
 <tr><th><span data-en="Hyperopia, without astigmatism">遠視・乱視なし</span></th><td>¥385,000</td><td>¥770,000</td></tr>
 <tr><th><span data-en="Hyperopia, with astigmatism">遠視・乱視あり</span></th><td>¥440,000</td><td>¥880,000</td></tr>
-<tr class="grp"><th data-en="ICL / IPCL (for presbyopia)">ICL／IPCL（老視対応）</th><td data-en="One eye">片眼</td><td data-en="Both eyes">両眼</td></tr>
-<tr><th><span data-en="Without astigmatism">乱視なし</span></th><td>¥440,000</td><td>¥880,000</td></tr>
-<tr><th><span data-en="With astigmatism">乱視あり</span></th><td>¥495,000</td><td>¥990,000</td></tr>
+
 </tbody>
 </table>
 <p class="tec-cost__note">
 <span data-en="* The surgical fee covers the surgery itself plus consultations, examinations and medication from just before surgery until three months afterwards.">※手術費用には、手術費用＋手術直前〜術後3ヶ月までの診察・検査・投薬費が含まれています。</span>
 <span data-en="* This is self-pay treatment and is not covered by health insurance.">※自費診療のため健康保険は適用されません。</span>
-<span data-en="* Presbyopia-compatible ICL is performed by a Senior Expert Instructor.">※老視対応のICLはシニアエキスパートインストラクターの執刀となります。</span>
+
 </p>
 </div>
 
@@ -1788,7 +1736,7 @@
 </details>
 <details>
 <summary><span aria-hidden="true" class="q">Q.</span><span data-en="Is insurance-covered treatment available?">保険診療は可能ですか？</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Surgery such as ICL, presbyopia-correcting ICL, and cataract treatment is self-pay (non-insured) care, and health insurance does not apply. The surgical fee covers the surgery itself plus consultations, examinations, and medication from just before surgery until three months afterwards. We will explain the breakdown of costs at your free screening and counselling session.">ICL・老視対応ICL・白内障治療などの手術は自費診療（自由診療）となり、健康保険は適用されません。手術費用には、手術そのものの費用に加えて、手術直前から術後3か月までの診察・検査・投薬費が含まれます。費用の内訳は、無料の適応検査・カウンセリングでご説明します。</p>
+<p class="a" data-en="ICL surgery is self-pay (non-insured) care, and health insurance does not apply. The surgical fee covers the surgery itself plus consultations, examinations and medication from just before surgery until three months afterwards. We explain the full breakdown at your free suitability screening and counselling session.">ICL手術は自費診療（自由診療）となり、健康保険は適用されません。手術費用には、手術そのものの費用に加えて、手術直前から術後3か月までの診察・検査・投薬費が含まれます。費用の内訳は、無料の適応検査・カウンセリングでご説明します。</p>
 </details>
 <details>
 <summary><span aria-hidden="true" class="q">Q.</span><span data-en="What should I bring on my first visit?">初診時に必要な持ち物は？</span><span aria-hidden="true" class="btn"></span></summary>
@@ -1800,7 +1748,7 @@
 </details>
 <details>
 <summary><span aria-hidden="true" class="q">Q.</span><span data-en="Is the free examination really free?">無料の適応検査は本当に無料ですか？</span><span aria-hidden="true" class="btn"></span></summary>
-<p class="a" data-en="Yes. The first examination and counseling to determine suitability for ICL or cataract treatment are free. Please make a reservation in advance as the clinic is fully reservation-based.">はい。ICLや白内障治療の適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。</p>
+<p class="a" data-en="Yes. The first examination and counselling to determine suitability for ICL are free. Please make a reservation in advance as the clinic is fully reservation-based.">はい。ICLの適応を確認する初回の検査とカウンセリングは無料です。完全予約制のため、事前にご予約ください。</p>
 </details>
 <div class="tec-faq__more">
 <a class="tec-faq__morelink" href="faq.html">
@@ -1865,6 +1813,39 @@
 </div>
 </div>
 </section>
+
+<section class="tec-reserve" data-scroll-section="reserve" id="reservation">
+<picture>
+<source media="(max-width: 767px)" srcset="images/top/bg-reservation__sp.webp"/>
+<img alt="" class="tec-reserve__bg" decoding="async" loading="lazy" src="images/top/bg-reservation.webp" width="2880" height="1130"/>
+</picture>
+<div class="tec-reserve__scrim"></div>
+<div class="tec-reserve__in">
+<p class="tec-reserve__kicker">RESERVE</p>
+<h2 class="tec-reserve__ttl">
+<img alt="" aria-hidden="true" class="tec-reserve__sun" height="81" loading="lazy" src="images/common/bg-ttl__brown.svg" width="81"/>
+<span data-en="Reservations">ご予約</span>
+</h2>
+<p class="tec-reserve__lead">
+<span data-en="Grand Central Tower Tokyo Eye Clinic is fully reservation-based.">グランドセントラルタワーTokyoアイクリニックは、完全予約制となっております。</span>
+<span data-en="Please book from the links below before visiting.">ご来院の際は、下記よりご予約をお願いいたします。</span>
+</p>
+<div class="tec-reserve__btns">
+<a class="tec-bigbtn _web" data-stem-cv="reserve-web" href="https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5" rel="noopener" target="_blank">
+<span class="tec-bigbtn__t" data-en="Book on the web">WEBでのご予約</span>
+<span class="tec-bigbtn__i"><svg aria-hidden="true" fill="none" focusable="false" height="28" viewBox="0 0 29 21" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M19.2928 17.1917C19.0045 17.9328 18.5186 18.4269 17.9669 18.4269H10.9998C10.4398 18.4269 9.96217 17.9328 9.67394 17.1917H0.508057V18.6328C0.550206 19.161 0.798388 19.6513 1.19901 19.998C1.59963 20.3447 2.12053 20.5199 2.64923 20.4858H26.3669C26.8956 20.5199 27.4165 20.3447 27.8171 19.998C28.2177 19.6513 28.4659 19.161 28.5081 18.6328V17.1917H19.2928Z" fill="#fff"></path><path d="M5.44899 4.01508H23.5666V15.5445H26.0372V2.01389C26.0439 1.67891 25.9177 1.35491 25.6862 1.11266C25.4548 0.870407 25.1369 0.729584 24.8019 0.720947H4.21369C3.87876 0.729584 3.56085 0.870407 3.3294 1.11266C3.09795 1.35491 2.97176 1.67891 2.9784 2.01389V15.5445H5.44899V4.01508Z" fill="#fff"></path></svg></span>
+</a>
+<a class="tec-bigbtn _line" data-stem-cv="reserve-line" href="https://line.me/R/ti/p/@687ordlz" rel="noopener" target="_blank">
+<span class="tec-bigbtn__t" data-en="Book via LINE">LINEでのご予約</span>
+<span class="tec-bigbtn__i"><img alt="" height="40" loading="lazy" src="images/common/icon-line.webp" width="40"/></span>
+</a>
+</div>
+<p class="tec-reserve__meta">
+<span class="lb" data-en="By phone">お電話でのご予約</span>
+<a class="tec-reserve__tel" data-stem-nap="phone" href="tel:0120-210-109">0120-210-109</a>
+</p>
+</div>
+</section>
 <section class="tec-final" data-scroll-section="cta" id="cta">
 <div class="tec-final__top">
 <div class="tec-final__text">
@@ -1913,7 +1894,7 @@
 <div class="tec-footer__grid">
 <div>
 <img alt="グランドセントラルタワー Tokyoアイクリニック" class="tec-footer__logo" height="47" loading="lazy" src="images/common/logo.svg" width="324"/>
-<p class="tec-footer__lead" data-en="A fully reservation-based eye clinic directly connected to Shinagawa Station in Minato-ku. From ICL and presbyopia-compatible lenses to multifocal / EDOF / LAL cataract treatment — for a lifetime of clear sight.">品川駅直結・港区の完全予約制眼科クリニック。ICL・老視対応ICLから多焦点／EDOF／LAL白内障治療まで、一生よく見える目へ。</p>
+<p class="tec-footer__lead" data-en="A fully reservation-based eye clinic directly connected to Shinagawa Station in Minato-ku. Vision correction with ICL, for a lifetime of clear sight.">品川駅直結・港区の完全予約制眼科クリニック。ICLによる視力矯正で、一生よく見える目へ。</p>
 <p class="tec-footer__nap">
 <span>〒108-0075</span>
 <span data-stem-nap="address" data-en="16F Shinagawa Grand Central Tower, 2-16-4 Konan, Minato-ku, Tokyo 108-0075">東京都港区港南2-16-4 品川グランドセントラルタワー16階</span>
