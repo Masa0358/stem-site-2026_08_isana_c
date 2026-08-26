@@ -9,6 +9,9 @@
  * 固有名詞の英語表記は公式サイト tokyoeyeclinic.com の表記に従う（推測で作らない）:
  *   クリニック名 … Grand Central Tower Tokyo Eye Clinic
  *   医師名       … Kazuo Ichikawa / Kei Ichikawa / Satoshi Gotoda / Sho Ichikawa
+ *
+ * 【2026-08-26 / isana_c】本サイトは **ICL 特化**。老視対応ICL・IPCL・EDOF・多焦点・白内障治療は
+ * 全ページから除去済み。ここの META にそれらの語を戻すと、EN 再生成の瞬間に配信へ復活する。
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -17,16 +20,17 @@ const CLINIC = 'Grand Central Tower Tokyo Eye Clinic';
 
 const META = {
   'index.html': {
-    title: `ICL & Cataract Treatment in Shinagawa, Tokyo | ${CLINIC}`,
+    title: `ICL (Implantable Contact Lens) in Shinagawa, Tokyo | ${CLINIC}`,
     description:
       'An appointment-only eye clinic in Minato-ku, directly connected to the Konan exit of Shinagawa Station. ' +
       'Home to one of only two ICL Senior Expert Instructors in Japan. ' +
-      'ICL, presbyopia-correcting ICL, and multifocal / EDOF / LAL cataract treatment.',
+      'ICL (implantable contact lens) corrects high myopia and astigmatism without reshaping the cornea. ' +
+      'The first suitability screening is free.',
   },
   'column.html': {
     title: `Column | ${CLINIC}`,
     description:
-      'Articles on ICL, presbyopia-correcting ICL and cataract treatment ' +
+      'Articles on ICL (implantable contact lens) ' +
       `from ${CLINIC} in Shinagawa, Tokyo.`,
   },
   // 2026-08-18 追加。プライバシーポリシー。
@@ -40,9 +44,9 @@ const META = {
   // 2026-08-18 追加。登録しないと EN を再生成した瞬間に title/description が日本語へ戻る
   // （このファイル冒頭に記録した 2026-08-17 の事故と同じ轍）。
   'faq.html': {
-    title: `FAQ \u2014 50 questions answered | ${CLINIC}, Shinagawa`,
+    title: `FAQ \u2014 45 questions answered | ${CLINIC}, Shinagawa`,
     description:
-      'Fifty frequently asked questions about ICL, presbyopia-correcting ICL and cataract treatment, ' +
+      'Forty-five frequently asked questions about ICL (implantable contact lens), ' +
       'answered by our eye clinic in Minato-ku, Shinagawa, Tokyo \u2014 ' +
       'from screening and fees to surgery day and aftercare.',
   },
