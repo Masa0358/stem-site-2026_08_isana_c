@@ -1,10 +1,10 @@
 {
   "stemSource": true,
-  "siteId": "isana-icl",
-  "exportedAt": "2026-08-07T06:16:50.750Z",
+  "siteId": "isana_cataract",
+  "exportedAt": null,
   "basedOnReleaseTag": null,
   "importedAt": null,
-  "sourceRepo": null,
+  "sourceRepo": "Masa0358/stem-site-2026_08_isana_c",
   "suggestedNextTag": null,
-  "note": "このソースは Stem 最新状態(上記タグの取込以降の編集を含む)。編集後は basedOnReleaseTag より新しい タグ(suggestedNextTag 推奨)で再リリースすること。古い/同じタグで release すると版が後退します。"
+  "note": "isana_a v1.15 のソースを複製して ICL 特化サイトへ再構成したもの（2026-08-26）。siteId は isana_cataract（ユーザー確認済み・2026-08-26）。"
 }

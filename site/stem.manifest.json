@@ -1,7 +1,7 @@
 {
   "stemReady": "1.0",
   "siteType": "lp",
-  "siteId": "isana-icl",
+  "siteId": "isana_cataract",
   "entry": "index.html",
   "locales": [
     "ja",
@@ -11,17 +11,17 @@
   "keywords": [
     "ICL",
     "眼内コンタクトレンズ",
-    "ICL 品川",
-    "老視 ICL",
-    "EDOF",
-    "IPCL",
     "有水晶体眼内レンズ",
+    "ICL 品川",
     "ICL 費用",
     "ICL 適応検査",
+    "ICL 適応条件",
+    "ICL レーシック 違い",
+    "角膜を削らない 視力矯正",
+    "強度近視 ICL",
     "近視 矯正 手術",
     "乱視 矯正",
-    "多焦点眼内レンズ",
-    "白内障 日帰り手術",
+    "ICL 取り出し 交換",
     "シニアエキスパートインストラクター",
     "品川 眼科"
   ],
@@ -70,14 +70,17 @@
   "sections": [
     "hero",
     "offer",
-    "points",
-    "reserve",
+    "reasons",
     "about-icl",
+    "suited",
+    "relief",
+    "points",
     "surgeon",
     "flow",
     "cost",
     "faq",
     "access",
+    "reserve",
     "cta"
   ],
   "gbp": {
