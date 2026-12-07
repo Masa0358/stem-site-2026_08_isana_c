@@ -127,6 +127,9 @@ def jsonld(title_desc, faq, today):
     j = json.loads(BLOCKS['jsonld_ja'])
     g = {x['@type']: x for x in j['@graph']}
     g['LocalBusiness']['description'] = title_desc
+    for part in ('片眼 330,000〜440,000円', '両眼 660,000〜880,000円', '金額はすべて税込'):
+        if part not in VENDOR.read_text(encoding='utf-8'):
+            sys.exit(f'⛔ build-top: the delivered page no longer says {part!r}; update align_org_with_lp in toplib.py.')
     align_org_with_lp(g['LocalBusiness'])
     for spec in g['LocalBusiness']['openingHoursSpecification']:
         if spec['dayOfWeek'].endswith('/Sunday'):

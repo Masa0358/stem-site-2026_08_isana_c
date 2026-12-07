@@ -405,7 +405,7 @@ Done (files: `site/images/lp-favicon.svg`, `site/faq.html`, `site/en/faq.html`, 
   "検査から手術まで" (several weeks → 1–2 months, LP FAQ wording) and "適応検査の時間" (several hours → about
   1 hour, with the LP's explanation; the dilating-drops caution is kept as an after-effect, as the LP's own FAQ says).
   JA + EN, visible + `data-en`/`data-ja` + JSON-LD, and the generator data.
-- LocalBusiness JSON-LD on the top pages and the FAQ pages (`toplib.align_org_with_lp`): removed the two
+- LocalBusiness JSON-LD on the two top pages (`toplib.align_org_with_lp`; the subpages have no such block): removed the two
   lens-exchange services, the hyperopia service name without the notice, and 保険診療 / オンライン診療 / 夜間診療;
   the ICL price is the LP's range. The verbatim v1.1 block in `top-stem-blocks.json` is untouched; the change is
   applied at build time.
@@ -414,3 +414,15 @@ Done (files: `site/images/lp-favicon.svg`, `site/faq.html`, `site/en/faq.html`, 
 Not contradicted by the LP, left as is: English-speaking staff, wheelchair access / Wi-Fi, second opinions, age
 guide, post-op activity timings (the LP is silent on them).
 Verification: `verify-icl-site.py` ✓, favicon rendered at 128/48/32/16 px.
+
+### 13.1 Review of the follow-up (`git diff 69318e4`)
+
+Independent reviewer: **OK, 0 blockers, no CRITICAL / HIGH; 2 MEDIUM, 6 LOW.** It read all 45 answers (JA + EN), the
+JSON-LD of all 8 pages, subpage meta and the manifest against the LP: no remaining statement contradicts the LP.
+
+Fixed: F1 verify ⑩ now also blocks the old screening-time answer; F2 all 8 pages use the TEC favicon (the user's new
+request supersedes "subpages keep their icon"; the old one was a white wordmark); F4 the dilating-drops sentence is
+the LP's own; F5 the build aborts if the delivered page no longer states the price range; F6 the favicon check
+compares the shapes with the logo's; F7 record corrected.
+Left: F3 navy mark is faint on dark tabs (offered to the user); F5 `price` as free text (same pattern as before);
+F8 wording of one EN question. LP-silent statements are kept.
