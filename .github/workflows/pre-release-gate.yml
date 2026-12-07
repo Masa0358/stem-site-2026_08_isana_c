@@ -21,6 +21,8 @@ jobs:
       # site/ の HTML と stem.manifest.json に ［要確認：…］ 等が残っていたら落とす。
       # stem-audit.sh の placeholder 検査は placeId にしか効かず、release.sh も止めない。
       - run: python3 _tools-local/check-placeholders.py
+      # 受入検査（TOP のフック・リンク・FAQ 両層・金額・EN 残存日本語・未参照ファイル ほか）
+      - run: python3 _tools-local/verify-icl-site.py
 
   html-sanity:
     name: HTML と JSON-LD の健全性
@@ -50,8 +52,12 @@ jobs:
                       json.loads(m)
                   except Exception as e:
                       bad.append(f"{f}: JSON-LD が壊れている {e}")
-              if h.count("<header") != 1:
-                  bad.append(f"{f}: <header> が {h.count('<header')} 個")
+              # Stem の規約は「header は1個まで」。TOP（納品 LP）は <header> を持たないので 0 を許す。
+              # 下層ページは従来どおりちょうど 1 個（コピペ重複・欠落の両方を検出する）。
+              top = f.name == "index.html"
+              n_header = h.count("<header")
+              if (n_header > 1) if top else (n_header != 1):
+                  bad.append(f"{f}: <header> が {n_header} 個")
           # JA と EN で data-en の個数が一致すること（build-en.mjs は漏れると全EN生成を中止する）
           for ja in site.glob("*.html"):
               en = site / "en" / ja.name

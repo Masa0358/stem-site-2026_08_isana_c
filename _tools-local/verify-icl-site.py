@@ -13,8 +13,8 @@ PAGES = sorted(glob.glob('site/*.html') + glob.glob('site/en/*.html'))
 SRC = {p: open(p, encoding='utf-8').read() for p in PAGES}
 
 # ── ① 構成案どおりのセクション順（ゲート1 C-1）
-WANT = ["hero","offer","reasons","about-icl","suited","relief","points",
-        "surgeon","flow","cost","faq","access","reserve","cta"]
+# 2026-12-07: the top page is the delivered ICL LP (build-top.py). Section order follows it.
+WANT = ["hero","worry","about-icl","benefit","reasons","surgeon","cost","flow","faq","access","reserve"]
 for p in ('site/index.html','site/en/index.html'):
     got = re.findall(r'<section[^>]*data-scroll-section="([^"]+)"', SRC[p])
     if got != WANT:
@@ -31,7 +31,11 @@ for p, h in SRC.items():
 #    著書名・執刀医の資格・学会名は**実在の経歴**なので除去対象外。
 ALLOW = ('白内障手術 改訂版', '白内障治療』', 'レーザー白内障手術', '日帰り白内障手術執刀医',
          '白内障屈折矯正手術学会', 'cataract surgery / cataract surgeon', 'Day-surgery cataract surgeon',
-         'Laser cataract surgery', 'Cataract and Refractive Surgery', '白内障手術・白内障手術執刀医')
+         'Laser cataract surgery', 'Cataract and Refractive Surgery', '白内障手術・白内障手術執刀医',
+         # 2026-12-07 delivered LP: risk disclosure, the surgeon's book list and a journal name.
+         # These are facts / mandatory disclosure, not promotion of cataract treatment.
+         '（白内障）ことがあります', 'may become cloudy (cataract)', 'J Cataract Refract Surg',
+         '（視力矯正・白内障など）', '(vision correction, cataract and more)')
 WORDS = ('老視', 'IPCL', 'EDOF', '多焦点', '白内障', 'presbyopia', 'cataract')
 for p, h in SRC.items():
     for w in WORDS:
@@ -79,9 +83,105 @@ for p in ('site/faq.html','site/en/faq.html'):
         v = m[0] or m[1]
         if v and int(v) != n: ng(f"{p}: 設問数の表記 {v} が実数 {n} と不一致")
 
+# ── ⑧ Top page = delivered LP + Stem hooks (2026-12-07, plan docs/plans/2026-12-07-icl-lp-replace-top.md)
+import subprocess, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from toplib import faq_from_html, JA as JA_RX
+TOP = {'site/index.html': ('', '（遠視を矯正するICLは、国内未承認の医療機器です。）', '※9'),
+       'site/en/index.html': ('../', ' (ICL for hyperopia is a medical device not approved in Japan.)', '*9')}
+VENDOR = open('_vendor/icl-lp/index.html', encoding='utf-8').read()
+BLOCKS = json.load(open('_tools-local/top-stem-blocks.json', encoding='utf-8'))
+
+# ⑧-1 Stem hooks: exact counts, both languages
+HOOKS = {'data-stem-ab-group="hero"': 1, 'data-stem-ab="hero.headline"': 1, 'data-stem-ab="hero.cta"': 1,
+         'data-stem-ab="hero.bg"': 1, 'data-stem-nap="phone"': 3, 'data-stem-nap="address"': 1,
+         '<a data-lang-href hidden': 1, 'data-lang-toggle=""': 1, '<div id="stem-loader"': 1,
+         'html #stem-loader { opacity: 0 !important; visibility: hidden !important; }': 1,
+         '<script type="application/ld+json">': 1, 'hreflang="x-default"': 1}
+CV = ['side-web-reserve', 'hero-cta', 'reasons-web-reserve', 'cost-web-reserve', 'final-web-reserve',
+      'fixed-web-reserve', 'side-line-reserve', 'final-line-reserve', 'fixed-line-reserve',
+      'side-tel', 'access-tel', 'final-tel']
+for p in TOP:
+    h = SRC[p]
+    for hook, want in HOOKS.items():
+        if h.count(hook) != want: ng(f"{p}: {hook} が {h.count(hook)} 個（{want} 個であるべき）")
+    got = re.findall(r'data-stem-cv="([^"]+)"', h)
+    if sorted(got) != sorted(CV): ng(f"{p}: data-stem-cv が想定と違う {sorted(set(got) ^ set(CV))}")
+    # Stem runtime blocks must be byte-identical to the last release (not for the EN-normalised DOM: JA only)
+    if p == 'site/index.html':
+        for k in ('i18n_runtime', 'reveal_runtime', 'loader_script', 'loader_style', 'loader_div', 'hreflang', 'robots'):
+            if BLOCKS[k] not in h: ng(f"{p}: Stem ブロック {k} が逐語で入っていない")
+    # every booking / LINE / phone link carries a CV name
+    for a in re.findall(r'<a [^>]*href="(?:https://wakumy|https://line\.me|tel:)[^>]*>', h):
+        if 'data-stem-cv=' not in a: ng(f"{p}: CV 名の無い予約/LINE/電話リンク {a[:80]}")
+    # ⑧-2 outbound links are exactly the delivered ones
+    ext = lambda x: sorted(set(re.findall(r'href="((?:https?:|tel:)[^"]+)"', x[x.index('<body'):])))
+    if ext(h) != ext(VENDOR): ng(f"{p}: 外部リンクが納品と違う {set(ext(h)) ^ set(ext(VENDOR))}")
+    # ⑧-3 visible FAQ == FAQPage JSON-LD
+    _, note, marker = TOP[p]
+    vis = faq_from_html(h, note, marker)
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1))
+    faqld = [(q['name'], q['acceptedAnswer']['text']) for g in ld['@graph'] if g['@type'] == 'FAQPage' for q in g['mainEntity']]
+    if not vis or vis != faqld: ng(f"{p}: 可視FAQ({len(vis)}) と JSON-LD FAQ({len(faqld)}) が一致しない")
+    sun = [o for g in ld['@graph'] if g['@type'] == 'LocalBusiness' for o in g['openingHoursSpecification'] if o['dayOfWeek'].endswith('Sunday')]
+    if not sun or sun[0]['closes'] != '13:00': ng(f"{p}: 日曜の閉院時刻が 13:00 でない")
+    # ⑧-4 Stem scans only the first 256KB of a page for markers
+    if len(h.encode('utf-8')) > 250 * 1024: ng(f"{p}: {len(h.encode('utf-8'))//1024}KB（256KB のマーカー走査上限に近い）")
+    # ⑧-5 the delivered stylesheet / script are linked, not copied into the page
+    if f'href="{TOP[p][0]}assets/css/style.css"' not in h or f'src="{TOP[p][0]}assets/js/main.js"' not in h:
+        ng(f"{p}: assets/css/style.css / assets/js/main.js を参照していない")
+
+# ⑧-6 JA/EN prices agree (every ¥N,NNN figure; 万円 figures are converted in fix-en-top.py)
+yen = lambda x: sorted(re.findall(r'(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b.*?</\1>', '', x[x.index('<body'):], flags=re.S))))
+# Japanese writes three amounts in 万円 (約30万円 / 66万円 / 両眼66万円) that English writes in full.
+from collections import Counter
+_extra = Counter(yen(SRC['site/en/index.html'])) - Counter(yen(SRC['site/index.html']))
+_missing = Counter(yen(SRC['site/index.html'])) - Counter(yen(SRC['site/en/index.html']))
+if _missing or _extra != Counter({'660,000': 2, '300,000': 1}):
+    ng(f"index: JA と EN で金額が一致しない（EN に無い {dict(_missing)} / EN だけ {dict(_extra)}）")
+
+# ⑧-7 no Japanese left on the English top page (text and attributes; data-ja / JSON-LD names excluded)
+en = SRC['site/en/index.html']; enb = re.sub(r'<script\b.*?</script>', '', en[en.index('<body'):], flags=re.S)
+enb = re.sub(r'\sdata-ja="[^"]*"', '', enb)
+for m in list(JA_RX.finditer(enb))[:5]:
+    ng(f"site/en/index.html: 日本語が残っている … {enb[max(0, m.start()-30):m.start()+30]!r}")
+
+# ⑧-8 links into the top page from every page resolve (old ids are kept as aliases)
+for p, h in SRC.items():
+    top = SRC['site/en/index.html' if p.startswith('site/en/') else 'site/index.html']
+    ids = set(re.findall(r'\sid="([^"]+)"', top))
+    for a in sorted(set(re.findall(r'href="index\.html#([^"]+)"', h))):
+        if a not in ids: ng(f"{p}: index.html#{a} の飛び先が TOP に無い")
+
+# ⑧-9 every local asset reference resolves, and nothing under site/images, site/assets is orphaned
+used = set()
+for p, h in SRC.items():
+    base = os.path.dirname(p)
+    for ref in re.findall(r'(?:src|href|content|poster)="((?:\.\./)?(?:images|assets)/[^"?#]+)', h) + \
+               [u for ss in re.findall(r'srcset="([^"]+)"', h) for u in re.findall(r'((?:\.\./)?(?:images|assets)/[^\s,"]+)', ss)] + \
+               re.findall(r'url\(["\']?((?:\.\./)?(?:images|assets)/[^"\')?#]+)', h):
+        f = os.path.normpath(os.path.join(base, ref))
+        used.add(f)
+        if not os.path.isfile(f): ng(f"{p}: 参照先が無い {ref}")
+for root in ('site/images', 'site/assets'):
+    for d, _, fs in os.walk(root):
+        for f in fs:
+            fp = os.path.join(d, f)
+            if f != '.DS_Store' and fp not in used: ng(f"未参照のファイル {fp}")
+
+# ⑧-10 site/index.html is what build-top.py produces (no hand edits). dateModified is the build date.
+r = subprocess.run([sys.executable, '_tools-local/build-top.py', '--pristine', os.devnull], capture_output=True, text=True)
+if r.returncode != 0: ng(f"build-top.py が納品 HTML に適用できない: {r.stderr.strip()[:160]}")
+sys.path.insert(0, '_tools-local')
+import importlib.util
+_sp = importlib.util.spec_from_file_location('build_top', '_tools-local/build-top.py'); bt = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(bt)
+_norm = lambda x: re.sub(r'"dateModified": "[^"]*"', '', x)
+_built = bt.annotate(bt.structure(VENDOR), json.load(open('_tools-local/top-en.json', encoding='utf-8')))
+if _norm(_built) != _norm(SRC['site/index.html']): ng("site/index.html が build-top.py の出力と違う（手編集された / 再ビルドしていない）")
+
 print(f"検査対象 {len(PAGES)} ページ / FAQ {n} 問")
 if BAD:
     print(f"\n✗ {len(BAD)} 件の問題\n")
-    for x in BAD[:40]: print("  -", x)
+    for x in BAD[:80]: print("  -", x)
     sys.exit(1)
 print("✓ すべて合格")
