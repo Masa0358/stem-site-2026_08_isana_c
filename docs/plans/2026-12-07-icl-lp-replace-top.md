@@ -302,7 +302,9 @@ Deviations from the plan, with reasons:
 - **`<bdi data-en>` wrappers get `display: contents`.** Without it one flex container (`.icl-plan__bubble`)
   laid its two text lines side by side. With it the wrappers have no box and the layout is the delivered one.
 - **Image `width`/`height`** were added to the 8 delivered `<img>` that lacked them (no geometry change).
-- **stem-audit**: baseline ✓30/⚠8/✗2 → now ✓31/⚠8/✗1. No new ✗ or ⚠; the expected rating warning did not appear.
+- **stem-audit** (`--gate`): baseline ✓30/⚠8/✗2 → now ✓31/⚠8/✗1, no new ✗. In full mode the rating warning
+  (`GBP評価の両層が不足`) is new, as accepted in decision 6; the ⚠ total stays at 8 because the orphan-image
+  warning went away. (Corrected after Gate 2, L1.)
 - **FAQ subpage**: three answers changed, not two: payment, "What is ICL" and the cost answer (which also
   mentions hyperopia). Visible text, `data-en` / `data-ja` and JSON-LD, JA and EN. Diff = 8 lines per file.
 - **English layout**: English wraps instead of being cut (`top-en.css`), and some first-view strings were
@@ -312,3 +314,49 @@ Checks run: `verify-icl-site.py` ✓, `check-placeholders.py` ✓, html-sanity j
 6 viewports JA + EN FAIL 0, clipped-text scan EN 7 widths 0 issues (JA equals the delivered page), behaviour
 script (loader not covering the page with and without JS, first view visible without JS, side card inside the
 viewport at 1280x720 / 1366x768, no broken image, fixed bar, video iframe, language toggle, footer links) ✓.
+
+## 12. Gate 2 result (2026-12-07)
+
+Independent reviewer, separate context, adversarial, effort high, on commit `3c10016`. It ran the tools on copies
+(build twice, other working directory, broken inputs, clean clone, headless Chrome, fault injection).
+**Verdict: OK to merge, 0 blockers. No CRITICAL / HIGH. 6 MEDIUM, 9 LOW.**
+
+Fixed in the follow-up commit:
+
+| # | Finding | Fix |
+|---|---|---|
+| M1 | English top page had almost no integrity check | verify ⑨-1…⑨-5: EN text = JA `data-en` in order; outbound links one by one (delivery = JA = EN) and each CV name points at its own kind of link; runtime scripts equal JA; hreflang trio; A/B group on the hero; no Japanese in the EN head; the five 万円 figures |
+| M2 | Empty or numerically wrong translation passed | verify ⑨-6 + `_tools-local/top-en-reviewed.json` (26 pairs confirmed by hand: empty English or different figures) |
+| M3 | FAQ pages had no two-layer check; generator data held the old answers | verify ⑨-7 (JSON-LD ⊂ visible, 45 each); `faq-existing15.json`, `faq-data.py` updated; `dateModified` 2026-12-07 on both FAQ pages and in `gen-faq.py` |
+| M4 | `build-top-en.sh` not atomic | both pages are built in the scratch copy (`build-top.py --out`) and copied back together |
+| M5 | "Address" / "Parking" split mid-word on EN; weekday cells at 320 | `top-en.css`: 64px label column on EN, smaller hours cells ≤340px. New probe: no word is split at 320/375/440/768/1280/1920 |
+| M6 (part) | "shipped verbatim" not enforced; manifest not tied to the page | `_vendor/icl-lp/assets.sha256` + verify ⑨-8; verify ⑨-9 pins `siteId` and `sections` |
+| L1 | §11 wrong about the audit | corrected above |
+| L2 | EN chief surgeon heading showed only "Dr." | "Dr. Ichikawa" |
+| L3 | dead `nowrap` rule | rule now also targets the `bdi` children |
+| L4 | stray files under `site/` not caught | verify ⑨-10 |
+| L5 | `dateModified` = build date | pinned in `_tools-local/top-modified.txt` (bump by hand when content changes) |
+| L6 (part) | unused import, mid-file import | removed |
+
+Fault injection after the fixes: 18 single faults (EN runtime removed/altered, hreflang removed, A/B group removed,
+booking button pointed at LINE, 2.4→2.0, ¥660→¥66, "We accept cash", Japanese in `<title>`, footnote *9 deleted,
+empty translation, 1.6%→16%, FAQ changed in one layer only (JA, EN), CSS appended, manifest sections, stray README,
+stray .bak): all exit non-zero. Unchanged tree: exit 0.
+
+Not changed, with reasons:
+
+- **M6 JSON-LD carried from v1.1** (`hasOfferCatalog` "ICL（近視・乱視・遠視矯正）" without the notice, two
+  lens-exchange entries; `knowsAbout` 保険診療 / オンライン診療 / 夜間診療). This block is part of the Stem wiring the
+  user asked not to change, and Stem can override it from its settings. **Needs the user's decision.**
+- **M6 EN title/description kept in two files** (`fix-en.mjs` META, `fix-en-top.py`): a new delivery with a new
+  `<title>` needs a new English title anyway; `build-top.py --dump` + README procedure cover it. Not gated.
+- **L6** `TOP_WRAP` knob and the `loader_hide_rule` key: unused leftovers, harmless, left.
+- **L7** browser checks stay outside the repo (they need Chrome; CI has none). Hand-over list goes in the final report.
+- **L8** favicon is the wordmark (decision 8), OGP is the first view (decision 4), Japanese inside photos/logo on EN,
+  `<h1>` = logo: as delivered / as decided. Reported to the user.
+- **L9** pre-existing: `release.sh` cannot resolve this repo from `stem-making-core`; no `package-zip.yml`; a stale
+  git-ignored ZIP in the repo root; the delivered page clips at 320px; `faq.html` says "数週間程度" where the LP says
+  1–2 months (outside decision 7). Reported to the user.
+
+Not verifiable here: Stem's importer (`stem-cms` is not on this machine) — asset path rewriting, CSP for the YouTube
+iframe, A/B replacement, NAP injection. They need the Stem dry-run and the preview URL.

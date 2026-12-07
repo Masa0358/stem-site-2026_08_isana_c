@@ -5,4 +5,8 @@
   /* First view: the two badges sit in a fixed-height area above the card, so their labels have
      to stay on one line as in Japanese. */
   html[lang="en"] .icl-fv__point-label { font-size: 13.5px; letter-spacing: .02em; white-space: nowrap; }
-  html[lang="en"] .icl-fv__point-text { font-size: 11.5px; line-height: 1.4; white-space: nowrap; }
+  html[lang="en"] .icl-fv__point-text, html[lang="en"] .icl-fv__point-text bdi { white-space: nowrap; }
+  html[lang="en"] .icl-fv__point-text { font-size: 11.5px; line-height: 1.4; }
+  /* Access: the label column is 48px in the delivery, which splits "Address" / "Parking" mid-word. */
+  html[lang="en"] .icl-access__info > div { grid-template-columns: 64px 1fr; }
+  @media (max-width: 340px) { html[lang="en"] .icl-access__hours th, html[lang="en"] .icl-access__hours td { font-size: 11px; letter-spacing: 0; } }

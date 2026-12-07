@@ -97,7 +97,8 @@ HOOKS = {'data-stem-ab-group="hero"': 1, 'data-stem-ab="hero.headline"': 1, 'dat
          'data-stem-ab="hero.bg"': 1, 'data-stem-nap="phone"': 3, 'data-stem-nap="address"': 1,
          '<a data-lang-href hidden': 1, 'data-lang-toggle=""': 1, '<div id="stem-loader"': 1,
          'html #stem-loader { opacity: 0 !important; visibility: hidden !important; }': 1,
-         '<script type="application/ld+json">': 1, 'hreflang="x-default"': 1}
+         '<script type="application/ld+json">': 1, 'hreflang="x-default"': 1, 'hreflang="ja"': 1, 'hreflang="en"': 1,
+         'data-scroll-section="hero" data-stem-ab-group="hero"': 1}
 CV = ['side-web-reserve', 'hero-cta', 'reasons-web-reserve', 'cost-web-reserve', 'final-web-reserve',
       'fixed-web-reserve', 'side-line-reserve', 'final-line-reserve', 'fixed-line-reserve',
       'side-tel', 'access-tel', 'final-tel']
@@ -175,9 +176,94 @@ if r.returncode != 0: ng(f"build-top.py が納品 HTML に適用できない: {r
 sys.path.insert(0, '_tools-local')
 import importlib.util
 _sp = importlib.util.spec_from_file_location('build_top', '_tools-local/build-top.py'); bt = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(bt)
-_norm = lambda x: re.sub(r'"dateModified": "[^"]*"', '', x)
+_norm = lambda x: x
 _built = bt.annotate(bt.structure(VENDOR), json.load(open('_tools-local/top-en.json', encoding='utf-8')))
 if _norm(_built) != _norm(SRC['site/index.html']): ng("site/index.html が build-top.py の出力と違う（手編集された / 再ビルドしていない）")
+
+# ── ⑨ Gate 2 additions (2026-12-07): the English top page, translation table, FAQ pages, shipped files
+import html as _html, hashlib
+JA_TOP, EN_TOP = SRC['site/index.html'], SRC['site/en/index.html']
+_body = lambda x: x[x.index('<body'):]
+
+# ⑨-1 EN is built from the current JA: same data-en values in the same order, and each one is the text shown
+ja_vals = re.findall(r'\sdata-en="([^"]*)"', _body(JA_TOP))
+en_leaf = re.findall(r'<(\w+)\b[^>]*\sdata-en="([^"]*)"[^>]*>([^<]*)</\1>', _body(EN_TOP))
+if [v for _, v, _ in en_leaf] != ja_vals or len(en_leaf) != len(re.findall(r'\sdata-en="', _body(EN_TOP))):
+    ng("site/en/index.html: data-en の並びが JA と違う（build-top-en.sh で作り直していない）")
+for _, v, t in en_leaf:
+    if _html.unescape(t) != _html.unescape(v):
+        ng(f"site/en/index.html: 表示文と data-en が違う {t[:50]!r} / {v[:50]!r}"); break
+
+# ⑨-2 every outbound link, one by one and in order (a booking button must not point at LINE)
+_links = lambda x: re.findall(r'href="((?:https?:|tel:)[^"]+)"', _body(x))
+if _links(EN_TOP) != _links(JA_TOP) or _links(JA_TOP) != _links(VENDOR):
+    ng("index: 外部リンクの並びが 納品 / JA / EN で一致しない")
+_cvhref = lambda x: re.findall(r'<a [^>]*href="([^"]+)"[^>]*data-stem-cv="([^"]+)"|<a [^>]*data-stem-cv="([^"]+)"[^>]*href="([^"]+)"', x)
+if _cvhref(EN_TOP) != _cvhref(JA_TOP) or len(_cvhref(JA_TOP)) != len(CV):
+    ng("index: data-stem-cv と href の組が JA と EN で違う")
+for a, b, c2, d2 in _cvhref(JA_TOP):
+    href, name = (a or d2), (b or c2)
+    want = 'tel:' if name.endswith('-tel') else 'https://line.me' if 'line' in name else 'https://wakumy'
+    if not href.startswith(want): ng(f"index: {name} の飛び先が {href[:40]}（{want} であるべき）")
+
+# ⑨-3 Stem runtime scripts on EN are the JA ones (JA is pinned to the last release in ⑧-1)
+for k in ('data-stem-i18n-runtime', 'data-stem-reveal-runtime', 'data-stem-loader-runtime'):
+    a = re.findall(r'<script[^>]*%s[^>]*>(.*?)</script>' % k, JA_TOP, re.S)
+    b = re.findall(r'<script[^>]*%s[^>]*>(.*?)</script>' % k, EN_TOP, re.S)
+    if len(a) != 1 or a != b: ng(f"site/en/index.html: {k} が JA と違う / 無い")
+
+# ⑨-4 no Japanese in the EN head (title, description, og); JSON-LD keeps the legal Japanese name
+_enhead = re.sub(r'<(script|style)\b.*?</\1>', '', EN_TOP[:EN_TOP.index('<body')], flags=re.S)
+for m in list(JA_RX.finditer(_enhead))[:3]:
+    ng(f"site/en/index.html: head に日本語 … {_enhead[max(0, m.start()-30):m.start()+30]!r}")
+
+# ⑨-5 amounts written in 万円 in Japanese: the figure on each page (fix-en-top.py AMOUNTS)
+for ja_b, en_b in (('<b>240</b>', '<b>2.4</b>'), ('<b>150</b>', '<b>1.5</b>'), ('<b>66</b>', '<b>¥660</b>'),
+                   ('<b>11</b>', '<b>110</b>'), ('<b>5.6</b>', '<b>56</b>')):
+    if JA_TOP.count(ja_b) != 1 or EN_TOP.count(en_b) != 1 or EN_TOP.count(ja_b) != 0:
+        ng(f"index: 万円表記の金額 {ja_b} → {en_b} が想定どおりでない")
+
+# ⑨-6 translation table: an empty English or different figures only where it was confirmed by hand
+_Z = str.maketrans('０１２３４５６７８９', '0123456789')
+_digs = lambda x: sorted(re.findall(r'\d+(?:[.,]\d+)*', x.translate(_Z)))
+_pairs = json.load(open('_tools-local/top-en.json', encoding='utf-8'))
+_ok = [tuple(x) for x in json.load(open('_tools-local/top-en-reviewed.json', encoding='utf-8'))]
+for ja_t, en_t in _pairs:
+    if (en_t == '' or _digs(ja_t) != _digs(en_t)) and (ja_t, en_t) not in _ok:
+        ng(f"top-en.json: 英訳が空 / 数字が日本語と違う（確認済みなら top-en-reviewed.json へ）: {ja_t[:40]!r} → {en_t[:40]!r}")
+for x in _ok:
+    if list(x) not in _pairs: ng(f"top-en-reviewed.json: 対応する行が top-en.json に無い {x[0][:40]!r}")
+
+# ⑨-7 FAQ pages: every JSON-LD question and answer is shown on the page, word for word
+for p in ('site/faq.html', 'site/en/faq.html'):
+    h = SRC[p]
+    vis = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b.*?</\1>', '', _body(h), flags=re.S))))
+    qa = [q for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
+          for g in (lambda j: j.get('@graph', [j]))(json.loads(blk)) if g.get('@type') == 'FAQPage' for q in g['mainEntity']]
+    if len(qa) != n: ng(f"{p}: JSON-LD の FAQ が {len(qa)} 問（{n} 問であるべき）")
+    for q in qa:
+        for t in (q['name'], q['acceptedAnswer']['text']):
+            if re.sub(r'\s+', ' ', t).strip() not in vis:
+                ng(f"{p}: JSON-LD にあって本文に無い … {t[:50]!r}")
+
+# ⑨-8 delivered assets are shipped byte for byte
+_want = dict(reversed(l.split('  ', 1)) for l in open('_vendor/icl-lp/assets.sha256', encoding='utf-8').read().splitlines() if l)
+_have = {os.path.relpath(os.path.join(d, f), 'site'): hashlib.sha256(open(os.path.join(d, f), 'rb').read()).hexdigest()
+         for d, _, fs in os.walk('site/assets') for f in fs if f != '.DS_Store'}
+if _want != _have: ng(f"site/assets が納品と違う {sorted(k for k in set(_want) | set(_have) if _want.get(k) != _have.get(k))[:5]}")
+
+# ⑨-9 manifest: identity pinned, sections = the page's sections
+_mf = json.load(open('site/stem.manifest.json', encoding='utf-8'))
+if _mf.get('siteId') != 'isana-cataractt': ng(f"stem.manifest.json: siteId が {_mf.get('siteId')!r}")
+if _mf.get('sections') != WANT: ng("stem.manifest.json: sections が TOP の並びと違う")
+
+# ⑨-10 nothing but the site in site/ (it is zipped as is)
+_extok = {'.html', '.json', '.css', '.js', '.svg', '.jpg', '.png', '.webp', '.txt', '.xml', '.ico', '.woff2'}
+for d, _, fs in os.walk('site'):
+    for f in fs:
+        if f == '.DS_Store': continue
+        if os.path.splitext(f)[1] not in _extok or re.search(r'(?i)readme|\.bak|\.orig|~$', f):
+            ng(f"site/ に配信物でないファイル {os.path.join(d, f)}")
 
 print(f"検査対象 {len(PAGES)} ページ / FAQ {n} 問")
 if BAD:

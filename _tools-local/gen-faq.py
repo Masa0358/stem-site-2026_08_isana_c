@@ -182,7 +182,7 @@ def build_css(en):
 
 def build_jsonld(en):
     return json.dumps({
-        "@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-08-18",
+        "@context": "https://schema.org", "@type": "FAQPage", "dateModified": "2026-12-07",
         "name": "Frequently asked questions" if en else "よくある質問",
         "description": LEAD_EN if en else LEAD_JA,
         "inLanguage": "en" if en else "ja",

@@ -18,16 +18,15 @@ contains what it expects, so a new delivery cannot be half-applied silently.
 When the vendor copy changes: replace _vendor/icl-lp/index.html and site/assets/, run --dump,
 update top-en.json where the build reports a mismatch, then run build-top-en.sh.
 """
-import json, re, sys, pathlib, datetime
+import json, os, re, sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from toplib import tokenize, translatable_nodes, is_tag, esc_attr, faq_from_html  # noqa: E402
+from toplib import tokenize, translatable_nodes, esc_attr, faq_from_html  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VENDOR = ROOT / '_vendor/icl-lp/index.html'
 BLOCKS = json.loads((ROOT / '_tools-local/top-stem-blocks.json').read_text(encoding='utf-8'))
 OUT = ROOT / 'site/index.html'
-import os
 WRAP = os.environ.get('TOP_WRAP', 'bdi')
 
 BOOKING = 'href="https://wakumy.lyd.inc/clinic/hg09214/booking/select-booking-menu?medicalDepartmentId=4ff034e6-f6d7-4d1a-bb45-3a8f9471ddf5"'
@@ -141,7 +140,7 @@ def build_head(vendor, faq, en_css):
     title = meta_value(vendor, r'<title>(.*?)</title>')
     desc = meta_value(vendor, r'<meta name="description" content="([^"]*)">')
     fonts = meta_value(vendor, r'(  <link rel="preconnect" href="https://fonts.googleapis.com">.*?rel="stylesheet">\n)')
-    today = datetime.date.today().isoformat()
+    today = (ROOT / '_tools-local/top-modified.txt').read_text().strip()   # content date, bumped by hand when the page changes
     return f'''<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -248,8 +247,10 @@ def main():
         return
     pairs = json.loads((ROOT / '_tools-local/top-en.json').read_text(encoding='utf-8'))
     html = annotate(structure(vendor), pairs)
-    OUT.write_text(html, encoding='utf-8')
-    print(f'✓ wrote {OUT.relative_to(ROOT)} ({len(html.encode("utf-8")) // 1024} KB, {len(pairs)} fragments)')
+    # --out PATH: write somewhere else (build-top-en.sh builds in a scratch copy, then copies both pages)
+    out = pathlib.Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else OUT
+    out.write_text(html, encoding='utf-8')
+    print(f'✓ built {out.name} ({len(html.encode("utf-8")) // 1024} KB, {len(pairs)} fragments)')
 
 
 if __name__ == '__main__':

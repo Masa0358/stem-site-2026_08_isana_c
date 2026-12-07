@@ -8,7 +8,7 @@ build-en.mjs only swaps the text of [data-en] elements. This script handles the 
 English top page: attributes, amounts written in 万円, og:site_name and the JSON-LD block.
 Every edit aborts when it does not apply, so nothing stays Japanese silently.
 """
-import json, re, sys, pathlib, datetime
+import json, re, sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from toplib import faq_from_html, JA  # noqa: E402
@@ -110,7 +110,7 @@ def main():
             spec['closes'] = '13:00'
     g['FAQPage']['mainEntity'] = [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]
-    g['WebPage']['dateModified'] = datetime.date.today().isoformat()
+    g['WebPage']['dateModified'] = (ROOT / '_tools-local/top-modified.txt').read_text().strip()
     blocks = re.findall(r'<script type="application/ld\+json">.*?</script>', h, re.S)
     if len(blocks) != 1:
         die(f'JSON-LD: {len(blocks)} blocks.')
