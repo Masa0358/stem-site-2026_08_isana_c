@@ -19,13 +19,14 @@ import path from 'node:path';
 const CLINIC = 'Grand Central Tower Tokyo Eye Clinic';
 
 const META = {
+  // 2026-12-07: the top page is the delivered ICL LP (see build-top.py). Keep in step with
+  // EN_DESCRIPTION in fix-en-top.py (JSON-LD description).
   'index.html': {
-    title: `ICL (Implantable Contact Lens) in Shinagawa, Tokyo | ${CLINIC}`,
+    title: `ICL (Implantable Contact Lens) | ICL specialist clinic in Shinagawa, Minato-ku | ${CLINIC}`,
     description:
-      'An appointment-only eye clinic in Minato-ku, directly connected to the Konan exit of Shinagawa Station. ' +
-      'Home to one of only two ICL Senior Expert Instructors in Japan. ' +
-      'ICL (implantable contact lens) corrects high myopia and astigmatism without reshaping the cornea. ' +
-      'The first suitability screening is free.',
+      'Vision correction with ICL (implantable contact lens). A surgical team led by an ICL Senior ' +
+      'Expert Instructor, one of only two in Japan. A 3-minute walk from the Konan Exit of JR ' +
+      'Shinagawa Station. ICL suitability screening and counseling are free.',
   },
   'column.html': {
     title: `Column | ${CLINIC}`,

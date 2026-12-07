@@ -69,19 +69,16 @@
   ],
   "sections": [
     "hero",
-    "offer",
-    "reasons",
+    "worry",
     "about-icl",
-    "suited",
-    "relief",
-    "points",
+    "benefit",
+    "reasons",
     "surgeon",
-    "flow",
     "cost",
+    "flow",
     "faq",
     "access",
-    "reserve",
-    "cta"
+    "reserve"
   ],
   "gbp": {
     "placeId": "ChIJB7Td6iGLGGARA9fh5CAGaRM"

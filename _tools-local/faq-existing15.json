@@ -62,8 +62,8 @@
  {
   "q_en": "Which payment methods can I use?",
   "q_ja": "支払い方法は何が使えますか？",
-  "a_en": "We accept cash, various credit cards, e-money, and QR code payments.",
-  "a_ja": "現金、各種クレジットカード、電子マネー、QRコード決済に対応しております。"
+  "a_en": "You can pay cashless by credit card, e-money and similar methods. Credit card installments are also available. We do not accept cash.",
+  "a_ja": "クレジットカード・電子マネーなどのキャッシュレス決済でお支払いいただけます。クレジットカードの分割払いもご利用いただけます。現金でのお支払いはお受けしておりません。"
  },
  {
   "q_en": "Where is the clinic and what are the hours?",

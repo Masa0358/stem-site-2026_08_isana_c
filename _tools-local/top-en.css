@@ -1,0 +1,14 @@
+  /* English page only. English runs longer than Japanese, and the delivered stylesheet keeps many
+     short Japanese labels on one line (white-space: nowrap). Let English wrap instead of being cut. */
+  html[lang="en"] .icl-lp :where(p, li, em, b, i, span, small, strong, h2, h3, h4, th, td, dt, dd, a, summary, figcaption, bdi) {
+    white-space: normal; overflow-wrap: break-word; }
+  /* First view: the two badges sit in a fixed-height area above the card, so their labels have
+     to stay on one line as in Japanese. */
+  html[lang="en"] .icl-fv__point-label { font-size: 13.5px; letter-spacing: .02em; white-space: nowrap; }
+  html[lang="en"] .icl-fv__point-text, html[lang="en"] .icl-fv__point-text bdi { white-space: nowrap; }
+  html[lang="en"] .icl-fv__point-text { font-size: 11.5px; line-height: 1.4; }
+  /* Access: the label column is 48px in the delivery, which splits "Address" / "Parking" mid-word. */
+  html[lang="en"] .icl-access__info > div { grid-template-columns: 64px 1fr; }
+  @media (max-width: 359px) { html[lang="en"] .icl-access__hours th, html[lang="en"] .icl-access__hours td { font-size: 11px; letter-spacing: 0; } }
+  /* Chief surgeon: "Dr. Ichikawa" stays on one line beside the photo, as the Japanese name does. */
+  html[lang="en"] .icl-chief__name > bdi { font-size: 18px; letter-spacing: .04em; white-space: nowrap; }

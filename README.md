@@ -7,6 +7,41 @@
 - 基づいた版(取込タグ): (不明・ZIP取込のみ)
 - 次の推奨タグ: (前回タグ不明。新しい vX.Y を付ける)
 
+## TOP page = delivered ICL LP (2026-12-07)
+
+`site/index.html` and `site/en/index.html` are **generated**. Do not edit them by hand
+(`verify-icl-site.py` fails when `site/index.html` differs from the build output).
+
+| What | Where |
+|---|---|
+| Delivered page, untouched | `_vendor/icl-lp/index.html` |
+| Delivered CSS / JS / images, untouched | `site/assets/` (= `icl-lp/assets/`) |
+| Stem hooks, head, footer links, site CSS | `_tools-local/build-top.py` |
+| English text, in document order | `_tools-local/top-en.json` |
+| English-only CSS | `_tools-local/top-en.css` |
+| English attributes, amounts, JSON-LD | `_tools-local/fix-en-top.py`, head in `fix-en.mjs` |
+| Stem runtime blocks (byte-for-byte from v1.1) | `_tools-local/top-stem-blocks.json` |
+
+```bash
+bash _tools-local/build-top-en.sh        # rebuilds site/index.html and site/en/index.html
+python3 _tools-local/verify-icl-site.py  # acceptance check (also runs in CI)
+```
+
+When a new delivery arrives: replace `_vendor/icl-lp/index.html` and `site/assets/`, run
+`python3 _tools-local/build-top.py --dump`, fix `top-en.json` where the build reports a mismatch,
+then run the two commands above. **Never run `build-en.mjs` directly on `site/`**: it regenerates the
+hand-kept `en/column.html`, `en/faq.html`, `en/privacy.html`. `build-top-en.sh` runs it on a copy.
+
+Three small hand-kept files go with the build:
+
+- `_tools-local/top-modified.txt` — the page's `dateModified` (YYYY-MM-DD). Bump it when the content changes.
+- `_tools-local/top-en-reviewed.json` — pairs whose English is empty or has different figures than the Japanese,
+  each confirmed by a person. Add a pair here only after checking it.
+- `_vendor/icl-lp/assets.sha256` — hashes of the **delivered** assets. Make it from the delivery, not from `site/`:
+  `(cd <delivery>/icl-lp && find assets -type f ! -name .DS_Store | sort | xargs shasum -a 256) > _vendor/icl-lp/assets.sha256`
+
+Plan and review record: `docs/plans/2026-12-07-icl-lp-replace-top.md`.
+
 ## 使い方 (コンフリクトを起こさない正規フロー)
 1. この ZIP を making repo (stem-site-...) の**ルートに展開**して `site/` を上書き
    （`STEM_VERSION.json` も repo ルートに置かれる＝版の基底を記録）
