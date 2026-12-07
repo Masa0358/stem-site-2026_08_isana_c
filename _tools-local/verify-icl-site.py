@@ -170,15 +170,14 @@ for root in ('site/images', 'site/assets'):
             fp = os.path.join(d, f)
             if f != '.DS_Store' and fp not in used: ng(f"未参照のファイル {fp}")
 
-# ⑧-10 site/index.html is what build-top.py produces (no hand edits). dateModified is the build date.
+# ⑧-10 site/index.html is what build-top.py produces (no hand edits).
 r = subprocess.run([sys.executable, '_tools-local/build-top.py', '--pristine', os.devnull], capture_output=True, text=True)
 if r.returncode != 0: ng(f"build-top.py が納品 HTML に適用できない: {r.stderr.strip()[:160]}")
 sys.path.insert(0, '_tools-local')
 import importlib.util
 _sp = importlib.util.spec_from_file_location('build_top', '_tools-local/build-top.py'); bt = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(bt)
-_norm = lambda x: x
 _built = bt.annotate(bt.structure(VENDOR), json.load(open('_tools-local/top-en.json', encoding='utf-8')))
-if _norm(_built) != _norm(SRC['site/index.html']): ng("site/index.html が build-top.py の出力と違う（手編集された / 再ビルドしていない）")
+if _built != SRC['site/index.html']: ng("site/index.html が build-top.py の出力と違う（手編集された / 再ビルドしていない）")
 
 # ── ⑨ Gate 2 additions (2026-12-07): the English top page, translation table, FAQ pages, shipped files
 import html as _html, hashlib
@@ -194,11 +193,14 @@ for _, v, t in en_leaf:
     if _html.unescape(t) != _html.unescape(v):
         ng(f"site/en/index.html: 表示文と data-en が違う {t[:50]!r} / {v[:50]!r}"); break
 
+CV_ORDER = ['side-web-reserve', 'side-line-reserve', 'side-tel', 'hero-cta', 'reasons-web-reserve', 'cost-web-reserve', 'access-tel', 'final-web-reserve', 'final-line-reserve', 'final-tel', 'fixed-web-reserve', 'fixed-line-reserve']   # document order
 # ⑨-2 every outbound link, one by one and in order (a booking button must not point at LINE)
 _links = lambda x: re.findall(r'href="((?:https?:|tel:)[^"]+)"', _body(x))
 if _links(EN_TOP) != _links(JA_TOP) or _links(JA_TOP) != _links(VENDOR):
     ng("index: 外部リンクの並びが 納品 / JA / EN で一致しない")
 _cvhref = lambda x: re.findall(r'<a [^>]*href="([^"]+)"[^>]*data-stem-cv="([^"]+)"|<a [^>]*data-stem-cv="([^"]+)"[^>]*href="([^"]+)"', x)
+_cvseq = re.findall(r'data-stem-cv="([^"]+)"', JA_TOP)
+if _cvseq != CV_ORDER: ng(f"index: data-stem-cv の順番が想定と違う {_cvseq}")
 if _cvhref(EN_TOP) != _cvhref(JA_TOP) or len(_cvhref(JA_TOP)) != len(CV):
     ng("index: data-stem-cv と href の組が JA と EN で違う")
 for a, b, c2, d2 in _cvhref(JA_TOP):
@@ -211,6 +213,22 @@ for k in ('data-stem-i18n-runtime', 'data-stem-reveal-runtime', 'data-stem-loade
     a = re.findall(r'<script[^>]*%s[^>]*>(.*?)</script>' % k, JA_TOP, re.S)
     b = re.findall(r'<script[^>]*%s[^>]*>(.*?)</script>' % k, EN_TOP, re.S)
     if len(a) != 1 or a != b: ng(f"site/en/index.html: {k} が JA と違う / 無い")
+
+# ⑨-3b EN comes from the same build as JA: styles, content date, language, hreflang targets
+_styles = lambda x: re.findall(r'<style\b[^>]*>(.*?)</style>', x, re.S)
+if [t.replace('../', '') for t in _styles(EN_TOP)] != [t.replace('../', '') for t in _styles(JA_TOP)]:
+    ng("site/en/index.html: <style> が JA と違う（build-top-en.sh で作り直していない）")
+_mod = open('_tools-local/top-modified.txt', encoding='utf-8').read().strip()
+if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', _mod): ng(f"top-modified.txt: 日付が YYYY-MM-DD でない {_mod!r}")
+for p, h in (('site/index.html', JA_TOP), ('site/en/index.html', EN_TOP)):
+    if re.findall(r'"dateModified": "([^"]*)"', h) != [_mod]: ng(f"{p}: dateModified が top-modified.txt と違う")
+if '<html lang="en"' not in EN_TOP or '<html lang="ja"' not in JA_TOP: ng("index: <html lang> が違う")
+_hl = lambda x: sorted(re.findall(r'hreflang="([^"]+)"', t)[0] + '=' + re.findall(r'href="([^"]+)"', t)[0] for t in re.findall(r'<link[^>]*hreflang=[^>]*>', x))
+# relative on purpose (Stem rewrites them); the two pages must point at the same three files
+if _hl(JA_TOP) != ['en=en/index.html', 'ja=index.html', 'x-default=index.html'] or \
+   _hl(EN_TOP) != ['en=index.html', 'ja=../index.html', 'x-default=../index.html']:
+    ng(f"index: hreflang の飛び先が想定と違う {_hl(JA_TOP)} / {_hl(EN_TOP)}")
+if not re.search(r'<title>[^<]{10,}</title>', EN_TOP): ng("site/en/index.html: <title> が空")
 
 # ⑨-4 no Japanese in the EN head (title, description, og); JSON-LD keeps the legal Japanese name
 _enhead = re.sub(r'<(script|style)\b.*?</\1>', '', EN_TOP[:EN_TOP.index('<body')], flags=re.S)
@@ -229,22 +247,23 @@ _digs = lambda x: sorted(re.findall(r'\d+(?:[.,]\d+)*', x.translate(_Z)))
 _pairs = json.load(open('_tools-local/top-en.json', encoding='utf-8'))
 _ok = [tuple(x) for x in json.load(open('_tools-local/top-en-reviewed.json', encoding='utf-8'))]
 for ja_t, en_t in _pairs:
-    if (en_t == '' or _digs(ja_t) != _digs(en_t)) and (ja_t, en_t) not in _ok:
+    if (not en_t.strip(' \t\n\u00a0\u200b') or _digs(ja_t) != _digs(en_t)) and (ja_t, en_t) not in _ok:
         ng(f"top-en.json: 英訳が空 / 数字が日本語と違う（確認済みなら top-en-reviewed.json へ）: {ja_t[:40]!r} → {en_t[:40]!r}")
 for x in _ok:
     if list(x) not in _pairs: ng(f"top-en-reviewed.json: 対応する行が top-en.json に無い {x[0][:40]!r}")
 
-# ⑨-7 FAQ pages: every JSON-LD question and answer is shown on the page, word for word
+# ⑨-7 FAQ pages: visible Q&A == JSON-LD Q&A, pair by pair and in order
 for p in ('site/faq.html', 'site/en/faq.html'):
     h = SRC[p]
-    vis = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)\b.*?</\1>', '', _body(h), flags=re.S))))
-    qa = [q for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
+    _txt = lambda x: re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', '', x))).strip()
+    vis = [(_txt(q), _txt(a)) for q, a in re.findall(
+        r'<details>\s*<summary>\s*<span[^>]*class="q"[^>]*>[^<]*</span>(.*?)<span[^>]*class="btn"[^>]*></span>\s*</summary>(.*?)</details>', h, re.S)]
+    ld = [(_txt(q['name']), _txt(q['acceptedAnswer']['text']))
+          for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
           for g in (lambda j: j.get('@graph', [j]))(json.loads(blk)) if g.get('@type') == 'FAQPage' for q in g['mainEntity']]
-    if len(qa) != n: ng(f"{p}: JSON-LD の FAQ が {len(qa)} 問（{n} 問であるべき）")
-    for q in qa:
-        for t in (q['name'], q['acceptedAnswer']['text']):
-            if re.sub(r'\s+', ' ', t).strip() not in vis:
-                ng(f"{p}: JSON-LD にあって本文に無い … {t[:50]!r}")
+    if len(ld) != n or vis != ld or any(not q or not a for q, a in ld):
+        k = next((i for i, (x, y) in enumerate(zip(vis, ld)) if x != y), min(len(vis), len(ld)))
+        ng(f"{p}: 可視FAQ({len(vis)}) と JSON-LD({len(ld)}) が一致しない（{k + 1} 問目）")
 
 # ⑨-8 delivered assets are shipped byte for byte
 _want = dict(reversed(l.split('  ', 1)) for l in open('_vendor/icl-lp/assets.sha256', encoding='utf-8').read().splitlines() if l)

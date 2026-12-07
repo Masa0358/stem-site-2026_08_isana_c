@@ -360,3 +360,30 @@ Not changed, with reasons:
 
 Not verifiable here: Stem's importer (`stem-cms` is not on this machine) — asset path rewriting, CSP for the YouTube
 iframe, A/B replacement, NAP injection. They need the Stem dry-run and the preview URL.
+
+### 12.1 Second pass on the fix-up diff (`git diff 3c10016`)
+
+Second independent reviewer, fix-up only. **Verdict: OK, 0 blockers, no CRITICAL / HIGH. 4 MEDIUM, 7 LOW.**
+
+Fixed:
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | FAQ-page check was a substring test (truncated / empty / swapped answers passed) | ⑨-7 compares visible and JSON-LD pairs for equality, in order |
+| 2 | whitespace-only translation passed | ⑨-6 strips spaces, NBSP, ZWSP |
+| 3 (part) | EN could be stale outside `data-en` | ⑨-3b: `<style>` equal to JA, `dateModified` = `top-modified.txt` on both pages, `<html lang>`, hreflang targets, non-empty title |
+| 4 | "Mon"/"Wed" still split at 341–348px | breakpoint 359px. Probe at 320/330/341/344/347/350/359/360/375/390/414/440/768/1280: no split word, no overflow |
+| 6 | "Dr. Ichikawa" wrapped and pushed the photo block to 223px | EN name 18px, one line; block is 200px again at every width above |
+| 7 (part) | date file not validated | build and verify require YYYY-MM-DD |
+| 8 | CV names checked by kind only | ⑨-2 pins the names in document order |
+| 10 | three hand-kept files undocumented | README |
+| 11 | dead code / stale comment in verify | removed |
+
+Fault injection, 28 single faults in total (18 from §12 + 10 new): all exit non-zero; unchanged tree exits 0.
+
+Left as is: 3 (rest) extra `<script>` or a wrong visible phone number typed by hand into `en/index.html` — the file is
+generated, and ⑨-1 already fails when its `data-en` texts differ; 5 exact allow-list for `site/` (current rule catches
+README / .bak / unknown extensions); 7 `--out=PATH` form (only `build-top-en.sh` calls it); 9 other manifest fields
+(unchanged by this task, checked by Stem's dry-run). All LOW.
+
+No third pass: the second pass had no CRITICAL / HIGH, which is the stop rule of /gate2 §3.5.

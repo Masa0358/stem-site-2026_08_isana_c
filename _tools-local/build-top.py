@@ -141,6 +141,8 @@ def build_head(vendor, faq, en_css):
     desc = meta_value(vendor, r'<meta name="description" content="([^"]*)">')
     fonts = meta_value(vendor, r'(  <link rel="preconnect" href="https://fonts.googleapis.com">.*?rel="stylesheet">\n)')
     today = (ROOT / '_tools-local/top-modified.txt').read_text().strip()   # content date, bumped by hand when the page changes
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', today):
+        sys.exit(f'⛔ build-top: top-modified.txt must hold YYYY-MM-DD, got {today!r}')
     return f'''<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

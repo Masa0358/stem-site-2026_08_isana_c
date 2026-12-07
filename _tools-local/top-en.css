@@ -9,4 +9,6 @@
   html[lang="en"] .icl-fv__point-text { font-size: 11.5px; line-height: 1.4; }
   /* Access: the label column is 48px in the delivery, which splits "Address" / "Parking" mid-word. */
   html[lang="en"] .icl-access__info > div { grid-template-columns: 64px 1fr; }
-  @media (max-width: 340px) { html[lang="en"] .icl-access__hours th, html[lang="en"] .icl-access__hours td { font-size: 11px; letter-spacing: 0; } }
+  @media (max-width: 359px) { html[lang="en"] .icl-access__hours th, html[lang="en"] .icl-access__hours td { font-size: 11px; letter-spacing: 0; } }
+  /* Chief surgeon: "Dr. Ichikawa" stays on one line beside the photo, as the Japanese name does. */
+  html[lang="en"] .icl-chief__name > bdi { font-size: 18px; letter-spacing: .04em; white-space: nowrap; }

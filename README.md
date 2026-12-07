@@ -32,6 +32,14 @@ When a new delivery arrives: replace `_vendor/icl-lp/index.html` and `site/asset
 then run the two commands above. **Never run `build-en.mjs` directly on `site/`**: it regenerates the
 hand-kept `en/column.html`, `en/faq.html`, `en/privacy.html`. `build-top-en.sh` runs it on a copy.
 
+Three small hand-kept files go with the build:
+
+- `_tools-local/top-modified.txt` — the page's `dateModified` (YYYY-MM-DD). Bump it when the content changes.
+- `_tools-local/top-en-reviewed.json` — pairs whose English is empty or has different figures than the Japanese,
+  each confirmed by a person. Add a pair here only after checking it.
+- `_vendor/icl-lp/assets.sha256` — hashes of the **delivered** assets. Make it from the delivery, not from `site/`:
+  `(cd <delivery>/icl-lp && find assets -type f ! -name .DS_Store | sort | xargs shasum -a 256) > _vendor/icl-lp/assets.sha256`
+
 Plan and review record: `docs/plans/2026-12-07-icl-lp-replace-top.md`.
 
 ## 使い方 (コンフリクトを起こさない正規フロー)
