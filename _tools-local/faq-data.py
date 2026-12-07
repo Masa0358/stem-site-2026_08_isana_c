@@ -99,8 +99,8 @@ ITEMS = [
     ("exam", None,
      "適応検査ではどんな検査をしますか。どれくらい時間がかかりますか？",
      "What does the screening examination involve, and how long does it take?",
-     "視力・屈折度数の測定に加え、角膜の形状や厚み、角膜内皮細胞、眼圧、眼底、目の中の広さなどを詳しく調べます。瞳を広げる目薬（散瞳薬）を使用するため、カウンセリングを含めて数時間程度みておいていただくと安心です。所要時間には個人差があります。",
-     "In addition to visual acuity and refractive power, we examine the shape and thickness of the cornea, the corneal endothelial cells, intraocular pressure, the retina, and the internal dimensions of the eye. Because dilating eye drops are used, please allow several hours including counselling. The exact time varies from person to person."),
+     "視力・屈折度数の測定に加え、角膜の形状や厚み、角膜内皮細胞、眼圧、眼底、目の中の広さなどを詳しく調べます。検査のあと、専任スタッフが結果・レンズの種類・費用の目安・スケジュールをご説明します。所要時間は約1時間です。瞳を広げる目薬（散瞳薬）を使用するため、検査後は数時間ほどまぶしく、見えにくくなります。",
+     "In addition to visual acuity and refractive power, we examine the shape and thickness of the cornea, the corneal endothelial cells, intraocular pressure, the retina, and the internal dimensions of the eye. A dedicated staff member then explains the results, lens types, estimated fees and schedule. It takes about 1 hour. Because dilating eye drops are used, your eyes will be sensitive to light and your vision blurry for several hours afterwards."),
     ("exam", None,
      "検査当日は車で来院しても大丈夫ですか？",
      "Can I drive to the clinic on the day of the examination?",
@@ -120,8 +120,8 @@ ITEMS = [
     ("exam", None,
      "検査から手術まではどれくらいかかりますか？",
      "How long is it from the examination to the surgery?",
-     "レンズは一人ひとりの目に合わせて手配するため、検査から手術までには数週間程度かかるのが一般的です。度数やレンズの種類によって前後します。ご予定がある方は、早めにご相談いただければスケジュールを調整いたします。",
-     "Because the lens is ordered to match each individual eye, it usually takes several weeks from examination to surgery. The exact period varies with the power and type of lens. If you have a fixed schedule in mind, let us know early and we will do our best to accommodate it."),
+     "目安は1〜2ヶ月です。レンズの在庫状況や、レンズを作製する場合は、2ヶ月を超えることがあります。ご出張など期限のあるご事情は、ご予約の際にお知らせください。",
+     "As a guide, 1–2 months. Depending on lens stock, or if a lens has to be made to order, it can take more than 2 months. If you have a deadline such as a business trip, please tell us when you book."),
 
     # ---------------- E. 手術当日について (6) ----------------
     ("surgery", None,

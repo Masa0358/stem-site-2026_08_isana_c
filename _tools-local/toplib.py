@@ -94,3 +94,23 @@ def faq_from_html(html, hyperopia_note, marker):
             text += hyperopia_note
         out.append((_text(q), text))
     return out
+
+
+def align_org_with_lp(g):
+    """LocalBusiness JSON-LD carried from v1.1 -> only what the client-checked LP states (2026-12-07).
+
+    Dropped: lens-exchange services, insurance / online / night care, and the hyperopia service
+    name that had no "not approved in Japan" notice. The ICL price is the LP's range.
+    """
+    g['knowsAbout'] = [k for k in g['knowsAbout'] if k not in ('保険診療', 'オンライン診療', '夜間診療')]
+    items = []
+    for it in g['hasOfferCatalog']['itemListElement']:
+        name = it['itemOffered']['name']
+        if name in ('眼内レンズ入れ替え手術', 'ICL（近視・乱視・遠視矯正）'):
+            continue
+        if name == 'ICL（眼内コンタクトレンズ）手術':
+            it['price'] = '片眼 330,000〜440,000円、両眼 660,000〜880,000円（税込）'
+        items.append(it)
+    if len(items) != 3:
+        raise SystemExit('⛔ align_org_with_lp: expected 3 services left, got %d' % len(items))
+    g['hasOfferCatalog']['itemListElement'] = items

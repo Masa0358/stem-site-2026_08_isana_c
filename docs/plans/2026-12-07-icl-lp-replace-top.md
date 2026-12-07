@@ -387,3 +387,30 @@ README / .bak / unknown extensions); 7 `--out=PATH` form (only `build-top-en.sh`
 (unchanged by this task, checked by Stem's dry-run). All LOW.
 
 No third pass: the second pass had no CRITICAL / HIGH, which is the stop rule of /gate2 §3.5.
+
+## 13. Follow-up request (2026-12-07): TEC favicon, and the LP's facts win
+
+User: "can you make the favicon just the TEC in the logo? also, the facts in the new LP are corrects bc thats the
+one thats been checked by the clients so keep the info from the new one".
+
+Interpretation: (a) the favicon shows only the TEC mark (navy, as decided before), not the whole wordmark;
+(b) wherever older text on the site states a fact differently from the delivered LP, the LP's statement replaces it.
+This answers the open question in §12 (JSON-LD carried from v1.1) and the FAQ timing noted in L9.
+
+Done (files: `site/images/lp-favicon.svg`, `site/faq.html`, `site/en/faq.html`, `_tools-local/toplib.py`,
+`build-top.py`, `fix-en-top.py`, `faq-data.py`, `verify-icl-site.py`, both top pages rebuilt):
+
+- Favicon: the 17 shapes of the TEC mark from the same logo file, square viewBox, navy `#1d3557`.
+- All 45 FAQ-page answers were read against the LP. Two stated a different fact and now use the LP's:
+  "検査から手術まで" (several weeks → 1–2 months, LP FAQ wording) and "適応検査の時間" (several hours → about
+  1 hour, with the LP's explanation; the dilating-drops caution is kept as an after-effect, as the LP's own FAQ says).
+  JA + EN, visible + `data-en`/`data-ja` + JSON-LD, and the generator data.
+- LocalBusiness JSON-LD on the top pages and the FAQ pages (`toplib.align_org_with_lp`): removed the two
+  lens-exchange services, the hyperopia service name without the notice, and 保険診療 / オンライン診療 / 夜間診療;
+  the ICL price is the LP's range. The verbatim v1.1 block in `top-stem-blocks.json` is untouched; the change is
+  applied at build time.
+- verify ⑩: the replaced statements must not reappear on any page; the favicon must be the 17-shape mark.
+
+Not contradicted by the LP, left as is: English-speaking staff, wheelchair access / Wi-Fi, second opinions, age
+guide, post-op activity timings (the LP is silent on them).
+Verification: `verify-icl-site.py` ✓, favicon rendered at 128/48/32/16 px.

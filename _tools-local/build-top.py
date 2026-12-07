@@ -21,7 +21,7 @@ update top-en.json where the build reports a mismatch, then run build-top-en.sh.
 import json, os, re, sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from toplib import tokenize, translatable_nodes, esc_attr, faq_from_html  # noqa: E402
+from toplib import tokenize, translatable_nodes, esc_attr, faq_from_html, align_org_with_lp  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VENDOR = ROOT / '_vendor/icl-lp/index.html'
@@ -127,6 +127,7 @@ def jsonld(title_desc, faq, today):
     j = json.loads(BLOCKS['jsonld_ja'])
     g = {x['@type']: x for x in j['@graph']}
     g['LocalBusiness']['description'] = title_desc
+    align_org_with_lp(g['LocalBusiness'])
     for spec in g['LocalBusiness']['openingHoursSpecification']:
         if spec['dayOfWeek'].endswith('/Sunday'):
             spec['closes'] = '13:00'      # the page and the openingHours string both say 10:00-13:00

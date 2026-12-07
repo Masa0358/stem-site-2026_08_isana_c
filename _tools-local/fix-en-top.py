@@ -11,7 +11,7 @@ Every edit aborts when it does not apply, so nothing stays Japanese silently.
 import json, re, sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from toplib import faq_from_html, JA  # noqa: E402
+from toplib import faq_from_html, JA, align_org_with_lp  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOCKS = json.loads((ROOT / '_tools-local/top-stem-blocks.json').read_text(encoding='utf-8'))
@@ -105,6 +105,7 @@ def main():
     j = json.loads(BLOCKS['jsonld_en'])
     g = {x['@type']: x for x in j['@graph']}
     g['LocalBusiness']['description'] = EN_DESCRIPTION
+    align_org_with_lp(g['LocalBusiness'])
     for spec in g['LocalBusiness']['openingHoursSpecification']:
         if spec['dayOfWeek'].endswith('/Sunday'):
             spec['closes'] = '13:00'

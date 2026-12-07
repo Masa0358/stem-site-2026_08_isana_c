@@ -284,6 +284,15 @@ for d, _, fs in os.walk('site'):
         if os.path.splitext(f)[1] not in _extok or re.search(r'(?i)readme|\.bak|\.orig|~$', f):
             ng(f"site/ に配信物でないファイル {os.path.join(d, f)}")
 
+# ── ⑩ The client-checked LP is the source of facts (2026-12-07): nothing older may contradict it
+for p, h in SRC.items():
+    for w in ('眼内レンズ入れ替え手術', '夜間診療', 'オンライン診療"', '"保険診療"', 'ICL（近視・乱視・遠視矯正）', '要相談',
+              '数週間程度かかるのが一般的', 'takes several weeks from examination', '現金、各種クレジットカード', 'We accept cash'):
+        if w in h: ng(f"{p}: 新 LP と食い違う旧記載が残っている 「{w}」")
+# the favicon is the TEC mark only (17 shapes), not the wide wordmark
+_fav = open('site/images/lp-favicon.svg', encoding='utf-8').read()
+if _fav.count('<path') != 17: ng(f"lp-favicon.svg: 図形が {_fav.count('<path')} 個（TEC マークは 17 個）")
+
 print(f"検査対象 {len(PAGES)} ページ / FAQ {n} 問")
 if BAD:
     print(f"\n✗ {len(BAD)} 件の問題\n")
